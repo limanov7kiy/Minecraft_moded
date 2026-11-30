@@ -109,6 +109,11 @@ mr brandons-core              # both: Brandon's Core 3.2.1.302 — библио�
 mr codechicken-lib            # both: CodeChicken Lib 4.4.0.528 (LGPL-2.1) — библиотека для DE/BC                # both: Polymorph 0.49.11 (TheIllusiveC4, LGPL-3.0): выбор рецепта при конфликтах — два мода дают одинаковый крафт, кнопка в верстаке/печке показывает все варианты (R-жалоба владельца 13.11)
 mr celestia-sky                   # both: Celestia: Shooting Stars 1.2.4 (Supers chiang, MIT): синхронные метеорные потоки в Overworld — сервер считает траекторию, все игроки видят одну и ту же падающую звезду. Чисто атмосфера (decoration), баланс не трогает
 mr tweaked-controllers
+#jar the-shooting-star-demo     # both: The Shooting Star [Demo] 1.6.1 (rimuru_dev, ARR): космический мод «Stellar Remote» — предмет-пульт: наведение перекрестья призывает орбитальные удары (рейлган с орбиты и др.); требует rimulib 1.3.1; добавлен по просьбе игрока (видео-обзор SilentCraft), кейс R-024
+#jar the-shooting-star-addition # both: The Shooting Star Addition: SA Series 1.9.1 (Adamko-10, фан-аддон): 4 новых навыка для Stellar Remote — комета, Луна, звёздная вспышка на перекрестье; требует базу + rimulib 1.3.1
+#jar ss-21-quasar               # both: The Shooting Star Addition [SS-21 Quasar] 1.8.0 (фан-аддон, Made with Claude): удар галактического масштаба с кинематикой из-за пределов Млечного Пути
+#jar shooting-star-solar-flare  # both: The Shooting Star Addition [SX-01 Solar Flare] 1.1.2 (фан-аддон): навык «Solar Flare» для Stellar Remote
+#jar rimulib                    # both: Rimulib 1.3.1 (rimuru_dev, ARR): библиотека-зависимость модов серии The Shooting Star (Demo/SA/Quasar/SolarFlare); требует Forge 1.20.1
 mr unbound                       # both: Unbound 0.15.4 (Moltea, AGPL-3.0): космос с собственной лором — 26 миров, планеты в реальном ночном небе, ракеты, исследования (jar подключён напрямую, CF file 9652402). Тест конфликтов с Ad Astra/Canary — 23.11           # both: Create: Tweaked Controllers 1.2.7 (getItemFromBlock, MIT): Advanced Linked Controller — пульт с настраиваемой (расширяемой) сеткой кнопок вместо базовых 6; мышь/клава/геймпад (просьба владельца 14.11)                   # both: Celestia: Shooting Stars 1.2.4 (MIT): синхронные метеорные потоки — чисто атмосфера
 mr jei
 mr jade

@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "99619d2869cf7c0c739d168684d326576b6b7c96ece38f5d650dd2ebc840e831"
+hash = "ad18fd32a8412108d4ad05d3323d4739a70a8088d839f3d10ac5b245d184f3e0"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6234,6 +6234,10 @@ file = "kubejs/startup_scripts/space_rockets_list.js"
 hash = "56a5eae4fbd7007e550db9c67b4b9d41a480b57a32300c9a97e89ee3c32cb368"
 
 [[files]]
+file = "mods/The-Shooting-Star-Addition-SA-Series-1.9.1-Forge-1.20.1.jar"
+hash = "3b253e6cd9b39238dd4701025a67954b69f3e21205d4be6a55b421eb2feae7d3"
+
+[[files]]
 file = "mods/ad-astra-giselle-addon.pw.toml"
 hash = "a0cb7428cb0419d9b503d1365cbb1e2a901cfa44c5865dfec680e282dd6c3bc7"
 metafile = true
@@ -7350,6 +7354,10 @@ hash = "5b92406160d9ea8a61ddf111caaecb7f6283678e2c40b08b72dce3eeaf20dc96"
 metafile = true
 
 [[files]]
+file = "mods/rimulib-1.3.1-forge.jar"
+hash = "695e862809fa27d54e897d007b5f2a913177d840b9ba63cd87c6b3f8fc66e65b"
+
+[[files]]
 file = "mods/rpl.pw.toml"
 hash = "93128d85ae0b3be9c8248b09f3a63ed88c746568480cc7e9a8e2a9b4bd13477c"
 metafile = true
@@ -7390,6 +7398,10 @@ metafile = true
 file = "mods/serene-seasons.pw.toml"
 hash = "23ef0c67ed600fb75d47161cdbe43b860837afe9d1f3012c44f3e7eb13bdd1e5"
 metafile = true
+
+[[files]]
+file = "mods/shooting-star-solar-flare-1.1.2-forge.jar"
+hash = "125cd3173b050350d0fa826237f20f46861c1ded08a7f47f0bba94971547d3c4"
 
 [[files]]
 file = "mods/simple-radio.pw.toml"
@@ -7466,6 +7478,10 @@ hash = "8c510a687aa69e7a7fc13276daa235ed09a5dc3d1e7b2db146896aa98b1801d7"
 metafile = true
 
 [[files]]
+file = "mods/ss-21-quasar-1.8.0-forge.jar"
+hash = "e2136ef30a23c3688e27044121cff1df497a7e907d03bf8fb47b4c122a858fc0"
+
+[[files]]
 file = "mods/structure-gel-api.pw.toml"
 hash = "0a1893b4abfd0e7243095240b329552c082dd3fa7874b43e9b43c94812875472"
 metafile = true
@@ -7523,6 +7539,10 @@ metafile = true
 file = "mods/the-lost-cities.pw.toml"
 hash = "71097e23679b74087641cba67eafb161a1d238cb866a01b4af49caf648d0919c"
 metafile = true
+
+[[files]]
+file = "mods/the-shooting-star-demo-1.6.1-forge.jar"
+hash = "65f00b6b38eebecede76f6cad17b12001a877ab2564b782fc41a740bbd18de44"
 
 [[files]]
 file = "mods/the-twilight-forest-dungeons-villages.pw.toml"
