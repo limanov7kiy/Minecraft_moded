@@ -12,7 +12,7 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
  * заводское значение менялось на «Не назначено» (KeyDefaults.apply) — из-за этого у части игроков пропадало
  * управление модами. Теперь один раз при первом запуске этой версии (флаг {@code config/mm-perf-restore.json})
  * клавиши модов, стоящие на «Не назначено», возвращаются к заводским значениям из jar мода; клавиши, назначенные
- * игроком вручную, не трогаются. Ванильные не трогаются. Кнопка «Сбросить» в «Управлении» снова возвращает
+ * игроком вручную, не трогаются, как и снятое им вручную при последующих запусках. Ванильные не трогаются. Кнопка «Сбросить» в «Управлении» снова возвращает
  * заводские клавиши модов.
  */
 final class RestoreKeys {
@@ -31,10 +31,12 @@ final class RestoreKeys {
         return VANILLA.contains(n) || n.startsWith("key.hotbar.");
     }
 
-    /** @return сколько заводских клавиш модов восстановлено (0, если миграция уже была). */
+    /**
+     * @return сколько заводских клавиш модов восстановлено (0, если миграция уже была).
+     */
     static int apply(Minecraft mc, String ownKeyName) {
         JsonObject flag = PerfJson.read("restore");
-        boolean migrate = !flag.has("restored");
+        if (flag.has("restored")) return 0;   // миграция была: снятое игроком («Не назначено») при следующих запусках не трогается
         int restored = 0;
         for (KeyMapping m : mc.options.keyMappings) {
             if (isVanilla(m) || m.getName().equals(ownKeyName)) continue;

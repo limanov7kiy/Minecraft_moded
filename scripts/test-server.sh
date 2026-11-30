@@ -31,7 +31,6 @@ echo eula=true > eula.txt
 [ -f server.properties ] || printf 'online-mode=false\nlevel-seed=12345\nmax-tick-time=-1\n' > server.properties   # max-tick-time=-1: WorldEdit на старте делает тик >60 с, иначе сторож убивает сервер (docs/hosting.md)
 # Aikar's flags (8G heap, <12GB вариант): меньше длительность GC-пауз — второй источник фризов (см. compat.md «Aikar flags»)
 cat > user_jvm_args.txt <<'JVMFLAGS'
--Xms8G -Xmx8G
 -XX:+UseG1GC
 -XX:+ParallelRefProcEnabled
 -XX:MaxGCPauseMillis=200
@@ -50,7 +49,7 @@ cat > user_jvm_args.txt <<'JVMFLAGS'
 -XX:+PerfDisableSharedMem
 -XX:MaxTenuringThreshold=1
 JVMFLAGS
-echo "-Xmx8G ${SERVER_JVM_EXTRA:-}" >> user_jvm_args.txt
+echo "-Xms${SERVER_XMX:-8G} -Xmx${SERVER_XMX:-8G} ${SERVER_JVM_EXTRA:-}" >> user_jvm_args.txt
 rm -rf crash-reports
 rm -f logs/latest.log
 # "stop" отправляем, как только сервер написал Done; выходим сразу, если сервер упал
