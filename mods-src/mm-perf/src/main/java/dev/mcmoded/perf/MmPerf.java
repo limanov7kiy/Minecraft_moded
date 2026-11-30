@@ -22,7 +22,7 @@ import org.slf4j.Logger;
 
 /**
  * Клиентские удобства сборки (docs/performance.md, docs/friends.md): Режим слабого ПК (кнопка в настройках видео + клавиша),
- * клавиши модов по умолчанию «Не назначено», подсказки о нехватке памяти, версия сборки в меню и заголовке окна,
+ * восстановление заводских клавиш модов, подсказки о нехватке памяти, версия сборки в меню и заголовке окна,
  * подпись на экране «Сохранение мира» (SaveWatch). Миксины JEI — в mm_perf.mixins.json.
  */
 @Mod("mm_perf")
@@ -55,15 +55,8 @@ public final class MmPerf {
         Minecraft mc = Minecraft.getInstance();
         if (!keysDone && mc.options != null && mc.getOverlay() == null) {   // настройки загружены, игра дошла до меню
             keysDone = true;
-            String assign = System.getProperty("mm_perf.selftest.assign");   // тест: «игрок сам назначил» клавишу до миграции
-            if (assign != null) {
-                for (KeyMapping m : mc.options.keyMappings) {
-                    if (m.getName().equals(assign)) m.setKey(InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_F9));
-                }
-                KeyMapping.resetMapping();
-            }
             try {
-                KeyDefaults.apply(mc, KEY_NAME);
+                RestoreKeys.apply(mc, KEY_NAME);
             } catch (RuntimeException | LinkageError ex) {
                 LOGGER.warn("[mm_perf] клавиши модов не обработаны: {}", ex.toString());
             }
