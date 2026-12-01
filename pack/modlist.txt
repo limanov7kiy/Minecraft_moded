@@ -100,6 +100,26 @@ mr pollution-of-the-realms      # both: Pollution of the Realms / AdPother 8.1.5
 mr legendary-survival-overhaul
 mr serene-seasons
 
+## Хоррор и атмосфера — The Void Edition (выбор владельца 01.12 из разбора сборки FadeVIP; jar из архива сборки, разбор в docs/compat.md «Хоррор: The Void Edition»)
+#jar the_knocker-1.5.2-forge-1.20.1.jar              # both: The Knocker 1.5.2 (M_Productions, автор The Man From The Fog): сталкер «знает, где ты живёшь» — stalk/jumpscare/атака по ситуации, посещает спящего; без зависимостей
+#jar the_shade-1.4.1-1.20.1.jar                      # both: The Watching Shade 1.4.1 (Alexander_25): ночью/в пещерах ломает факелы, строит артефакты, ставит таблички; jumpscare
+#jar whos_there-1.4.1-forge-1.20.1.jar               # both: Who's There?: Ghost Players 1.4.1 (Sombrius, MCreator): призраки с похожими никами шумят при копке; White Eyes преследует в пещерах; не атакуют
+#jar minesis-2.0.2-forge-1.20.1.jar                  # both: Minesis 2.0.2: мимик — копирует скин/ник игрока (Mojang API) и реплики голоса через Simple Voice Chat; жертва и донор внешности — из онлайн-игроков, limanov7kiy исключён (mm-compat 0.5.21, MinesisPlayerFilterMixin + Guard, решение владельца 01.12); естественный спавн: только поверхность, один на сервер, кулдаун 15–60 мин, нужно ≥50 голосовых клипов (voicechatrecording); скины YSM не копирует (техограничение YSM — рендер только реальных игроков)
+#jar betterbloodoverlay-forge-1.20.1-2.2.0.jar       # both: Better Blood Overlay 2.2.0: следы крови на блоках
+#jar hardcorerevival-forge-1.20.1-20.1.19.jar        # both: Hardcore Revival 20.1.19 (Fuzs): смерть → лежишь 2400 тиков (2 мин), друг поднимает за 3 блока (40 тиков), иначе умираешь в могилу GraveStone; дефолты (решение владельца 01.12 «пусть по стандарту»); требует balm
+#jar LetYourFriendEating_1.1.3_1.20.1_Forge.jar      # both: Let Your Friend Eating! 1.1.3: кормление друзей с рук; требует cloth_config
+#jar holdtofeed-1.0.1-1.20.1-forge.jar               # both: Hold to Feed 1.0.1 — аддон LYFE: удерживай кнопку, чтобы покормить
+#jar Ping-Wheel-1.12.1-forge-1.20.1.jar              # both: Ping Wheel 1.12.1: метки-пинги на колесе, видны всем
+#jar the_wonderland-3.0.3-1.20.1-forge.jar           # both: wonderland.jar (The Wonderland) 3.0.3, ARG-хоррор: 25 уровней-измерений и 32 сущности — следят и утаскивают игрока (вход НЕ через кровать), выход — белый Pillar; GeckoLib; граница мира на the_wonderland:* снята (mm-compat 0.5.21, решение владельца 01.12); известные баги: туман с оптимизаторами (Embeddium/Oculus), фолл-дамаг при TPS-просадках
+#jar NostalgicTweaks-mc1.20.1-Forge-2.0.0-beta.922.jar # both: Nostalgic Tweaks 2.0.0-beta.922: серверный форс твиков; включена ТОЛЬКО стамина (бег 23 с, восст. 12 с, NORMAL при движении, бесконечная в мирном) + HUD-полоса; вся «ностальгия» выключена в конфигах pack/config/nostalgic_tweaks/ (решение владельца 01.12 «главное, чтобы была стамина»); требует architectury
+#jar Enhanced-Celestials-2-Core-Forge-1.20.1-1.0.3.3.jar # both: Enhanced Celestials 2 Core 1.0.3.3 (форк Corgi Taco): лунные события (кровавая луна и др.); выбор владельца 01.12 «было бы неплохо»; требует Corgilib + Data_Anchor
+#jar Enhanced-Celestials-2-Default-Lunar-Events-Forge-1.20.1-1.0.0.6.jar # both: EC2 Default Lunar Events 1.0.0.6 — набор событий луны для EC2
+#jar Enhanced-Celestials-2-Shaders-Forge-1.20.1-1.0.0.4-client.jar # client: EC2 Shaders 1.0.0.4 — шейдеры луны для Oculus (наша Oculus 1.8.0 совпадает с их сборкой); суффикс -client: на сервер не попадает (падал на DEDICATED_SERVER)
+#jar Corgilib-Forge-1.20.1-4.0.3.6.jar               # both: CorgiLib 4.0.3.6 — библиотека для Enhanced Celestials 2
+#jar Data_Anchor-forge-1.20.1-1.0.0.23.jar           # both: Data Anchor 1.0.0.23 — библиотека для Enhanced Celestials 2
+#jar voicechatrecording-1.20.1-2.1.jar               # both: Voice Chat Recording 2.1 (Max Henkel): запись голосового чата в WAV — клипы питают Minesis (мимик учится голосам); записи лежат на диске сервера/клиента (приватность: решение владельца 01.12 «голосовой стек по возможности»)
+#jar voice-physics-forge-neoforge-2.12.3+mc1.16.5-26.x.jar # both: Voice Physics 2.12.3: физика голоса (затухание за стенами); требует voicechat
+
 ## Удобство и мультиплеер
 mr polymorph
 mr more_avaritia              # both: MoreAvaritia 2.5 (KaszubDev, ARR): расширение Avaritia — «мутированные» забавные предметы/контент (по мотивам видео «ВЕЧНЫЙ мод», решение владельца 13.11)

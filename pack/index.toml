@@ -4259,6 +4259,14 @@ hash = "6fe617baa7128945f713c41b2752b4e14ecac3a4e59507176f781a6e82d95f1e"
 [[files]]
 file = "config/modernfix-mixins.properties"
 hash = "bc2e8a7a2f7a70796a6e2e97f3410275be73879cf576b463bcd3e429a5922a9f"
+[[files]]
+file = "config/nostalgic_tweaks/nostalgic_tweaks-server.json"
+hash = "a5d0f6dc7f1a7a30344fc3743b8ccf71cdce32fec35983cf0d4f5927b8ee72cd"
+
+[[files]]
+file = "config/nostalgic_tweaks/nostalgic_tweaks.json"
+hash = "77d46b4ef9a1a1617dc7487a5fc2eb6586971cf4c0d9b55e57c89b2a99379512"
+
 
 [[files]]
 file = "config/sereneseasonsplus-common.toml"
@@ -6232,6 +6240,38 @@ hash = "2c96275a242d9238631c1bccbb6df1342f3c08f4276dba05e93921f06354c8a5"
 [[files]]
 file = "kubejs/startup_scripts/space_rockets_list.js"
 hash = "56a5eae4fbd7007e550db9c67b4b9d41a480b57a32300c9a97e89ee3c32cb368"
+[[files]]
+file = "mods/Corgilib-Forge-1.20.1-4.0.3.6.jar"
+hash = "6f337ceae789bd31f39c0c4e1bfa1bc094dbfcc2d8e4eee3c8b6f50750891298"
+[[files]]
+file = "mods/Data_Anchor-forge-1.20.1-1.0.0.23.jar"
+hash = "9169d2387acc9cf00d6747fdf4b43111dde99ac5ca00f84de687d8d5502c23c7"
+[[files]]
+file = "mods/Enhanced-Celestials-2-Core-Forge-1.20.1-1.0.3.3.jar"
+hash = "00c1d88e999ab5ce732e1e9fd2570c1881241323a50574f9b21df09a9e6a9271"
+[[files]]
+file = "mods/Enhanced-Celestials-2-Default-Lunar-Events-Forge-1.20.1-1.0.0.6.jar"
+hash = "f62538f9a43b26e8dd3dd814b94556be298e9d16c1eed996a014e3b6dda47ae1"
+[[files]]
+file = "mods/Enhanced-Celestials-2-Shaders-Forge-1.20.1-1.0.0.4-client.jar"
+hash = "2ce9f56c66a97f645ff249260a750f37a74c0e4ae0b2db9cbca73bdff4f0f0e2"
+[[files]]
+file = "mods/LetYourFriendEating_1.1.3_1.20.1_Forge.jar"
+hash = "000f5b42e1075d9c5969d3f74c8e4ea575444fff414633298de20d817b214102"
+[[files]]
+file = "mods/NostalgicTweaks-mc1.20.1-Forge-2.0.0-beta.922.jar"
+hash = "6581c29a2313776e63f6b37751725d981259e7c578a67c644a5b0b7355e87b8a"
+[[files]]
+file = "mods/Ping-Wheel-1.12.1-forge-1.20.1.jar"
+hash = "71692ad5d2b410ebcfbe3bb6bdf151c40ea75d012c75aff3c6c1a37abf9e8057"
+
+
+
+
+
+
+
+
 
 [[files]]
 file = "mods/The-Shooting-Star-Addition-SA-Series-1.9.1-Forge-1.20.1.jar"
@@ -6495,6 +6535,10 @@ metafile = true
 file = "mods/balm.pw.toml"
 hash = "92eef137f9ea740673053ec3604ddf3ed197f22fdf5e5da35c8364f88ad31650"
 metafile = true
+[[files]]
+file = "mods/betterbloodoverlay-forge-1.20.1-2.2.0.jar"
+hash = "19bd7936b4f8042af2d66c8d0ef8ad22fa63e833011ee76bb04d909a31ebbe83"
+
 
 [[files]]
 file = "mods/betterdays.pw.toml"
@@ -6924,6 +6968,14 @@ hash = "ffefab18ae5480ab13a1c1e98126d467040de1742ce9ae726c30dedf1dd1b721"
 file = "mods/guideme.pw.toml"
 hash = "7cbc557e23729a2ab1a0dfa8832359edb640a9c4b2f1919e7c43cd5c7ccfdf3c"
 metafile = true
+[[files]]
+file = "mods/hardcorerevival-forge-1.20.1-20.1.19.jar"
+hash = "5b8355559c394323f6810fb726de9be5d3f0ac6c316361aff838f8fde21576af"
+[[files]]
+file = "mods/holdtofeed-1.0.1-1.20.1-forge.jar"
+hash = "a39a029132ab30d36880798627f797fbda91c12c48b45c0fc9d6f49d5ebe3810"
+
+
 
 [[files]]
 file = "mods/ice-and-fire-dragons.pw.toml"
@@ -7182,15 +7234,19 @@ metafile = true
 file = "mods/mezzconfig.pw.toml"
 hash = "c25495262a852dc02886ec8c4b695f30e53264a2e3d881dd36ee9de16a1ef499"
 metafile = true
+[[files]]
+file = "mods/minesis-2.0.2-forge-1.20.1.jar"
+hash = "9241ddec810356264221a7f7a93dab519230687957caf64d9fa3d4b68c4cc932"
+
 
 [[files]]
 file = "mods/mm-autoupdate.pw.toml"
 hash = "f45f1b57f27105a1429c5bff712449509aefacfdbfe83da8597f3f4170e307f6"
 metafile = true
-
 [[files]]
-file = "mods/mm-compat-0.5.20.jar"
-hash = "63fd0ccc52a7d0d49ded76ab2bbce37b65b6a67632db5fbc36f801613e1c7e96"
+file = "mods/mm-compat-0.5.21.jar"
+hash = "b2f7d3682dca2529fd1f96aa7464bf9439b0874ffc39855fc62a8b9f54c8075d"
+
 
 [[files]]
 file = "mods/mm-perf-0.3.5-client.jar"
@@ -7552,6 +7608,18 @@ metafile = true
 file = "mods/the-undergarden.pw.toml"
 hash = "60b26d8a45735194cff94abb074ee218012f3592017b565d7dc3a40889c6708d"
 metafile = true
+[[files]]
+file = "mods/the_knocker-1.5.2-forge-1.20.1.jar"
+hash = "43af17f0400ed38bfc98be7bcc27c29c76a38f7472970bf83496c548abdec94e"
+[[files]]
+file = "mods/the_shade-1.4.1-1.20.1.jar"
+hash = "8b326d6051ea2d87432c9a7f2cba95c9c1eb0b6c7f0fe078480a70e7a3ad9e2b"
+[[files]]
+file = "mods/the_wonderland-3.0.3-1.20.1-forge.jar"
+hash = "9aed91198d8c9c33c4b6ec3e52655e127b6919918bbc1a0b80106ef66dcff44e"
+
+
+
 
 [[files]]
 file = "mods/timeless-and-classics-zero.pw.toml"
@@ -7636,10 +7704,18 @@ metafile = true
 file = "mods/vibrative-voice.pw.toml"
 hash = "080c385ec5a987b7fa6df332e808f5c8cbfa6d4c49f0d7e806f201359cad484e"
 metafile = true
+[[files]]
+file = "mods/voice-physics-forge-neoforge-2.12.3+mc1.16.5-26.x.jar"
+hash = "5a8a9452948825b761eaf6c43ed202fbe3fd32ced85a8f7760bd8f7a5a539a31"
+
 
 [[files]]
 file = "mods/voicechat-addons-forge-1.0.1.jar"
 hash = "600250aa1bf74927cc12cef52bbececd134d699cbfab251b0727dcccf465f7f4"
+[[files]]
+file = "mods/voicechatrecording-1.20.1-2.1.jar"
+hash = "fb5953b871d6846190b3f788a749473b20b48d5337b9a5a6aaa8bafe8eccb7d1"
+
 
 [[files]]
 file = "mods/vs-tournament-reforged.pw.toml"
@@ -7655,6 +7731,10 @@ metafile = true
 file = "mods/weather-storms-tornadoes.pw.toml"
 hash = "8669708ff6478c72e7c5aa8c25c66e8178bbb316a684b86505fc986631eae6a3"
 metafile = true
+[[files]]
+file = "mods/whos_there-1.4.1-forge-1.20.1.jar"
+hash = "26710c35a6f3f171e1f8526ad0a2ac2393caf1257e6872a2dbc8cf185a7d08e1"
+
 
 [[files]]
 file = "mods/wizardry-golems-0.2.0.jar"
