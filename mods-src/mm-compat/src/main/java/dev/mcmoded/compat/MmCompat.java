@@ -18,6 +18,7 @@ public class MmCompat {
         RadiationSuitShielding.register();
         modBus.addListener(GasMaskCompat::onSetup);
         MinecraftForge.EVENT_BUS.register(UnboundBorder.class);
+        MinecraftForge.EVENT_BUS.register(MinesisGuard.class);
         TextureShrinkPack.register(modBus);
     }
 }
