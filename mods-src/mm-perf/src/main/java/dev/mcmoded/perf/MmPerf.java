@@ -22,8 +22,8 @@ import org.slf4j.Logger;
 
 /**
  * Клиентские удобства сборки (docs/performance.md, docs/friends.md): Режим слабого ПК (кнопка в настройках видео + клавиша),
- * восстановление заводских клавиш модов, подсказки о нехватке памяти, версия сборки в меню и заголовке окна,
- * подпись на экране «Сохранение мира» (SaveWatch). Миксины JEI — в mm_perf.mixins.json.
+ * сброс клавиш модов на «Не назначено» (кроме JEI и ванильных, ModKeys), подсказки о нехватке памяти,
+ * версия сборки в меню и заголовке окна, подпись на экране «Сохранение мира» (SaveWatch). Миксины JEI — в mm_perf.mixins.json.
  */
 @Mod("mm_perf")
 public final class MmPerf {
@@ -56,7 +56,7 @@ public final class MmPerf {
         if (!keysDone && mc.options != null && mc.getOverlay() == null) {   // настройки загружены, игра дошла до меню
             keysDone = true;
             try {
-                RestoreKeys.apply(mc, KEY_NAME);
+                ModKeys.apply(mc, KEY_NAME);
             } catch (RuntimeException | LinkageError ex) {
                 LOGGER.warn("[mm_perf] клавиши модов не обработаны: {}", ex.toString());
             }
