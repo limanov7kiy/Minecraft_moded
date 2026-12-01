@@ -16,6 +16,11 @@ import net.minecraftforge.client.settings.KeyModifier;
  * непроверенного флага снятое откатывалось при каждом запуске). Заводские значения у клавиш не
  * перезаписываются — «Сбросить» в «Управлении» возвращает заводские, клавиша мода всегда доступна
  * для назначения заново. Ванильные и JEI не трогаются.
+ *
+ * <p>Исключение (решение владельца 02.12): клавиши пульта Stellar Remote ({@code
+ * key.shooting_star_demo.stellar_remote.*} — все навыки The Shooting Star и аддонов SA Series /
+ * SS-21 Quasar / SX-01 Solar Flare) остаются с заводскими значениями, как JEI; сброшенные ранее
+ * возвращаются к заводским один раз (поле {@code stellar_restored}).</p>
  */
 final class ModKeys {
     /** Имена ванильных {@code KeyMapping} 1.20.1 (net.minecraft.client.Options). */
@@ -25,6 +30,9 @@ final class ModKeys {
         "key.screenshot", "key.togglePerspective", "key.smoothCamera", "key.fullscreen", "key.spectatorOutlines",
         "key.swapOffhand", "key.saveToolbarActivator", "key.loadToolbarActivator", "key.advancements");
 
+    /** Префикс клавиш навыков пульта Stellar Remote (все аддоны регистрируют в одну категорию). */
+    private static final String STELLAR = "key.shooting_star_demo.stellar_remote.";
+
     private ModKeys() {
     }
 
@@ -33,25 +41,53 @@ final class ModKeys {
         return VANILLA.contains(n) || n.startsWith("key.hotbar.");
     }
 
+    private static boolean isExcluded(KeyMapping m, String ownKeyName) {
+        return isVanilla(m) || m.getName().equals(ownKeyName)
+            || m.getName().startsWith("key.jei.") || m.getName().startsWith(STELLAR);
+    }
+
     /** @return сколько клавиш модов сброшено (0, если миграция уже была). */
     static int apply(Minecraft mc, String ownKeyName) {
         JsonObject flag = PerfJson.read("restore");
-        if (flag.has("unbound_mods")) return 0;   // миграция была: назначенное игроком после неё не трогается
+
+        // 02.12: сброшенные ранее клавиши пульта Stellar Remote возвращаются к заводским — один раз.
+        int stellar = 0;
+        if (!flag.has("stellar_restored")) {
+            for (KeyMapping m : mc.options.keyMappings) {
+                if (m.getName().startsWith(STELLAR) && m.isUnbound()
+                    && !m.getDefaultKey().equals(InputConstants.UNKNOWN)) {
+                    m.setKeyModifierAndCode(m.getDefaultKeyModifier(), m.getDefaultKey());
+                    stellar++;
+                }
+            }
+            if (stellar > 0) {
+                KeyMapping.resetMapping();
+                mc.options.save();
+            }
+            flag.addProperty("stellar_restored", true);
+        }
+
+        // 01.12: сброс клавиш остальных модов — только если ещё не выполнялся.
         int reset = 0;
-        for (KeyMapping m : mc.options.keyMappings) {
-            if (isVanilla(m) || m.getName().equals(ownKeyName) || m.getName().startsWith("key.jei.")) continue;
-            m.setKeyModifierAndCode(KeyModifier.NONE, InputConstants.UNKNOWN);
-            reset++;
+        if (!flag.has("unbound_mods")) {
+            for (KeyMapping m : mc.options.keyMappings) {
+                if (isExcluded(m, ownKeyName)) continue;
+                m.setKeyModifierAndCode(KeyModifier.NONE, InputConstants.UNKNOWN);
+                reset++;
+            }
+            if (reset > 0) {
+                KeyMapping.resetMapping();
+                mc.options.save();
+            }
+            flag.addProperty("restored", true);        // история: 30.11 возврат заводских (0.3.3/0.3.4)
+            flag.addProperty("unbound_mods", true);
         }
-        if (reset > 0) {
-            KeyMapping.resetMapping();
-            mc.options.save();
+
+        PerfJson.write("restore", flag);
+        if (stellar > 0 || reset > 0) {
+            MmPerf.LOGGER.info("[mm_perf] клавиши: Stellar Remote возвращены к заводским ({}), моды сброшены ({})",
+                stellar, reset);
         }
-        JsonObject j = new JsonObject();
-        j.addProperty("restored", true);          // история: 30.11 возврат заводских (0.3.3/0.3.4)
-        j.addProperty("unbound_mods", true);      // 01.12: сброс клавиш модов, кроме JEI
-        PerfJson.write("restore", j);
-        MmPerf.LOGGER.info("[mm_perf] клавиши модов сброшены (кроме JEI): {}", reset);
         return reset;
     }
 }
