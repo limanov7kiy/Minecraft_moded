@@ -21,9 +21,10 @@ import net.minecraftforge.client.settings.KeyModifier;
  * <p>Исключения (решения владельца 02.12): клавиши пульта Stellar Remote остаются с заводскими
  * значениями, как JEI, и сброшенные ранее возвращаются к заводским один раз — это навыки
  * {@code key.shooting_star_demo.stellar_remote.*} (The Shooting Star и аддоны SA Series /
- * SS-21 Quasar / SX-01 Solar Flare) и меню пульта {@code key.shooting_star_demo.skill_menu}
+ * SS-21 Quasar / SX-01 Solar Flare) и меню пульта {@code key.rimulib.skill_menu}
  * (без него пультом нельзя воспользоваться: подсказка мода — «Press [%s] to open skill menu»).
- * Поля {@code stellar_restored} и {@code skill_menu_restored}.</p>
+ * Поля {@code stellar_restored} и {@code rimulib_menu_restored}; 0.3.7 искала ошибочное имя
+ * {@code key.shooting_star_demo.skill_menu} (это только строка перевода) — ничего не нашла.</p>
  */
 final class ModKeys {
     /** Имена ванильных {@code KeyMapping} 1.20.1 (net.minecraft.client.Options). */
@@ -35,8 +36,8 @@ final class ModKeys {
 
     /** Префикс клавиш навыков пульта Stellar Remote (все аддоны регистрируют в одну категорию). */
     private static final String STELLAR = "key.shooting_star_demo.stellar_remote.";
-    /** Клавиша меню пульта (The Shooting Star Demo). */
-    private static final String SKILL_MENU = "key.shooting_star_demo.skill_menu";
+    /** Клавиша меню пульта: регистрируется rimulib как key.rimulib.skill_menu, заводская — H (GLFW 72). */
+    private static final String SKILL_MENU = "key.rimulib.skill_menu";
 
     private ModKeys() {
     }
@@ -77,7 +78,7 @@ final class ModKeys {
         // 02.12: сброшенные ранее клавиши пульта Stellar Remote и его меню возвращаются к заводским — один раз.
         int returned = 0;
         returned += restoreOnce(flag, "stellar_restored", m -> m.getName().startsWith(STELLAR), mc);
-        returned += restoreOnce(flag, "skill_menu_restored", m -> m.getName().equals(SKILL_MENU), mc);
+        returned += restoreOnce(flag, "rimulib_menu_restored", m -> m.getName().equals(SKILL_MENU), mc);
 
         // 01.12: сброс клавиш остальных модов — только если ещё не выполнялся.
         int reset = 0;
