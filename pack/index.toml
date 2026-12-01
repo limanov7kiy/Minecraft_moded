@@ -7619,8 +7619,9 @@ file = "mods/the_shade-1.4.1-1.20.1.jar"
 hash = "8b326d6051ea2d87432c9a7f2cba95c9c1eb0b6c7f0fe078480a70e7a3ad9e2b"
 
 [[files]]
-file = "mods/the_wonderland-3.0.3-1.20.1-forge.jar"
-hash = "9aed91198d8c9c33c4b6ec3e52655e127b6919918bbc1a0b80106ef66dcff44e"
+file = "mods/the_wonderland.pw.toml"
+hash = "a13651eb115e460aa26bee62f92d06aba57e8b1082253f01dac764834c8b5112"
+metafile = true
 
 [[files]]
 file = "mods/timeless-and-classics-zero.pw.toml"
