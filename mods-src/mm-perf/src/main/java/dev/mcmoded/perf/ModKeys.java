@@ -3,6 +3,7 @@ package dev.mcmoded.perf;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.google.gson.JsonObject;
 import java.util.Set;
+import java.util.function.Predicate;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.settings.KeyModifier;
@@ -17,10 +18,12 @@ import net.minecraftforge.client.settings.KeyModifier;
  * перезаписываются — «Сбросить» в «Управлении» возвращает заводские, клавиша мода всегда доступна
  * для назначения заново. Ванильные и JEI не трогаются.
  *
- * <p>Исключение (решение владельца 02.12): клавиши пульта Stellar Remote ({@code
- * key.shooting_star_demo.stellar_remote.*} — все навыки The Shooting Star и аддонов SA Series /
- * SS-21 Quasar / SX-01 Solar Flare) остаются с заводскими значениями, как JEI; сброшенные ранее
- * возвращаются к заводским один раз (поле {@code stellar_restored}).</p>
+ * <p>Исключения (решения владельца 02.12): клавиши пульта Stellar Remote остаются с заводскими
+ * значениями, как JEI, и сброшенные ранее возвращаются к заводским один раз — это навыки
+ * {@code key.shooting_star_demo.stellar_remote.*} (The Shooting Star и аддоны SA Series /
+ * SS-21 Quasar / SX-01 Solar Flare) и меню пульта {@code key.shooting_star_demo.skill_menu}
+ * (без него пультом нельзя воспользоваться: подсказка мода — «Press [%s] to open skill menu»).
+ * Поля {@code stellar_restored} и {@code skill_menu_restored}.</p>
  */
 final class ModKeys {
     /** Имена ванильных {@code KeyMapping} 1.20.1 (net.minecraft.client.Options). */
@@ -32,6 +35,8 @@ final class ModKeys {
 
     /** Префикс клавиш навыков пульта Stellar Remote (все аддоны регистрируют в одну категорию). */
     private static final String STELLAR = "key.shooting_star_demo.stellar_remote.";
+    /** Клавиша меню пульта (The Shooting Star Demo). */
+    private static final String SKILL_MENU = "key.shooting_star_demo.skill_menu";
 
     private ModKeys() {
     }
@@ -43,29 +48,36 @@ final class ModKeys {
 
     private static boolean isExcluded(KeyMapping m, String ownKeyName) {
         return isVanilla(m) || m.getName().equals(ownKeyName)
-            || m.getName().startsWith("key.jei.") || m.getName().startsWith(STELLAR);
+            || m.getName().startsWith("key.jei.") || m.getName().startsWith(STELLAR)
+            || m.getName().equals(SKILL_MENU);
+    }
+
+    /** Разовый возврат заводских значений у клавиш, подошедших под условие (флаг в общем конфиге). */
+    private static int restoreOnce(JsonObject flag, String field, Predicate<KeyMapping> match, Minecraft mc) {
+        if (flag.has(field)) return 0;
+        int restored = 0;
+        for (KeyMapping m : mc.options.keyMappings) {
+            if (match.test(m) && m.isUnbound() && !m.getDefaultKey().equals(InputConstants.UNKNOWN)) {
+                m.setKeyModifierAndCode(m.getDefaultKeyModifier(), m.getDefaultKey());
+                restored++;
+            }
+        }
+        if (restored > 0) {
+            KeyMapping.resetMapping();
+            mc.options.save();
+        }
+        flag.addProperty(field, true);
+        return restored;
     }
 
     /** @return сколько клавиш модов сброшено (0, если миграция уже была). */
     static int apply(Minecraft mc, String ownKeyName) {
         JsonObject flag = PerfJson.read("restore");
 
-        // 02.12: сброшенные ранее клавиши пульта Stellar Remote возвращаются к заводским — один раз.
-        int stellar = 0;
-        if (!flag.has("stellar_restored")) {
-            for (KeyMapping m : mc.options.keyMappings) {
-                if (m.getName().startsWith(STELLAR) && m.isUnbound()
-                    && !m.getDefaultKey().equals(InputConstants.UNKNOWN)) {
-                    m.setKeyModifierAndCode(m.getDefaultKeyModifier(), m.getDefaultKey());
-                    stellar++;
-                }
-            }
-            if (stellar > 0) {
-                KeyMapping.resetMapping();
-                mc.options.save();
-            }
-            flag.addProperty("stellar_restored", true);
-        }
+        // 02.12: сброшенные ранее клавиши пульта Stellar Remote и его меню возвращаются к заводским — один раз.
+        int returned = 0;
+        returned += restoreOnce(flag, "stellar_restored", m -> m.getName().startsWith(STELLAR), mc);
+        returned += restoreOnce(flag, "skill_menu_restored", m -> m.getName().equals(SKILL_MENU), mc);
 
         // 01.12: сброс клавиш остальных модов — только если ещё не выполнялся.
         int reset = 0;
@@ -84,9 +96,9 @@ final class ModKeys {
         }
 
         PerfJson.write("restore", flag);
-        if (stellar > 0 || reset > 0) {
-            MmPerf.LOGGER.info("[mm_perf] клавиши: Stellar Remote возвращены к заводским ({}), моды сброшены ({})",
-                stellar, reset);
+        if (returned > 0 || reset > 0) {
+            MmPerf.LOGGER.info("[mm_perf] клавиши: пульт Stellar Remote/меню возвращены к заводским ({}), моды сброшены ({})",
+                returned, reset);
         }
         return reset;
     }

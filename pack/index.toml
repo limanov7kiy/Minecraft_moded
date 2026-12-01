@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "7c0782b8625b0dc703ba0085a739a92b783f524ecc4433b43cc3f69a55ea1e20"
+hash = "3437564dcd724f6781652746768ec96468fe58616c24b19a963c78823da6877f"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6210,6 +6210,10 @@ file = "kubejs/server_scripts/mm_reavaritia_balancer.js"
 hash = "5b0ea95040cd398aa726603d1b77102cc727d11b10d01a740c7d40da2e28e16e"
 
 [[files]]
+file = "kubejs/server_scripts/mm_tss_balancer.js"
+hash = "01432f4f6f3502ba82460995e7f4f707390aea52aebc275058dff3f32f98dcef"
+
+[[files]]
 file = "kubejs/server_scripts/orespawn_spawn_thin.js"
 hash = "9d58de2ac8432902fb858bebe2431a54c6fd40cb690b09769a64befd342aa6e7"
 
@@ -7249,8 +7253,8 @@ file = "mods/mm-compat-0.5.21.jar"
 hash = "b2f7d3682dca2529fd1f96aa7464bf9439b0874ffc39855fc62a8b9f54c8075d"
 
 [[files]]
-file = "mods/mm-perf-0.3.6-client.jar"
-hash = "ddf0e4ed955dd6e6bb4abe3bb40204356e1261f2176f84e23edd0e5af6293f0b"
+file = "mods/mm-perf-0.3.7-client.jar"
+hash = "8b27f8adc251a482750d678af6716748b5ce2bc705843c67e2a0ad5c10f8c777"
 
 [[files]]
 file = "mods/mnaoverpowered.pw.toml"
