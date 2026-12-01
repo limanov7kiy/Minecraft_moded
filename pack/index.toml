@@ -7193,9 +7193,8 @@ file = "mods/mm-compat-0.5.20.jar"
 hash = "63fd0ccc52a7d0d49ded76ab2bbce37b65b6a67632db5fbc36f801613e1c7e96"
 
 [[files]]
-file = "mods/mm-perf-0.3.4-client.jar"
-hash = "0f9e05133486f0e0cf7b354e043fddf29ab44f5052aa2e54a49d28a182c97add"
-
+file = "mods/mm-perf-0.3.5-client.jar"
+hash = "cffe43b157afeaa67839c4dc34fb584b29c002750bcebaa244110bf30bde5f6c"
 [[files]]
 file = "mods/mnaoverpowered.pw.toml"
 hash = "0a48579ca8d4575a0c2cadbee30a2f396591e86f1dabad4e41b5125c2c70dbef"

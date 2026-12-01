@@ -13,7 +13,7 @@ final class SelfTest {
         Options o = mc.options;
         int vanilla = 0, vanillaBound = 0, modded = 0, moddedBound = 0, moddedDefaultBound = 0;
         for (KeyMapping m : o.keyMappings) {
-            if (RestoreKeys.isVanilla(m)) {
+            if (ModKeys.isVanilla(m)) {
                 vanilla++;
                 if (!m.isUnbound()) vanillaBound++;
             } else {
