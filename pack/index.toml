@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "a054d184b7403c3a08c0948c7e1559f3932a11e5c59f7c32ed926af67b1d2a51"
+hash = "8b0bc8c4ef74f0084f3f4b287b4ed6343728a077837799c4baf0f7cfdfd3a4ec"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -7253,8 +7253,8 @@ file = "mods/mm-compat-0.5.21.jar"
 hash = "b2f7d3682dca2529fd1f96aa7464bf9439b0874ffc39855fc62a8b9f54c8075d"
 
 [[files]]
-file = "mods/mm-perf-0.3.8-client.jar"
-hash = "f1a6b36ee41c8e9b1fc707463e101a7ea1078d24bf57407db63d0e0e79e26372"
+file = "mods/mm-perf-0.3.9-client.jar"
+hash = "9908e378b59d5be635797bda7c5876b81026596017d2da8d5fb65e0b73ae477e"
 
 [[files]]
 file = "mods/mnaoverpowered.pw.toml"

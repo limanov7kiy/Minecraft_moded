@@ -21,9 +21,10 @@ import net.minecraftforge.client.settings.KeyModifier;
  * <p>Исключения (решения владельца 02.12): клавиши пульта Stellar Remote остаются с заводскими
  * значениями, как JEI, и сброшенные ранее возвращаются к заводским один раз — это навыки
  * {@code key.shooting_star_demo.stellar_remote.*} (The Shooting Star и аддоны SA Series /
- * SS-21 Quasar / SX-01 Solar Flare) и меню пульта {@code key.rimulib.skill_menu}
- * (без него пультом нельзя воспользоваться: подсказка мода — «Press [%s] to open skill menu»).
- * Поля {@code stellar_restored} и {@code rimulib_menu_restored}; 0.3.7 искала ошибочное имя
+ * SS-21 Quasar / SX-01 Solar Flare), меню пульта {@code key.rimulib.skill_menu} (заводская H —
+ * без него пультом не открыть меню: подсказка мода «Press [%s] to open skill menu») и скип
+ * катсцен {@code key.rimulib.cutscenes} (заводская J). Поля {@code stellar_restored},
+ * {@code rimulib_menu_restored}, {@code cutscenes_restored}; 0.3.7 искала ошибочное имя
  * {@code key.shooting_star_demo.skill_menu} (это только строка перевода) — ничего не нашла.</p>
  */
 final class ModKeys {
@@ -36,8 +37,9 @@ final class ModKeys {
 
     /** Префикс клавиш навыков пульта Stellar Remote (все аддоны регистрируют в одну категорию). */
     private static final String STELLAR = "key.shooting_star_demo.stellar_remote.";
-    /** Клавиша меню пульта: регистрируется rimulib как key.rimulib.skill_menu, заводская — H (GLFW 72). */
+    /** Клавиши пульта/мода: регистрируются rimulib. Заводские: меню — H (GLFW 72), скип катсцен — J (GLFW 74). */
     private static final String SKILL_MENU = "key.rimulib.skill_menu";
+    private static final String CUTSCENES = "key.rimulib.cutscenes";
 
     private ModKeys() {
     }
@@ -50,7 +52,7 @@ final class ModKeys {
     private static boolean isExcluded(KeyMapping m, String ownKeyName) {
         return isVanilla(m) || m.getName().equals(ownKeyName)
             || m.getName().startsWith("key.jei.") || m.getName().startsWith(STELLAR)
-            || m.getName().equals(SKILL_MENU);
+            || m.getName().equals(SKILL_MENU) || m.getName().equals(CUTSCENES);
     }
 
     /** Разовый возврат заводских значений у клавиш, подошедших под условие (флаг в общем конфиге). */
@@ -79,6 +81,7 @@ final class ModKeys {
         int returned = 0;
         returned += restoreOnce(flag, "stellar_restored", m -> m.getName().startsWith(STELLAR), mc);
         returned += restoreOnce(flag, "rimulib_menu_restored", m -> m.getName().equals(SKILL_MENU), mc);
+        returned += restoreOnce(flag, "cutscenes_restored", m -> m.getName().equals(CUTSCENES), mc);
 
         // 01.12: сброс клавиш остальных модов — только если ещё не выполнялся.
         int reset = 0;
