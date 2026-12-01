@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "4ea0c779146d0871fce5ebb2629e326e200a96319f8d8d319dd28d8106168f34"
+hash = "9ac07c46f95282e2252d3c87f62b8371eee77787f4af06187f75cbf55ec1cafc"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
