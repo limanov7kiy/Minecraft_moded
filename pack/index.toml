@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "8b0bc8c4ef74f0084f3f4b287b4ed6343728a077837799c4baf0f7cfdfd3a4ec"
+hash = "d675faea3bbc85e2455b3cf99ac1ccb120b3cf656443e847e9b6418e67e0d250"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6278,6 +6278,10 @@ file = "mods/Ping-Wheel-1.12.1-forge-1.20.1.jar"
 hash = "71692ad5d2b410ebcfbe3bb6bdf151c40ea75d012c75aff3c6c1a37abf9e8057"
 
 [[files]]
+file = "mods/TON-618-Addition-1.1.3-Forge-1.20.1.jar"
+hash = "40c91c1a93b30bb7a031fc4083f07552fbad1b1368eb35785adcd1b8d20f38e8"
+
+[[files]]
 file = "mods/The-Shooting-Star-Addition-SA-Series-1.9.1-Forge-1.20.1.jar"
 hash = "3b253e6cd9b39238dd4701025a67954b69f3e21205d4be6a55b421eb2feae7d3"
 
@@ -7636,6 +7640,10 @@ metafile = true
 file = "mods/tome-of-blood-rebirth.pw.toml"
 hash = "aed0a4dd5c3af6f1c2825d9e77319f5c9d49fc2be82f44e7eb5e7c614be06834"
 metafile = true
+
+[[files]]
+file = "mods/ton618-1.1.1-forge.jar"
+hash = "51ef8ebb9ffd0817475787888fcb172127234752ccc85f2c239b8b8787110c8a"
 
 [[files]]
 file = "mods/toomanyglyphs-1.20.1-2.3.2.12345.jar"

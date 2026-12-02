@@ -134,6 +134,8 @@ mr tweaked-controllers
 #jar ss-21-quasar               # both: The Shooting Star Addition [SS-21 Quasar] 1.8.0 (фан-аддон, Made with Claude): удар галактического масштаба с кинематикой из-за пределов Млечного Пути
 #jar shooting-star-solar-flare  # both: The Shooting Star Addition [SX-01 Solar Flare] 1.1.2 (фан-аддон): навык «Solar Flare» для Stellar Remote
 #jar rimulib                    # both: Rimulib 1.3.1 (rimuru_dev, ARR): библиотека-зависимость модов серии The Shooting Star (Demo/SA/Quasar/SolarFlare); требует Forge 1.20.1
+#jar ton618-1.1.1-forge.jar                    # both: TON 618 1.1.1 (rimuru_dev, ARR): чёрная дыра TON 618 в сборке — база для навыков пульта Stellar Remote (TA-01 Last Light, TA-02 Quasar Jets); heavy post-processing shaders; требует rimulib 1.2.4+
+#jar TON-618-Addition-1.1.3-Forge-1.20.1.jar   # both: TON 618 Addition 1.1.3 (adamko_10, фан-аддон): 2 навыка пульта — TA-01 Last Light и TA-02 Quasar Jets (наведение квазарного джета, кратер 200-600 блоков); требует TON 618 1.1.0+, rimulib 1.2.3+, SS-21 Quasar (для TA-02); добавлено по запросу владельца после «Quasar Jets is locked» (02.12)
 mr unbound                       # both: Unbound 0.15.4 (Moltea, AGPL-3.0): космос с собственной лором — 26 миров, планеты в реальном ночном небе, ракеты, исследования (jar подключён напрямую, CF file 9652402). Тест конфликтов с Ad Astra/Canary — 23.11           # both: Create: Tweaked Controllers 1.2.7 (getItemFromBlock, MIT): Advanced Linked Controller — пульт с настраиваемой (расширяемой) сеткой кнопок вместо базовых 6; мышь/клава/геймпад (просьба владельца 14.11)                   # both: Celestia: Shooting Stars 1.2.4 (MIT): синхронные метеорные потоки — чисто атмосфера
 mr jei
 mr jade
