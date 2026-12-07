@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "d675faea3bbc85e2455b3cf99ac1ccb120b3cf656443e847e9b6418e67e0d250"
+hash = "e559cd59a398b179976346a6c0462847201c8e6ba3e95bde6782cc9b1fceaa51"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6246,6 +6246,10 @@ file = "kubejs/startup_scripts/space_rockets_list.js"
 hash = "56a5eae4fbd7007e550db9c67b4b9d41a480b57a32300c9a97e89ee3c32cb368"
 
 [[files]]
+file = "mods/ArPhEx-6.0.4-beta-forge-1.20.1.jar"
+hash = "7fb5bdaa114e8283f66eceba52e35bb40317345689f26795a4a2707a388b26a3"
+
+[[files]]
 file = "mods/Corgilib-Forge-1.20.1-4.0.3.6.jar"
 hash = "6f337ceae789bd31f39c0c4e1bfa1bc094dbfcc2d8e4eee3c8b6f50750891298"
 
@@ -6284,6 +6288,10 @@ hash = "40c91c1a93b30bb7a031fc4083f07552fbad1b1368eb35785adcd1b8d20f38e8"
 [[files]]
 file = "mods/The-Shooting-Star-Addition-SA-Series-1.9.1-Forge-1.20.1.jar"
 hash = "3b253e6cd9b39238dd4701025a67954b69f3e21205d4be6a55b421eb2feae7d3"
+
+[[files]]
+file = "mods/ZoNiEx-1.2.1-forge-1.20.1.jar"
+hash = "57a71e8680009a18b8f2a76f337e83b0ac99dab9fbe07aea03a47b396ec2e1c5"
 
 [[files]]
 file = "mods/ad-astra-giselle-addon.pw.toml"
@@ -6528,6 +6536,10 @@ metafile = true
 file = "mods/attributes.pw.toml"
 hash = "6cf3028c6bbba1936405cd988a11626069676e678bc3caf440fe216bb0931f8c"
 metafile = true
+
+[[files]]
+file = "mods/awcapi-neoforge-1.20.1-1.0.3.jar"
+hash = "49e8ac5769f7b23532ffdcc1a4bb9f7da97b31c663554d0a95d2b72f9d2e4bd1"
 
 [[files]]
 file = "mods/azurelib.pw.toml"
@@ -7248,6 +7260,10 @@ file = "mods/minesis-2.0.2-forge-1.20.1.jar"
 hash = "9241ddec810356264221a7f7a93dab519230687957caf64d9fa3d4b68c4cc932"
 
 [[files]]
+file = "mods/mini-boss-boss-bars-1.20.1-1.0.181.jar"
+hash = "48c1d7780f29e91332d312152f482e38ddcaba18ba40ceec7222f2d4d19058ed"
+
+[[files]]
 file = "mods/mm-autoupdate.pw.toml"
 hash = "f45f1b57f27105a1429c5bff712449509aefacfdbfe83da8597f3f4170e307f6"
 metafile = true
@@ -7322,6 +7338,10 @@ hash = "35e0e3849243a3b17e86387cd24e98148e6daf501b5191c8fa3b725706ac03ee"
 file = "mods/northstar-redux.pw.toml"
 hash = "dd53bf68dcaa13977d4df6412a1290960d04c97a0515d363b87034b5dea54e23"
 metafile = true
+
+[[files]]
+file = "mods/nyfsspiders-Forge-1.20.1-3.0.2.jar"
+hash = "31adf31057c0f4a45866e29396ab4a382865a45b4923287358b4a2abb4a27c16"
 
 [[files]]
 file = "mods/occult-engineering.pw.toml"
@@ -7438,6 +7458,10 @@ hash = "a2dd286bd8602067f1c7e3f34bf410d1f7de8fd51262f329775396852c27310d"
 file = "mods/saturn.pw.toml"
 hash = "3602f220a9d98e89d44168a6e84dc7bb169fb8b8209b4b966288d1fa1c3650bc"
 metafile = true
+
+[[files]]
+file = "mods/scaryspider1.20.1bugsrepaired.jar"
+hash = "b194890fb173a3ec8b5a74ca357f2e3070c2692d331cf1d2c2c0cb4362754b57"
 
 [[files]]
 file = "mods/scp-foundation-requisites.pw.toml"
@@ -7621,6 +7645,10 @@ metafile = true
 [[files]]
 file = "mods/the_knocker-1.5.2-forge-1.20.1.jar"
 hash = "43af17f0400ed38bfc98be7bcc27c29c76a38f7472970bf83496c548abdec94e"
+
+[[files]]
+file = "mods/the_obsessed-1.5.2g-forge-1.20.1.jar"
+hash = "af31c86b4d544bbbb27537f6b9a173f1f9d0421be2df5013089aeae10b630aeb"
 
 [[files]]
 file = "mods/the_shade-1.4.1-1.20.1.jar"
