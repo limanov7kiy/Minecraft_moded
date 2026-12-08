@@ -19,6 +19,7 @@ public class MmCompat {
         modBus.addListener(GasMaskCompat::onSetup);
         MinecraftForge.EVENT_BUS.register(UnboundBorder.class);
         MinecraftForge.EVENT_BUS.register(MinesisGuard.class);
+        MinecraftForge.EVENT_BUS.register(MinesisYsmBridge.class);
         TextureShrinkPack.register(modBus);
     }
 }

@@ -1,0 +1,16 @@
+# Проверка связки Minesis × форк YSM 3.0 (mm-compat, MinesisYsmBridge) на выделенном сервере — без игрока.
+# TEST_COMMANDS=scripts/tests/ysm_mimic_commands.txt bash scripts/test-server.sh <стенд> <таймаут>.
+# Команды /minesis и /ysm ping требуют игрока, поэтому мимик ставится через /summon с NBT, как его сохраняет Minesis
+# (TargetPlayerUUID/AppearancePlayerUUID — int array; TargetPlayerName — строка). Позиция «~ ~ ~» с консоли — точка спавна.
+# Ожидаемые ответы: «The last model scan had no errors.» (или список «Model scan errors: N» — тогда смотреть сборку);
+# строка «mimic-alive» от сущности minesis:minesis_entity; затем «Removed a total of 1 entity».
+# В логе не должно быть «Minesis → YSM presentation failed» и «YSM player presentation API is unavailable».
+# Без игрока в образе модель не назначается (нет выбора модели, который носить) — сам рендер мимика
+# YSM-моделью игрока проверяется только с клиентом: игрок с выбранной моделью + /minesis me рядом с мимиком.
+#sleep 10
+ysm model errors
+execute in minecraft:overworld run summon minesis:minesis_entity ~ ~ ~ {NoAI:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,Tags:["mm_mimic"],TargetPlayerUUID:[I;-1,-2,-3,-4],TargetPlayerName:"mm_test"}
+#sleep 15
+execute as @e[type=minesis:minesis_entity,tag=mm_mimic] run say mimic-alive
+execute as @e[type=minesis:minesis_entity,tag=mm_mimic,limit=1] run data get entity @s TargetPlayerName
+kill @e[type=minesis:minesis_entity,tag=mm_mimic]
