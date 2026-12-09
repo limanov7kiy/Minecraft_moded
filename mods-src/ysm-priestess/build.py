@@ -11,7 +11,7 @@
 Геометрия, текстура, осколок Originium, формы предметов, глаза, плащ, позы колеса — свои (Minecraft_moded).
 
 Использование: python3 build.py [--out <папка>] [--preview <png>]
-Нужен jar YSM (ссылка — pack/mods/yes-steve-model.pw.toml), кэш — build/.
+Нужен jar YSM 2.6.5 (закреплён в YSM_265; пока в сборке YSM 2.x — по его метафайлу), кэш — build/.
 """
 import argparse, copy, hashlib, io, json, math, pathlib, re, sys, tomllib, urllib.request, zipfile, zlib
 import numpy as np
@@ -24,8 +24,22 @@ TEX = 256
 
 
 # ======================================================================= база default из jar YSM
+# Скелет и анимации «default» — из jar YSM 2.6.5: наши модели в формате 2.x, поэтому источник закреплён здесь.
+# В сборке может стоять и YSM 3.x — у него встроенные модели в другом формате и по другим путям.
+YSM_265 = {
+    "filename": "ysm-2.6.5-forge+mc1.20.1-release.jar",
+    "download": {"url": "https://cdn.modrinth.com/data/86xjpqqS/versions/Zqooxsd2/ysm-2.6.5-forge%2Bmc1.20.1-release.jar",
+                 "hash": "f3b2c5e7a6928582c7af58c1011a7347558af221389d32d3727af93cdf21f8971de634be3ce62a03859f60f6272f767e037b5ae22918d6dcec37548f56664aa7"},
+}
+
+
 def ysm_default():
-    meta = tomllib.loads((ROOT / "pack" / "mods" / "yes-steve-model.pw.toml").read_text())
+    meta = YSM_265
+    pack_meta = ROOT / "pack" / "mods" / "yes-steve-model.pw.toml"
+    if pack_meta.exists():
+        current = tomllib.loads(pack_meta.read_text())
+        if current["filename"].startswith("ysm-2."):
+            meta = current
     cache = HERE / "build" / meta["filename"]
     if not cache.exists():
         cache.parent.mkdir(exist_ok=True)
@@ -961,7 +975,9 @@ def forms(G, side, hp):
 
 
 # ======================================================================= анимации и логика
-GLOW = "ysm.second_order('pr_glow', (ysm.swinging || q.is_using_item || (v.chat_glow ?? 0) > 0 || (v.roaming.pr_eyes ?? 0)) ? 1 : 0, 1.6, 1, 0)"
+# v.chat_glow — вспышка при сообщении в чат в YSM 2.x (ставит серверный скрипт ysm_chat_glow.js);
+# v.roaming.chat_glow — то же в YSM 3.x (серверной команды там нет, переменную ставит клиент: mm-compat YsmChatGlow)
+GLOW = "ysm.second_order('pr_glow', (ysm.swinging || q.is_using_item || (v.chat_glow ?? 0) > 0 || (v.roaming.chat_glow ?? 0) > 0 || (v.roaming.pr_eyes ?? 0)) ? 1 : 0, 1.6, 1, 0)"
 
 
 def form_vis(side, i):

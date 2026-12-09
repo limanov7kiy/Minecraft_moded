@@ -1,12 +1,12 @@
 name = "Minecraft_moded"
 author = "limanov7kiy"
-version = "2026.12.09-1"
+version = "2026.12.09-2"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "350c548a6d7cd73d55e61e9dd137bd7be40896987aae16f8921db68e65417949"
+hash = "b0d1ad30bcc23108b9cfec617de42d49115e60da3078977bf8dfb97fb004497c"
 
 [versions]
 forge = "47.4.26"

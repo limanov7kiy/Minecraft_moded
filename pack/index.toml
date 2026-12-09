@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "1467e7f1db65d4474a2d7f693abb00824937cd7d42855c7e8de44576ce6ca5db"
+hash = "bd9662920bf567a2a44152f92477b04244f1863d1cc8ca589b6e31ad23d513da"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -5355,7 +5355,7 @@ hash = "49ea051e16a172a6bb34afedd5e9946109112e8b8dec84224ae2a44247ab5154"
 
 [[files]]
 file = "config/yes_steve_model/custom/priestess/animations/main.animation.json"
-hash = "e5a1440eba90c254d6a6cd354740053127fd0ac008798eae5a0d18412351eeac"
+hash = "cdbaec73d90909e53281548cd4e87fe8270268a51795ac9977187326f5bccf51"
 
 [[files]]
 file = "config/yes_steve_model/custom/priestess/animations/tac.animation.json"
@@ -6227,7 +6227,7 @@ hash = "d35a677aabcb95f98027c73562f8fe5c4ccf01c5996ae81107ca840a0cbf1397"
 
 [[files]]
 file = "kubejs/server_scripts/ysm_chat_glow.js"
-hash = "d8b36088a29449b83a0a20956a194534ff0dc3a6dd287b09ffde38721d6713a2"
+hash = "d1dba9442425a2c9a9231cc912f748be81ad03f4580ac619056d2aaa3297e3b8"
 
 [[files]]
 file = "kubejs/server_scripts/ysm_priestess_forms.js"
@@ -6914,6 +6914,11 @@ hash = "c83385838fbf5cdd40684e5f6d4b7bcc2126de4abca229a60b7063e57a5a4615"
 metafile = true
 
 [[files]]
+file = "mods/fast-noise.pw.toml"
+hash = "af776888ac0f8cfceea87a7648f737205afe00a3074653ec537a65d84375c9f0"
+metafile = true
+
+[[files]]
 file = "mods/fastfurnace.pw.toml"
 hash = "372aabbdc69fe63317c017cd8a323e6b8f52ebf070780a3a135be9f67555b8d4"
 metafile = true
@@ -7269,8 +7274,8 @@ hash = "f45f1b57f27105a1429c5bff712449509aefacfdbfe83da8597f3f4170e307f6"
 metafile = true
 
 [[files]]
-file = "mods/mm-compat-0.5.23.jar"
-hash = "3ed89d056a38183673bcbb51745f781bb7f803abd6b0a0d2a8d94e5aaff96a07"
+file = "mods/mm-compat-0.5.24.jar"
+hash = "19c5f634cdeb393eb3f8fd84360e862c0e933bcf8130f52ff249e052ba06a121"
 
 [[files]]
 file = "mods/mm-perf-0.3.9-client.jar"

@@ -55,9 +55,11 @@ rm -f logs/latest.log
 # "stop" отправляем, как только сервер написал Done; выходим сразу, если сервер упал
 mkfifo -m 600 .stdin 2>/dev/null || true
 # Windows: run.sh собирает unix-только classpath (разделитель ":") — java.exe падает на InvalidPathException;
-# запускаем run.bat (win_args.txt), stdin-механика та же / on Windows use run.bat (win_args.txt)
+# запускаем run.bat (win_args.txt). stdin — только через cat: java.exe не читает дескриптор fifo напрямую (поток
+# консоли падает с «Неверный дескриптор», команды и stop не доходят, сервер в конце убивает timeout); cat держит fifo
+# и отдаёт строки обычным pipe / on Windows use run.bat (win_args.txt) and feed stdin through cat, not the fifo itself
 case "$(uname -s)" in
-  MINGW*|MSYS*|CYGWIN*) timeout "$tmo" cmd //c run.bat nogui < .stdin > console.log 2>&1 & pid=$! ;;
+  MINGW*|MSYS*|CYGWIN*) cat .stdin | timeout "$tmo" cmd //c run.bat nogui > console.log 2>&1 & pid=$! ;;
   *) timeout "$tmo" ./run.sh nogui < .stdin > console.log 2>&1 & pid=$! ;;
 esac
 exec 3>.stdin

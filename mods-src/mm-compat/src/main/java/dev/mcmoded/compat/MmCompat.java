@@ -1,9 +1,11 @@
 package dev.mcmoded.compat;
 
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 
 @Mod(MmCompat.MOD_ID)
 public class MmCompat {
@@ -20,6 +22,10 @@ public class MmCompat {
         MinecraftForge.EVENT_BUS.register(UnboundBorder.class);
         MinecraftForge.EVENT_BUS.register(MinesisGuard.class);
         MinecraftForge.EVENT_BUS.register(MinesisYsmBridge.class);
+        YsmLegacyModels.migrate();
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            YsmChatGlow.register();
+        }
         TextureShrinkPack.register(modBus);
     }
 }
