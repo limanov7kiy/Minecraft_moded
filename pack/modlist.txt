@@ -152,7 +152,7 @@ mr sophisticated-backpacks
 mr gravestone-mod
 mr xaeros-minimap         # клиент
 mr xaeros-world-map       # клиент
-mr yes-steve-model        # модели игроков (нативный код: Windows/Linux x64, macOS не поддерживается)
+#jar ysm-3.0-snap2-forge+mc1.20.1-mm1.jar  # both: наш форк снапшота YSM 3.0 (Apache-2.0, источник YesSteveModel fork/3.0-snap2-mm1): мост Minesis→YSM (мимик в YSM-модели игрока, мм-compat 0.5.24); нативный код Windows/Linux x64, macOS не поддерживается; обновлять только пересборкой форка
 mr almostunified          # объединение дублей: один предмет на ресурс (config/almostunified)
 # Голосовой чат (UDP 24454, см. docs/hosting.md; конфиг сервера — config/voicechat/)
 mr simple-voice-chat        # both: сам голосовой чат, группы

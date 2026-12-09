@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "bd9662920bf567a2a44152f92477b04244f1863d1cc8ca589b6e31ad23d513da"
+hash = "3e85396def82dddb59d9948be5d7d291c87f50f2e4399179a24db4a2d57078ca"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -4744,11 +4744,6 @@ hash = "eb56c5229ab1a81e32d62f8bf6a42731db1e2d68fc186c557dcda7991c0ccc9e"
 metafile = true
 
 [[files]]
-file = "config/yes_steve_model/custom/azur_lane_ysmauthor/0005_Unknown_Rei-Ayanami.zip.pw.toml"
-hash = "d94210d758d584b509af9c374d3cf4e886066ddf6cd08bed843f31dc91e5ea4b"
-metafile = true
-
-[[files]]
 file = "config/yes_steve_model/custom/azur_lane_ysmauthor/0014_AL_AL_v1.1.ysm.pw.toml"
 hash = "806d78946d16b7205def1102cf048122f31cbfa754e4b5158ca7e4af19f81bf0"
 metafile = true
@@ -4801,11 +4796,6 @@ metafile = true
 [[files]]
 file = "config/yes_steve_model/custom/azur_lane_ysmauthor/0045_AL_Fusou_v2.4.9.ysm.pw.toml"
 hash = "adc599153b0329996e767d7f8bf574cc1a3e1431775f72419ad9412569b56d02"
-metafile = true
-
-[[files]]
-file = "config/yes_steve_model/custom/azur_lane_ysmauthor/0045_AL_Fusou_v2.4.9_1.ysm.pw.toml"
-hash = "4d3cb52d78a6debbd349a3d2db756130048277edf2a397fdce28ed7904b85523"
 metafile = true
 
 [[files]]
@@ -7575,6 +7565,11 @@ file = "mods/ss-21-quasar-1.8.0-forge.jar"
 hash = "e2136ef30a23c3688e27044121cff1df497a7e907d03bf8fb47b4c122a858fc0"
 
 [[files]]
+file = "mods/starlight.pw.toml"
+hash = "da83e6cc95f284c5c763b93df08955f99461594968c8fe0b09373eded08c272a"
+metafile = true
+
+[[files]]
 file = "mods/structure-gel-api.pw.toml"
 hash = "0a1893b4abfd0e7243095240b329552c082dd3fa7874b43e9b43c94812875472"
 metafile = true
@@ -7817,9 +7812,8 @@ hash = "f3b3d035b89519faccc4ddd8b0b4407ce96c0eb49068fe50a445d43a3baa8bea"
 metafile = true
 
 [[files]]
-file = "mods/yes-steve-model.pw.toml"
-hash = "6008940c3cab0fcf660f78fa5ad81a2ad6ca382f913e8cdd546086cab0dba19a"
-metafile = true
+file = "mods/ysm-3.0-snap2-forge+mc1.20.1-mm1.jar"
+hash = "338da11437052e4dba8bfa88b4d2b59c02979ac0e8bc4ab218ab6c607b2d58b7"
 
 [[files]]
 file = "mods/zeta.pw.toml"
