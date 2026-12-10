@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "0f96fd8d4aba27dbfadce9c9b421d17b328eb99e09140861cc093cec575d72c9"
+hash = "155861851e4a6701c9f0d4aae7947fe1da110369bf486bbac66de87e0fbabd3a"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -7265,7 +7265,7 @@ metafile = true
 
 [[files]]
 file = "mods/mm-compat-0.5.25.jar"
-hash = "e2ea2c4fca60ba7744b5b836f58ab5c905ccacd5f6a2407afd565d968461705a"
+hash = "c38dd8e4b0eee2f3b0691121985e835b9d0fd6d9bcb85e99ea669871b50273a7"
 
 [[files]]
 file = "mods/mm-perf-0.3.9-client.jar"
@@ -7856,3 +7856,7 @@ metafile = true
 file = "resourcepacks/russian-delight.pw.toml"
 hash = "afcd7b135787e17fd9e33692c615af916202e9ea9f5a3ad34a075fc466de0bb8"
 metafile = true
+
+[[files]]
+file = "tacz/HaloWeaponPack-v1.6.0.zip"
+hash = "19e322f472494bfce722613beb041fd6f0e4fa4a97b32eac280872254805a93c"
