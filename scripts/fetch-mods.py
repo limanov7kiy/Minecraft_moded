@@ -5,7 +5,7 @@
 Свой мод с .pw.toml и url на raw GitHub (mm-autoupdate, side=server): если jar лежит в pack/mods/ и хэш совпал — берётся оттуда,
 без сети (до слияния PR ссылка на ветку сборки ещё не работает).
 Использование: fetch-mods.py <server|client> <папка>"""
-import hashlib, http.client, pathlib, sys, time, tomllib, urllib.request
+import hashlib, http.client, os, pathlib, sys, time, tomllib, urllib.request, zipfile as _zipfile
 side, out = sys.argv[1], pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 pack = pathlib.Path(__file__).resolve().parent.parent / "pack" / "mods"
@@ -51,3 +51,38 @@ for j in pack.glob("*.jar"):  # собственные jar сборки (пат�
 for j in [*out.glob("*.jar"), *(out / "optional").glob("*.jar")]:  # лишнее (и устаревшее в optional/) удаляем
     if j not in keep:
         j.unlink(); print("removed", j.name)
+
+# Правило владельца 11.12: названия клавиш/настроек в меню «Управление» — английские (иначе поиск
+# по английскому имени не работает: «Yes Steve Model» ищется как «Да стив модель»). Вычищаем key.*
+# записи из ru_ru скачанных jar — сами описания/предметы остаются русскими (ru pack).
+import hashlib as _h
+stripped = 0
+for jp in sorted(out.glob("*.jar")):
+    try:
+        zz = _zipfile.ZipFile(str(jp))
+        changed = {}
+        for x in zz.namelist():
+            if x.endswith("ru_ru.json"):
+                try:
+                    dd = json.loads(zz.read(x).decode("utf-8", "surrogateescape"))
+                except Exception:
+                    continue
+                kk = [k for k in dd if k.startswith("key.")]
+                if kk:
+                    for k in kk:
+                        del dd[k]
+                    changed[x] = json.dumps(dd, ensure_ascii=False).encode("utf-8", "surrogateescape")
+        zz.close()
+        if changed:
+            tmp = str(jp) + ".tmp"
+            zin = _zipfile.ZipFile(str(jp))
+            with _zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as o:
+                for it in zin.infolist():
+                    o.writestr(it, changed.get(it.filename, zin.read(it.filename)))
+            zin.close()
+            os.replace(tmp, str(jp))
+            stripped += sum(changed.values())
+    except Exception:
+        pass
+if stripped:
+    print(f"stripped key.* ru_ru: {stripped}")
