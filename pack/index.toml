@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "4b20263759913822b11e20898c479b46e25bece00f6dcde2dba6d3cf3cb2f19e"
+hash = "bd03e7efe560a1f3823dc59e9ead386fabdeed623af803fa005999df275fc46c"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6994,6 +6994,11 @@ file = "mods/hardcorerevival-forge-1.20.1-20.1.19.jar"
 hash = "5b8355559c394323f6810fb726de9be5d3f0ac6c316361aff838f8fde21576af"
 
 [[files]]
+file = "mods/hexcasting.pw.toml"
+hash = "2825a74160e5bb9ead7fe14c6e03f5bf82261f41f1515841a37f76ef99367004"
+metafile = true
+
+[[files]]
 file = "mods/holdtofeed-1.0.1-1.20.1-forge.jar"
 hash = "a39a029132ab30d36880798627f797fbda91c12c48b45c0fc9d6f49d5ebe3810"
 
@@ -7005,6 +7010,11 @@ metafile = true
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "1a9564ded8e9cd1f843f9de7fc87ffbf73033aab51494205458b0e58cc0ab194"
+metafile = true
+
+[[files]]
+file = "mods/inline.pw.toml"
+hash = "47a610feb1223dbfdb2ccad6bbf2ef2f84ca46cd3316a31606c858f6f4452555"
 metafile = true
 
 [[files]]
@@ -7384,6 +7394,11 @@ metafile = true
 [[files]]
 file = "mods/patchouli.pw.toml"
 hash = "2242b76f7c4ee6d7f396a2d1380bee615d78408d00bff5cca38e4df777b18dc5"
+metafile = true
+
+[[files]]
+file = "mods/paucal.pw.toml"
+hash = "407c36558754a1035cc6b353741d8641013bdc166351ec2936f2351720c53101"
 metafile = true
 
 [[files]]
