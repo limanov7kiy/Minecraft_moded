@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "bd03e7efe560a1f3823dc59e9ead386fabdeed623af803fa005999df275fc46c"
+hash = "be7b6a3e4d74c376e8a162cc5b85c0e0b358eb5f58fe2de73b581f13477a9243"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6996,6 +6996,11 @@ hash = "5b8355559c394323f6810fb726de9be5d3f0ac6c316361aff838f8fde21576af"
 [[files]]
 file = "mods/hexcasting.pw.toml"
 hash = "2825a74160e5bb9ead7fe14c6e03f5bf82261f41f1515841a37f76ef99367004"
+metafile = true
+
+[[files]]
+file = "mods/hexerei.pw.toml"
+hash = "d87afd3ab3d2579268b4b9fbcc4a1ed775e2ecb98000e8c5e837c773dc4fd500"
 metafile = true
 
 [[files]]
