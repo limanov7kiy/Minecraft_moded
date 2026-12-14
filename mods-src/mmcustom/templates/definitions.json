@@ -1,0 +1,200 @@
+{
+ "_source": {
+  "melee_damage": "arkbranches:vanguard_charger/definitions.json",
+  "health_low": "arkbranches:vanguard_charger/definitions.json",
+  "melee_resistance": "arkbranches:defender_protector/definitions.json",
+  "ranged_resistance": "arkbranches:defender_protector/definitions.json",
+  "sprinting_speed_low": "arkbranches:guard_crusher/definitions.json",
+  "healing": "arkskills:medic/definitions.json",
+  "resistance": "arkskills:caster/definitions.json"
+ },
+ "melee_damage": {
+  "title": {
+   "translate": "skill.melee_damage"
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "strength"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:melee_damage",
+     "value": 0.03,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "health_low": {
+  "title": {
+   "translate": "skill.health_low"
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "health_boost"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.max_health",
+     "value": 1,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "melee_resistance": {
+  "title": {
+   "translate": "skill.melee_resistance"
+  },
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "diamond_chestplate"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:melee_resistance",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "ranged_resistance": {
+  "title": {
+   "translate": "skill.ranged_resistance"
+  },
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "shield"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:ranged_resistance",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "sprinting_speed_low": {
+  "title": {
+   "translate": "skill.sprinting_speed"
+  },
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "diamond_boots"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "healing": {
+  "title": {
+   "translate": "skill.healing"
+  },
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "regeneration"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:healing",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "resistance": {
+  "title": {
+   "translate": "skill.resistance"
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "resistance"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:resistance",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ }
+}

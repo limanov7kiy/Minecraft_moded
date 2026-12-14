@@ -1,0 +1,366 @@
+{
+ "_source": "arknights_skills-1.1.1: data/arkbranches/puffish_skills/categories/vanguard_charger/{skills,connections,experience}.json (геометрия одинакова во всех 25 ветках arkbranches)",
+ "skills": {
+  "3hxjo2h5pw744yat": {
+   "definition": "melee_damage",
+   "x": -288,
+   "y": 0,
+   "root": true
+  },
+  "l0108zl47pqdnz40": {
+   "definition": "sprinting_speed",
+   "x": -256,
+   "y": -32,
+   "root": false
+  },
+  "pxcrh25yvhaj2b2a": {
+   "definition": "health_low",
+   "x": -256,
+   "y": 32,
+   "root": false
+  },
+  "8pz02nixrfgxzjtk": {
+   "definition": "melee_damage",
+   "x": -224,
+   "y": 0,
+   "root": false
+  },
+  "tcq918n5t1j5jshz": {
+   "definition": "melee_damage",
+   "x": -160,
+   "y": 0,
+   "root": false
+  },
+  "zi7mzkk6auf2o0ga": {
+   "definition": "melee_damage",
+   "x": -96,
+   "y": 0,
+   "root": false
+  },
+  "tes389dxkzj45lpw": {
+   "definition": "melee_damage",
+   "x": -32,
+   "y": 0,
+   "root": false
+  },
+  "hxw349qq8tlcsg4b": {
+   "definition": "sprinting_speed",
+   "x": -192,
+   "y": 32,
+   "root": false
+  },
+  "1ol602tpro9eeqbp": {
+   "definition": "sprinting_speed",
+   "x": -128,
+   "y": -32,
+   "root": false
+  },
+  "03ct105hsc8lavxy": {
+   "definition": "sprinting_speed",
+   "x": -64,
+   "y": 32,
+   "root": false
+  },
+  "41vf1rrpwxg0wrw4": {
+   "definition": "health_low",
+   "x": -192,
+   "y": -32,
+   "root": false
+  },
+  "c6vawlxa6kp3ehz5": {
+   "definition": "health_low",
+   "x": -128,
+   "y": 32,
+   "root": false
+  },
+  "g9w8g2jqm0ptwfdh": {
+   "definition": "health_low",
+   "x": -64,
+   "y": -32,
+   "root": false
+  },
+  "g9vhf77b89vzesx5": {
+   "definition": "melee_damage",
+   "x": 32,
+   "y": 0,
+   "root": false
+  },
+  "79hnx4fovsd6odbz": {
+   "definition": "melee_damage",
+   "x": 96,
+   "y": 0,
+   "root": false
+  },
+  "qe219equmy1tpgdk": {
+   "definition": "melee_damage",
+   "x": 160,
+   "y": 0,
+   "root": false
+  },
+  "xfwr7jzyn90h4vgj": {
+   "definition": "melee_damage",
+   "x": 224,
+   "y": 0,
+   "root": false
+  },
+  "9pui27q2pmo4k6xv": {
+   "definition": "melee_damage",
+   "x": 288,
+   "y": 0,
+   "root": false
+  },
+  "hl14b9355v0ibv6p": {
+   "definition": "sprinting_speed",
+   "x": 0,
+   "y": -32,
+   "root": false
+  },
+  "rfkxoupzvdrbaoy7": {
+   "definition": "sprinting_speed",
+   "x": 64,
+   "y": 32,
+   "root": false
+  },
+  "q0jluidp7n61647e": {
+   "definition": "sprinting_speed",
+   "x": 128,
+   "y": -32,
+   "root": false
+  },
+  "jtqmsufcmhsux4l2": {
+   "definition": "sprinting_speed",
+   "x": 192,
+   "y": 32,
+   "root": false
+  },
+  "w4oibrl95149mr1e": {
+   "definition": "sprinting_speed",
+   "x": 256,
+   "y": -32,
+   "root": false
+  },
+  "cqrig9ecztygm14f": {
+   "definition": "health_low",
+   "x": 0,
+   "y": 32,
+   "root": false
+  },
+  "3g4fbbsti312mttp": {
+   "definition": "health_low",
+   "x": 64,
+   "y": -32,
+   "root": false
+  },
+  "up1ldplfg1qyh0wd": {
+   "definition": "health_low",
+   "x": 128,
+   "y": 32,
+   "root": false
+  },
+  "7iuuy0n3k74jbx7y": {
+   "definition": "health_low",
+   "x": 192,
+   "y": -32,
+   "root": false
+  },
+  "j7z7nv1e0mi56lam": {
+   "definition": "health_low",
+   "x": 256,
+   "y": 32,
+   "root": false
+  }
+ },
+ "connections": {
+  "normal": {
+   "unidirectional": [
+    [
+     "3hxjo2h5pw744yat",
+     "l0108zl47pqdnz40"
+    ],
+    [
+     "3hxjo2h5pw744yat",
+     "pxcrh25yvhaj2b2a"
+    ],
+    [
+     "l0108zl47pqdnz40",
+     "8pz02nixrfgxzjtk"
+    ],
+    [
+     "pxcrh25yvhaj2b2a",
+     "8pz02nixrfgxzjtk"
+    ],
+    [
+     "8pz02nixrfgxzjtk",
+     "41vf1rrpwxg0wrw4"
+    ],
+    [
+     "8pz02nixrfgxzjtk",
+     "hxw349qq8tlcsg4b"
+    ],
+    [
+     "41vf1rrpwxg0wrw4",
+     "tcq918n5t1j5jshz"
+    ],
+    [
+     "hxw349qq8tlcsg4b",
+     "tcq918n5t1j5jshz"
+    ],
+    [
+     "tcq918n5t1j5jshz",
+     "1ol602tpro9eeqbp"
+    ],
+    [
+     "tcq918n5t1j5jshz",
+     "c6vawlxa6kp3ehz5"
+    ],
+    [
+     "1ol602tpro9eeqbp",
+     "zi7mzkk6auf2o0ga"
+    ],
+    [
+     "c6vawlxa6kp3ehz5",
+     "zi7mzkk6auf2o0ga"
+    ],
+    [
+     "zi7mzkk6auf2o0ga",
+     "g9w8g2jqm0ptwfdh"
+    ],
+    [
+     "zi7mzkk6auf2o0ga",
+     "03ct105hsc8lavxy"
+    ],
+    [
+     "03ct105hsc8lavxy",
+     "tes389dxkzj45lpw"
+    ],
+    [
+     "g9w8g2jqm0ptwfdh",
+     "tes389dxkzj45lpw"
+    ],
+    [
+     "tes389dxkzj45lpw",
+     "hl14b9355v0ibv6p"
+    ],
+    [
+     "tes389dxkzj45lpw",
+     "cqrig9ecztygm14f"
+    ],
+    [
+     "hl14b9355v0ibv6p",
+     "g9vhf77b89vzesx5"
+    ],
+    [
+     "cqrig9ecztygm14f",
+     "g9vhf77b89vzesx5"
+    ],
+    [
+     "g9vhf77b89vzesx5",
+     "3g4fbbsti312mttp"
+    ],
+    [
+     "g9vhf77b89vzesx5",
+     "rfkxoupzvdrbaoy7"
+    ],
+    [
+     "3g4fbbsti312mttp",
+     "79hnx4fovsd6odbz"
+    ],
+    [
+     "rfkxoupzvdrbaoy7",
+     "79hnx4fovsd6odbz"
+    ],
+    [
+     "79hnx4fovsd6odbz",
+     "q0jluidp7n61647e"
+    ],
+    [
+     "79hnx4fovsd6odbz",
+     "up1ldplfg1qyh0wd"
+    ],
+    [
+     "q0jluidp7n61647e",
+     "qe219equmy1tpgdk"
+    ],
+    [
+     "up1ldplfg1qyh0wd",
+     "qe219equmy1tpgdk"
+    ],
+    [
+     "qe219equmy1tpgdk",
+     "7iuuy0n3k74jbx7y"
+    ],
+    [
+     "qe219equmy1tpgdk",
+     "jtqmsufcmhsux4l2"
+    ],
+    [
+     "7iuuy0n3k74jbx7y",
+     "xfwr7jzyn90h4vgj"
+    ],
+    [
+     "jtqmsufcmhsux4l2",
+     "xfwr7jzyn90h4vgj"
+    ],
+    [
+     "xfwr7jzyn90h4vgj",
+     "w4oibrl95149mr1e"
+    ],
+    [
+     "xfwr7jzyn90h4vgj",
+     "j7z7nv1e0mi56lam"
+    ],
+    [
+     "w4oibrl95149mr1e",
+     "9pui27q2pmo4k6xv"
+    ],
+    [
+     "j7z7nv1e0mi56lam",
+     "9pui27q2pmo4k6xv"
+    ]
+   ]
+  }
+ },
+ "experience": {
+  "experience_per_level": {
+   "type": "expression",
+   "data": {
+    "expression": "12000"
+   }
+  },
+  "sources": [
+   {
+    "type": "puffish_skills:increase_stat",
+    "data": {
+     "variables": {
+      "play_time": {
+       "operations": [
+        {
+         "type": "get_stat"
+        },
+        {
+         "type": "puffish_skills:test",
+         "data": {
+          "stat": "minecraft.custom:minecraft.play_time"
+         }
+        }
+       ]
+      },
+      "amount": {
+       "operations": [
+        {
+         "type": "get_increase_amount"
+        }
+       ]
+      }
+     },
+     "experience": [
+      {
+       "condition": "play_time",
+       "expression": "amount"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
