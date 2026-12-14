@@ -229,3 +229,7 @@ Protector); **Agent** — ближний урон +30%, скорость бег�
 (`categories/vanguard_charger/category.json` → `profession.vanguard_pioneer`); слой веток Защитника ссылается на несуществующие
 `arkbranches:defender_guardian` и `arkbranches:defender_juggermaut` (в журнале сервера жалоб нет — как это выглядит в игре, проверить).
 Уточнение к записи 2026.12.12-2: рывок Агента — не ПКМ, а клавиша активной силы Origins (`key.origins.primary_active`, по умолчанию G).
+Проверено журналом сервера после обновления (23:02, сборка 2026.12.14-6 на Millida): обновитель сам перезапустил пустой сервер в 22:53
+(маркер `.mm-autoupdate.idle-restart` записан), установка 22:54:54, загрузка 22:55–23:02:40 (Done, 338 с), панель — «Сервер запущен и принимает игроков».
+В журнале: `Data pack `mmcustom` loaded successfully!` (arkbranches и arkskills — тоже), ошибок сил Origins нет («Error loading power» / «missing powers» исчезли),
+краша нет. В игре по-прежнему не проверено. Живая проверка — игроками.
