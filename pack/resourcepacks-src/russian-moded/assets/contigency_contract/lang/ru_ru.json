@@ -292,9 +292,9 @@
   "item.contigency_contract.record_shard": "Осколок пластинки",
   "item.contigency_contract.rice_bowl": "Миска риса",
   "item.contigency_contract.rice_bowl.description_0": "§eЭто настоящее?",
-  "key.contigency_contract.close_difficulty": "Закрыть показ сложности",
-  "key.contigency_contract.open_helper": "Открыть помощника тегов",
-  "key.contigency_contract.open_selector": "Открыть выбор тегов",
+  "key.contigency_contract.close_difficulty": "Close Difficulty Showcase",
+  "key.contigency_contract.open_helper": "Open Tag Helper",
+  "key.contigency_contract.open_selector": "Open Tag Selector",
   "subtitles.bloodylinganggu": "Linganggu",
   "subtitles.bloodywolf": "Bloodywolf: Claim",
   "subtitles.xlpjno": "Bloodywolf: Нееет"

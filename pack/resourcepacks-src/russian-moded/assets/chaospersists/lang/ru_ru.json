@@ -425,5 +425,10 @@
   "jade.chaospersists.prince_grow.diamond_ready": "Рост: Алмазный блок скормлен",
   "jade.chaospersists.prince_grow.kills": "Убийства: %s / %s",
   "jade.chaospersists.prince_grow.food": "Еда: %s / %s",
-  "jade.chaospersists.prince_grow.days": "Дни: %s / %s"
+  "jade.chaospersists.prince_grow.days": "Дни: %s / %s",
+  "key.categories.chaospersists": "Chaos Persists",
+  "key.chaospersists.dragon_up": "Fly Up (Mount)",
+  "key.chaospersists.dragon_down": "Fly Down (Mount)",
+  "key.chaospersists.mount_fire_left": "Mount Projectile (Small)",
+  "key.chaospersists.mount_fire_right": "Mount Projectile (Big)"
 }

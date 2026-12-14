@@ -58,7 +58,9 @@
   "scylla_roar.sub": "Сцилла воет",
   "super_lightning_strike.sub": "Бьёт молния",
   "the_cataclysmfarer.sub": "Играет The Cataclysmfarer",
-  "key.cataclysm.boots_ability": "Способность ботинок",
-  "key.cataclysm.chestplate_ability": "Способность нагрудника",
-  "key.cataclysm.helmet_ability": "Способность шлема"
+  "key.cataclysm.boots_ability": "Cataclysm Boots Ability",
+  "key.cataclysm.chestplate_ability": "Cataclysm Chestplate Ability",
+  "key.cataclysm.helmet_ability": "Cataclysm Helmet Ability",
+  "key.categories.cataclysm": "Cataclysm Key Category",
+  "key.cataclysm.ability": "Cataclysm Ability"
 }

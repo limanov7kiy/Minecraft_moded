@@ -8,5 +8,6 @@
   "gui.taczaddon.gun_smith_table.failure.invalid_session": "сеанс верстака истёк",
   "gui.taczaddon.gun_smith_table.failure.source_changed": "использованные материалы изменились",
   "gui.taczaddon.gun_smith_table.failure.transaction_failed": "транзакция отклонена",
-  "key.categories.taczaddon": "Дополнение TaCZ"
+  "key.categories.taczaddon": "TaCZ addon",
+  "key.taczaddon.switch_gun.desc": "Quickly Switch Gun"
 }

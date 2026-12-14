@@ -1,0 +1,17 @@
+{
+  "key.category.yes_steve_model": "Yes Steve Model",
+  "key.yes_steve_model.animation_roulette.desc": "Open Animation Roulette",
+  "key.yes_steve_model.debug_animation.desc": "Open Animation Debug",
+  "key.yes_steve_model.extra_animation.0.desc": "Play Extra Animation 0",
+  "key.yes_steve_model.extra_animation.1.desc": "Play Extra Animation 1",
+  "key.yes_steve_model.extra_animation.2.desc": "Play Extra Animation 2",
+  "key.yes_steve_model.extra_animation.3.desc": "Play Extra Animation 3",
+  "key.yes_steve_model.extra_animation.4.desc": "Play Extra Animation 4",
+  "key.yes_steve_model.extra_animation.5.desc": "Play Extra Animation 5",
+  "key.yes_steve_model.extra_animation.6.desc": "Play Extra Animation 6",
+  "key.yes_steve_model.extra_animation.7.desc": "Play Extra Animation 7",
+  "key.yes_steve_model.extra_animation.none": "None",
+  "key.yes_steve_model.lock_roulette.desc": "Lock Roulette",
+  "key.yes_steve_model.open_extra_player_render.desc": "Extra Player Render Config",
+  "key.yes_steve_model.player_model.desc": "Open Player Model GUI"
+}

@@ -1,3 +1,7 @@
 {
-  "iris.keybind.wireframe": "Каркас (только одиночная)"
+  "iris.keybind.reload": "Reload Shaders",
+  "iris.keybind.shaderPackSelection": "Shaderpack Selection Screen",
+  "iris.keybind.toggleShaders": "Toggle Shaders",
+  "iris.keybind.wireframe": "Wireframe (SP only)",
+  "iris.keybinds": "Oculus"
 }

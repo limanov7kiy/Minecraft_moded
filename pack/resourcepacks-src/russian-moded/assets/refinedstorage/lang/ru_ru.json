@@ -39,6 +39,10 @@
   "sidebutton.refinedstorage.compare.2": "Совпадение NBT",
   "sidebutton.refinedstorage.grid.search_box_mode.4": "Синхронизация с JEI (двусторонняя)",
   "sidebutton.refinedstorage.grid.search_box_mode.5": "Синхронизация с JEI (двусторонняя, с автовыбором)",
-  "key.refinedstorage.openWirelessCraftingMonitor": "Монитор крафта (беспр.)",
-  "key.refinedstorage.openWirelessFluidGrid": "Жидкостный терминал (беспр.)"
+  "key.refinedstorage.openWirelessCraftingMonitor": "Open Wireless Crafting Monitor",
+  "key.refinedstorage.openWirelessFluidGrid": "Open Wireless Fluid Grid",
+  "key.refinedstorage.focusSearchBar": "Focus Grid Search Bar",
+  "key.refinedstorage.clearGridCraftingMatrix": "Clear Grid Crafting Matrix",
+  "key.refinedstorage.openWirelessGrid": "Open Wireless Grid",
+  "key.refinedstorage.openPortableGrid": "Open Portable Grid"
 }

@@ -1,3 +1,8 @@
 {
+  "key.category.talkingheads.talkingheads": "Talking Heads",
+  "talkingheads.keybinding.modSettings": "Settings Menu",
+  "talkingheads.keybinding.modToggle": "Enable/Disable mod",
+  "talkingheads.keybinding.modToggle.actionbar.false": "§7disabled",
+  "talkingheads.keybinding.modToggle.actionbar.true": "§7enabled",
   "talkingheads.modmenu.category.general.name": "§lОсновное"
 }

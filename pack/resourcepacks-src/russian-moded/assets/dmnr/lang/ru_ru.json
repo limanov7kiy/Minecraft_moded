@@ -76,6 +76,9 @@
   "tooltip.dmnr.fallen_angel_ring": "Туманную форму можно переключать при применении как заклинания, и она увеличивает скорость полёта!",
   "tooltip.dmnr.glass_cannon_belt": "Удваивает весь входящий и исходящий урон.",
   "tooltip.dmnr.sturdy_belt": "Уменьшает весь входящий и исходящий урон вдвое.",
-  "dmnr.key.use_spell_storing_ring": "DM&R: Браслет заклинаний",
-  "dmnr.key.togglenightvision": "DM&R: Ночное зрение"
+  "dmnr.key.use_spell_storing_ring": "DM&R: Use Bracelet of Spell Storing",
+  "dmnr.key.togglenightvision": "DM&R: Toggle Night Vision",
+  "key.categories.mma": "Modular Magic Armor",
+  "key.mma.spellbookopen": "Book Quick Select",
+  "dmnr.key.toggleflight": "DM&R: Toggle Flight"
 }

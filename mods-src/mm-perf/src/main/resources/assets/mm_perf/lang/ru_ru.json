@@ -1,6 +1,6 @@
 {
-  "key.categories.mm_perf": "Minecraft_moded: производительность",
-  "key.mm_perf.lowspec": "Режим слабого ПК: включить / вернуть",
+  "key.categories.mm_perf": "Minecraft_moded: performance",
+  "key.mm_perf.lowspec": "Low-end PC mode: toggle",
   "mm_perf.lowspec.button.on": "Режим слабого ПК",
   "mm_perf.lowspec.button.off": "Вернуть как было",
   "mm_perf.lowspec.on.title": "Режим слабого ПК включён",

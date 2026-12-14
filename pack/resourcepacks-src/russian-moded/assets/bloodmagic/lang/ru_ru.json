@@ -1,4 +1,7 @@
 {
+  "bloodmagic.keybind.cycle_holding_neg": "Cycle Sigil (-)",
+  "bloodmagic.keybind.cycle_holding_pos": "Cycle Sigil (+)",
+  "bloodmagic.keybind.open_holding": "Open Sigil of Holding",
   "itemGroup.bloodmagic.creativeTab": "Blood Magic",
-  "key.bloodmagic.category": "Магия крови"
+  "key.bloodmagic.category": "Blood Magic"
 }

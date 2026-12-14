@@ -1,4 +1,7 @@
 {
   "itemGroup.legendarysurvivaloverhaul": "Legendary Survival Overhaul",
+  "key.legendarysurvivaloverhaul.added_desc": "Show Description",
+  "key.legendarysurvivaloverhaul.body_health": "Show Body Health",
+  "key.legendarysurvivaloverhaul.title": "Legendary Survival Overhaul",
   "tooltip.legendarysurvivaloverhaul.modifiers.hand": "В основной или второй руке:"
 }

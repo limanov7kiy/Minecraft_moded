@@ -31,5 +31,7 @@
   "aether.pro_tips.line.aether_redux.veridium_infusion": "Инструменты из веридия можно временно улучшить, нажав по ним правой кнопкой мыши с осколком амброзия!",
   "aether.pro_tips.line.aether_redux.veridium_ore": "Время от времени в Эфире попадается синяя руда — веридий. Из неё делают декоративные блоки и полезные инструменты!",
   "aether.pro_tips.line.aether_redux.wynd_oats": "Можно посадить ветровой овёс, а когда он вырастет, из его даров приготовить вкусные бейглы!",
-  "gui.aether_redux.tip_color": "У советов от The Aether: Redux заголовок лавандового цвета!"
+  "gui.aether_redux.tip_color": "У советов от The Aether: Redux заголовок лавандового цвета!",
+  "key.aether_redux.category": "The Aether: Redux",
+  "key.aether_redux.shoot_fireball.desc": "Shoot Fireball"
 }

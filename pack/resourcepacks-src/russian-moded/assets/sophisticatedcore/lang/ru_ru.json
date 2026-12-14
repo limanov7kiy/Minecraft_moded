@@ -17,7 +17,8 @@
   "itemGroup.sophisticatedcore": "Sophisticated Core",
   "tooltip.sophisticatedcore.linked_storage.primary": "Основное связанное",
   "tooltip.sophisticatedcore.linked_storage.secondary": "Связано",
-  "key.sophisticatedcore.sort": "Сортировать хранилище",
-  "key.sophisticatedcore.transfer_to_inventory": "Перенести в инвентарь",
-  "key.sophisticatedcore.transfer_to_storage": "Перенести в хранилище"
+  "key.sophisticatedcore.sort": "Sort Storage/Backpack",
+  "key.sophisticatedcore.transfer_to_inventory": "Transfer to Inventory",
+  "key.sophisticatedcore.transfer_to_storage": "Transfer to Storage",
+  "key.category.sophisticatedcore.main": "Sophisticated Mods"
 }

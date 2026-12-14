@@ -5,6 +5,8 @@
   "entity.iceandfire.lightning_dragon_charge": "Заряд драконьей молнии",
   "entity.iceandfire.amphithere_arrow": "Стрела амфитеры",
   "bestiary_gui": "Бестиарий",
-  "key.dragon_change_view": "Камера дракона (3-е лицо)",
-  "key.dragon_down": "Слезть/снять малыша дракона"
+  "key.dragon_change_view": "Change 3rd person camera for dragon",
+  "key.dragon_down": "Dragon Down",
+  "key.dragon_strike": "Dragon Strike",
+  "key.dragon_fireAttack": "Dragon Breath"
 }

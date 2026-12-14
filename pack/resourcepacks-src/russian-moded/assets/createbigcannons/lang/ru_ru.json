@@ -28,5 +28,7 @@
   "tag.createbigcannons.sheet_copper": "Медный лист",
   "tag.createbigcannons.sheet_iron": "Железный лист",
   "tag.createbigcannons.sheet_steel": "Стальной лист",
-  "key.createbigcannons.pitch_mode": "Сменить режим лафета"
+  "key.createbigcannons.pitch_mode": "Change Carriage Mode",
+  "key.createbigcannons.category": "Create Big Cannons",
+  "key.createbigcannons.fire_controlled_cannon": "Fire Controlled Cannon"
 }

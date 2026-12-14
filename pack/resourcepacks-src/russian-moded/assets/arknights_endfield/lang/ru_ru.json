@@ -312,7 +312,7 @@
   "item.arknights_endfield.yazhen_spray_s": "Спрей яжэня S",
   "item.arknights_endfield.yazhen_syringe_a": "Шприц с яжэнем A",
   "item.arknights_endfield.yazhen_syringe_c": "Шприц с яжэнем C",
-  "key.endfield.open_storage": "Открыть хранилище",
+  "key.endfield.open_storage": "Open Storage",
   "message.no_enough_area": "Недостаточно места для установки",
   "protocol_anchor_core_port.tooltip1": "После разрушения блоков вокруг ядра протокола и его установки можно вставлять и извлекать предметы",
   "protocol_anchor_core_port.tooltip2": "ПКМ по предмету: настроить вывод только этого предмета",

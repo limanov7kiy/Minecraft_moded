@@ -23,5 +23,7 @@
   "power.origins.phantomize.name": "Облик фантома",
   "power.origins.velvet_paws.description": "Ваши шаги не создают вибраций, которые могли бы уловить ближайшие живые существа.",
   "power.origins.velvet_paws.name": "Бархатные лапы",
-  "key.origins.secondary_active": "Активная сила (вторая)"
+  "key.origins.secondary_active": "Active Power (Secondary)",
+  "key.origins.primary_active": "Active Power (Primary)",
+  "key.origins.view_origin": "View Origin"
 }

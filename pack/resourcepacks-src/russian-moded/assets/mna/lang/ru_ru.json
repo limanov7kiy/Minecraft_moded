@@ -399,12 +399,12 @@
   "item.mna_rune_marking_pair.adjust_upper": "Настройте верхние границы области.",
   "item.mna_rune_marking_pair.no_area_no_gui": "У этой пары не задана область.  Сначала щёлкните правой кнопкой по блоку, чтобы задать область.",
   "itemGroup.mna.items": "Mana and Artifice",
-  "key.cast-any-slot": "Заклинание: любой слот",
-  "key.cast-back-slot": "Заклинание: слот спины",
-  "key.cast-belt-slot": "Заклинание: слот пояса",
-  "key.cast-hand-slot": "Заклинание: слот Curios",
-  "key.open-belt-pouch": "Открыть поясную сумку",
-  "key.spellbookchord": "Комбинация книги заклинаний",
+  "key.cast-any-slot": "Cast Spell From Curios Spell, Belt, or Back Slot",
+  "key.cast-back-slot": "Cast Spell From Curios Back Slot",
+  "key.cast-belt-slot": "Cast Spell From Curios Belt Slot",
+  "key.cast-hand-slot": "Cast Spell From Curios Spell Slot",
+  "key.open-belt-pouch": "Open Belt Pouch",
+  "key.spellbookchord": "Spell Book Chord",
   "mna.commands.resetCodex.success": "Сброшены открытия кодекса у %s. Игроку нужно выйти и зайти снова, чтобы увидеть изменения.",
   "mna.constructs.feedback.activate_fail": "Я не смог активировать %s в %d, %d, %d, как вы просили. Прости, босс.",
   "mna.constructs.feedback.breaking": "Я ломаю %s в %d, %d, %d. Крушу! Ломаю!",
@@ -1097,6 +1097,7 @@
   "mna:tier_4/magic_level_60.title": "Волшебник",
   "mna:tier_4/craft_diamond_obsidian_construct.title": "Артефактор",
   "mna:tier_4/craft_a_t4_spell.title": "Мастер-ткач заклинаний",
-  "key.gui-key-modifier": "Модификатор открытия GUI",
-  "key.spellbookopen": "Быстрый выбор заклинаний"
+  "key.gui-key-modifier": "Container Gui Open Modifier",
+  "key.spellbookopen": "Spell Book Quick Select",
+  "key.categories.mna": "Mana and Artifice"
 }

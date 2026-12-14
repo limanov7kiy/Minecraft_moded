@@ -30,7 +30,7 @@
   "entity.natural_disasters.acidrain": "Кислотный дождь",
   "gui.natural_disasters.summonanydisaster.label_disasters": "Бедствия",
   "entity.natural_disasters.sinkhole": "Воронка",
-  "key.natural_disasters.opendisastersmenu": "Открыть меню бедствий",
+  "key.natural_disasters.opendisastersmenu": "Open disasters menu",
   "gui.natural_disasters.summonanydisaster.button_wildfire": "Лесной пожар",
   "item.natural_disasters.spawnmeteorshower_spawn_egg": "Яйцо призыва метеоритного дождя",
   "entity.natural_disasters.spawnmeteor": "Метеор",

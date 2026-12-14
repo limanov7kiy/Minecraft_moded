@@ -6,6 +6,6 @@
   "command.occultengineering.multiblock.not_found": "Мультиблок с id $1 не найден",
   "command.occultengineering.multiblock.success": "Мультиблок успешно установлен",
   "command.occultengineering.no_permission": "У вас нет прав на выполнение этой команды",
-  "key.categories.occultengineering.keys": "Оккультная инженерия",
-  "key.occultengineering.toggle_combined_goggles": "Потусторонние очки инженера"
+  "key.categories.occultengineering.keys": "Occult Engineering",
+  "key.occultengineering.toggle_combined_goggles": "Toggle Otherworldly Engineer's Goggles"
 }

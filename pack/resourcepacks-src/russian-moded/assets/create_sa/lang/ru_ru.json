@@ -1,5 +1,7 @@
 {
   "item_group.create_sa.create_stuff_additions_tab": "Create Stuff 'N Additions",
-  "key.create_sa.decrease_reach": "Уменьшить радиус дрона",
-  "key.create_sa.increase_reach": "Увеличить радиус дрона"
+  "key.create_sa.decrease_reach": "Decrease Drone Reach",
+  "key.create_sa.flying": "Flying",
+  "key.create_sa.increase_reach": "Increase Drone Reach",
+  "key.create_stuff_additions.flying": "Flying"
 }

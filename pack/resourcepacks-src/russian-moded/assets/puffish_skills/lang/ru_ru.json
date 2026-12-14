@@ -5,6 +5,7 @@
   "command.puffish_skills.level.set.success.multiple": "Установлен уровень %s в категории %s для игроков: %s",
   "command.puffish_skills.level.set.success.single": "Установлен уровень %s в категории %s для %s",
   "command.puffish_skills.no_level": "Уровень не включён для категории с ID %s",
+  "key.puffish_skills.open": "Open Skill Tree",
   "text.puffish_skills.buy_point": "Купить очко",
   "tooltip.puffish_skills.cost": "Стоимость: %s"
 }

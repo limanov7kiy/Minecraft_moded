@@ -1,5 +1,8 @@
 {
   "tacztweaks.config.title": "TaCZ Tweaks",
   "tacztweaks.config.tweaks.rps.name": "RPS",
+  "tacztweaks.key.reduceSensitivity": "Reduce Sensitivity",
+  "tacztweaks.key.tiltGun": "Tilt Gun",
+  "tacztweaks.key.unload": "Unload",
   "tacztweaks.property_diagrams.rps": "RPS"
 }

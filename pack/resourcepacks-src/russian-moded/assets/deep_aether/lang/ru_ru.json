@@ -10,5 +10,9 @@
   "aether.pro_tips.line.deep_aether.squashes": "§bПробовали ли вы зачаровывать тыквенные семена на алтаре?",
   "aether.pro_tips.line.deep_aether.sterling_aercloud": "§bСтерлинговые аэрооблака изредка встречаются у предела высоты строительства.",
   "gui.deep_aether.pro_tip": "§bСовет профессионала:",
-  "key.deep_aether.toggle_skyjade_transparency": "Прозрачность небесного камня"
+  "key.deep_aether.toggle_skyjade_transparency": "Toggle Skyjade Transparency",
+  "key.deep_aether.stratus_dash_ability.desc": "Activate Stratus Dash",
+  "key.deep_aether.slider_eye_ability": "Activate Slider Slam",
+  "key.deep_aether.hide_tooltips": "Hide Tooltips",
+  "key.deep_aether.category": "Deep Aether"
 }

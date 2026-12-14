@@ -27,6 +27,13 @@
   "item.traveloptics.preparation.tooltip_desc.dodge": "Перед началом ритуала обязательно нужно как следует подготовиться.",
   "item_group.traveloptics.traveloptics": "T.O Magic 'n Extras Items",
   "item_group.traveloptics.traveloptics_wip": "T.O Magic 'n Extras W.I.P",
+  "key.categories.traveloptics": "T.O Magic 'n Extras",
+  "key.traveloptics.ability1": "Ability 1",
+  "key.traveloptics.ability2": "Ability 2",
+  "key.traveloptics.ability3": "Ability 3",
+  "key.traveloptics.ability4": "Ability 4",
+  "key.traveloptics.lore_item_next": "Lore Item Next Page",
+  "key.traveloptics.lore_item_previous": "Lore Item Previous Page",
   "subtitles.eldritch_abyssamorph": "Потусторонний абиссаморф",
   "subtitles.traveloptics_ost": "Саундтрек Traveloptics",
   "ui.traveloptics.dragon_spirit_damage": "Урон Духа дракона: %d /0,15 с"

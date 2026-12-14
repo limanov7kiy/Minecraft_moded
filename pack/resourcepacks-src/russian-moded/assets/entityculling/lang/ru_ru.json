@@ -1,4 +1,6 @@
 {
   "text.entityculling.title": "EntityCulling",
-  "key.entityculling.toggle": "Отладка Entity Culling"
+  "key.entityculling.toggle": "Debug toggle culling",
+  "key.category.minecraft.text.entityculling.title": "EntityCulling",
+  "key.entityculling.toggleBoxes": "Show culling boxes"
 }

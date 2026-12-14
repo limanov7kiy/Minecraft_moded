@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "40e00b4d0ef0a06678aa380356200e48815feabefe728746363f8a0b3059cf9b"
+hash = "4015696fa9c6be81c7812232ba8078950d47e59e1850e0602ee8ca4952e267f3"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6492,7 +6492,7 @@ metafile = true
 
 [[files]]
 file = "mods/ars_elemental-1.20.1-0.6.8.0.jar"
-hash = "f9bba34e46ea897cd2fcc13fbaa97f74904a8e63ad318145c28424ab04d8ec13"
+hash = "2172db18ab7a4f43da49a2bb245b3d90f1c6cd8f7ce7905870dbc60e3f5ad40b"
 
 [[files]]
 file = "mods/ars_instrumentum-1.20.1-4.1.0.jar"
@@ -6653,7 +6653,7 @@ metafile = true
 
 [[files]]
 file = "mods/chaospersists-1.20.1-0.9.1.jar"
-hash = "68f9efb2641d0f59bd05b939364d04f30e1967a35b2e57485e272cc5665c31c0"
+hash = "f868d47bf5a8cf4a327df98ae896e9e0d55fd1bf1858f3d851e8a60c38ab6698"
 
 [[files]]
 file = "mods/chunky.pw.toml"
@@ -6939,7 +6939,7 @@ metafile = true
 
 [[files]]
 file = "mods/fishs-undead-rising-port-0.3.0.jar"
-hash = "5d12f9014eea0051f62232e35c60035e16a1f43d1e55790adb092bb70ed78790"
+hash = "91a5083ffd78ce6b5c6f90a57acec42d330b0feee4f1adf7618bb86df9052e0b"
 
 [[files]]
 file = "mods/forgeendertech.pw.toml"
@@ -7297,7 +7297,7 @@ hash = "b753f982f3021c2fa69eff1aa42b06790fc325e72dcb09fe8dd9812760340d12"
 
 [[files]]
 file = "mods/mm-perf-0.3.9-client.jar"
-hash = "8ce6304241ef4a3b11380ac31af38ff099559cea4a19622e869cf81fec430001"
+hash = "9908e378b59d5be635797bda7c5876b81026596017d2da8d5fb65e0b73ae477e"
 
 [[files]]
 file = "mods/mnaoverpowered.pw.toml"
@@ -7476,7 +7476,7 @@ metafile = true
 
 [[files]]
 file = "mods/ru-lang-1.0.0-client.jar"
-hash = "b0f692d46049b93cca34c4ea3cfd22ce12293c7dcde50f3f4e34921c7ca1f03d"
+hash = "1c585d9804b3b821650a36d7b8d075510a7154d6ed383980bc70b5cd971f94cf"
 
 [[files]]
 file = "mods/sarkazs_furnace_side_fables-0.2.3-forge-1.20.1.jar"
@@ -7716,7 +7716,7 @@ hash = "b2d6b4da7f7f81824ce13ace1d0c3cd2d03ef5edf0284a039bcf3112d5d82b80"
 
 [[files]]
 file = "mods/traveloptics-6.3.0-1.20.1-mmport.jar"
-hash = "7f281435b8c11503329e8083563f8ad4cc8bd91d282ac2e07f2e3b79a288b871"
+hash = "a427563e66516bc5abed1d5243054e31ac2f338e8859b170403361b22cc096c5"
 
 [[files]]
 file = "mods/tweaked-controllers.pw.toml"
@@ -7782,7 +7782,7 @@ metafile = true
 
 [[files]]
 file = "mods/voice-physics-forge-neoforge-2.12.3+mc1.16.5-26.x.jar"
-hash = "3fa40ed12bcc558b73b38ab7e7e602e82abd818af67035372b1fb58cb0a0d711"
+hash = "5a8a9452948825b761eaf6c43ed202fbe3fd32ced85a8f7760bd8f7a5a539a31"
 
 [[files]]
 file = "mods/voicechat-addons-forge-1.0.1.jar"
@@ -7846,7 +7846,7 @@ metafile = true
 
 [[files]]
 file = "mods/ysm-3.0-snap2-forge+mc1.20.1-mm1.jar"
-hash = "5733df1af78f71c1b8ff334c85ecdd4dc6ba0377e4dbe438f2754b3df5347f84"
+hash = "338da11437052e4dba8bfa88b4d2b59c02979ac0e8bc4ab218ab6c607b2d58b7"
 
 [[files]]
 file = "mods/zeta.pw.toml"
@@ -7864,11 +7864,11 @@ preserve = true
 
 [[files]]
 file = "resourcepacks/just-some-translations.zip"
-hash = "3ea2148a98f8512606b43e82203c71fdafa54c8d8148e49bf3e14210281b0aeb"
+hash = "dac71a33fe4eb0aa6f0bbfd5a2c857406239f1842c5bb33b00b142c2809f557d"
 
 [[files]]
 file = "resourcepacks/mploc-mods-v43.zip"
-hash = "c754223fc3bbcb62a0a13b9421c0621156900254e91e8ca77063120ff73f048f"
+hash = "fcc4a8050864c73aa3a011a7cdd8d031eea7639f7ab925c672ca3ba0d684cf3c"
 
 [[files]]
 file = "resourcepacks/potato-craft-8x.pw.toml"
