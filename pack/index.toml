@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "4015696fa9c6be81c7812232ba8078950d47e59e1850e0602ee8ca4952e267f3"
+hash = "31cdde776ca7bc2319116db97b4c8932c4965a9333de042ed5a04693f162e37e"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6688,10 +6688,6 @@ metafile = true
 file = "mods/codechicken-lib.pw.toml"
 hash = "f07afaba9decbc85bc7e6d07d5f8b44c3090963f369e27303f4d580a7017cac8"
 metafile = true
-
-[[files]]
-file = "mods/connectivity-1.20.1-7.7.jar"
-hash = "c77023b250e6d7227b8c1ca92c8dd071a0d98ceadf62cfd9736cdc0eb153b4f8"
 
 [[files]]
 file = "mods/contigency-contract-lite.pw.toml"
