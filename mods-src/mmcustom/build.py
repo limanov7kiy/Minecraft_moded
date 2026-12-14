@@ -18,7 +18,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 OUT = os.path.join(REPO, 'pack', 'mods', 'mm-origins-custom-%s.jar' % VERSION)
 NS = 'mmcustom'
 
@@ -219,19 +219,43 @@ for cat, (main, side_a, side_b) in TREES.items():
 put(f'data/{NS}/puffish_skills/config.json', {"version": 3, "categories": cats})
 
 # ---------- переводы: названия — английские (канон Arknights wiki), описания — русские ----------
+# Ключи — ровно как их ищет Origins 1.10 / Apoli 2.9 (PartialOrigin, PowerData): origin.<ns>.<ветка>.name,
+# power.<ns>.<путь с косой чертой>.name и такие же .description. Без суффикса — в окне выбора сырые ключи (R-027).
+P = f'power.{NS}.'
 RU = {
-    f"origin.{NS}.vanguard_standard_bearer": "Standard Bearer",
+    f"origin.{NS}.vanguard_standard_bearer.name": "Standard Bearer",
     f"origin.{NS}.vanguard_standard_bearer.description":
         "Знаменосец авангарда: союзники рядом с пустой главной рукой восстанавливают силы под вашим знаменем. Цена: −2 к максимуму здоровья.",
-    f"origin.{NS}.vanguard_agent": "Agent",
+    P + "vanguard_standard_bearer/banner_aura.name": "Banner Aura",
+    P + "vanguard_standard_bearer/banner_aura.description":
+        "Союзники в 8 блоках с пустой главной рукой каждые 3 секунды получают Регенерацию I на 6 секунд.",
+    P + "vanguard_standard_bearer/banner_mark.name": "Banner's Price",
+    P + "vanguard_standard_bearer/banner_mark.description": "Цена знамени: −2 к максимуму здоровья.",
+
+    f"origin.{NS}.vanguard_agent.name": "Agent",
     f"origin.{NS}.vanguard_agent.description":
         "Агент авангарда: удары заряжают рывок (клавиша активной силы Origins, по умолчанию G, при заряде 20+). "
         "Заряд тратится, восстанавливается со временем и от атак.",
-    f"origin.{NS}.vanguard_strategist": "Strategist",
+    P + "vanguard_agent/agent_charge.name": "Agent Charge",
+    P + "vanguard_agent/agent_charge.description": "Запас заряда рывка: от 0 до 40, в начале 20. Показан полоской на экране.",
+    P + "vanguard_agent/agent_hit_charge.name": "Charge on Hit",
+    P + "vanguard_agent/agent_hit_charge.description": "Каждый ваш удар по цели даёт +5 заряда.",
+    P + "vanguard_agent/agent_dash.name": "Agent Dash",
+    P + "vanguard_agent/agent_dash.description":
+        "Рывок на 6 блоков вперёд и Скорость II на 5 секунд. Нужен заряд 20+, рывок тратит 20. "
+        "Клавиша — активная сила Origins (по умолчанию G).",
+    P + "vanguard_agent/agent_trickle.name": "Charge Recovery",
+    P + "vanguard_agent/agent_trickle.description": "Заряд восстанавливается сам: +2 каждые 5 секунд.",
+
+    f"origin.{NS}.vanguard_strategist.name": "Strategist",
     f"origin.{NS}.vanguard_strategist.description":
         "Стратег авангарда: союзники с пустой главной рукой рядом получают Силу. Цена: ваш урон −10%.",
-    f"power.{NS}.vanguard_agent.agent_charge": "Agent Charge",
-    f"power.{NS}.vanguard_agent.agent_dash": "Agent Dash",
+    P + "vanguard_strategist/strategist_aura.name": "Strategist's Aura",
+    P + "vanguard_strategist/strategist_aura.description":
+        "Союзники в 12 блоках с пустой главной рукой каждые 4 секунды получают Силу I на 8 секунд.",
+    P + "vanguard_strategist/strategist_tradeoff.name": "Strategist's Price",
+    P + "vanguard_strategist/strategist_tradeoff.description": "Цена стратегии: −10% вашего урона.",
+
     f"profession.{NS}.vanguard_standard_bearer": "Standard Bearer",
     f"profession.{NS}.vanguard_agent": "Agent",
     f"profession.{NS}.vanguard_strategist": "Strategist",
@@ -245,9 +269,57 @@ EN.update({
         "Charge is spent and recovers over time and from attacks.",
     f"origin.{NS}.vanguard_strategist.description":
         "Vanguard Strategist: allies with an empty main hand nearby gain Strength. Cost: your damage −10%.",
+    P + "vanguard_standard_bearer/banner_aura.description":
+        "Allies within 8 blocks with an empty main hand gain Regeneration I for 6 seconds every 3 seconds.",
+    P + "vanguard_standard_bearer/banner_mark.description": "The banner's price: −2 max health.",
+    P + "vanguard_agent/agent_charge.description": "Dash charge: 0 to 40, starts at 20. Shown as a bar on screen.",
+    P + "vanguard_agent/agent_hit_charge.description": "Each of your hits on a target grants +5 charge.",
+    P + "vanguard_agent/agent_dash.description":
+        "Dash 6 blocks forward and gain Speed II for 5 seconds. Needs 20+ charge and spends 20. "
+        "Key: Origins active power (G by default).",
+    P + "vanguard_agent/agent_trickle.description": "Charge recovers on its own: +2 every 5 seconds.",
+    P + "vanguard_strategist/strategist_aura.description":
+        "Allies within 12 blocks with an empty main hand gain Strength I for 8 seconds every 4 seconds.",
+    P + "vanguard_strategist/strategist_tradeoff.description": "The strategist's price: −10% of your damage.",
 })
 put(f'assets/{NS}/lang/ru_ru.json', RU)
 put(f'assets/{NS}/lang/en_us.json', EN)
+
+# ---------- самопроверка (ошибки batch 1 были ровно здесь: переводы и состав файлов категорий) ----------
+def self_check():
+    problems = []
+    langs = {lang: json.loads(files[f'assets/{NS}/lang/{lang}.json']) for lang in ('ru_ru', 'en_us')}
+    for name in list(files):
+        if not (name.startswith(f'data/{NS}/origins/') and name.endswith('.json')):
+            continue
+        oid = name[len(f'data/{NS}/origins/'):-len('.json')]
+        for key in (f'origin.{NS}.{oid}.name', f'origin.{NS}.{oid}.description'):
+            for lang, d in langs.items():
+                if not d.get(key):
+                    problems.append(f'{lang}: нет перевода {key}')
+        for pid in json.loads(files[name])['powers']:
+            ns, path = pid.split(':', 1)
+            pf = f'data/{ns}/powers/{path}.json'
+            if pf not in files:
+                problems.append(f'{oid}: сила {pid} не найдена ({pf})')
+                continue
+            if json.loads(files[pf]).get('hidden'):
+                continue
+            for suffix in ('name', 'description'):
+                for lang, d in langs.items():
+                    if not d.get(f'power.{ns}.{path}.{suffix}'):
+                        problems.append(f'{lang}: нет перевода power.{ns}.{path}.{suffix}')
+    for cat in cats:
+        for part in ('category', 'skills', 'connections', 'definitions', 'experience'):
+            if f'data/{NS}/puffish_skills/categories/{cat}/{part}.json' not in files:
+                problems.append(f'{cat}: нет {part}.json')
+        if not langs['ru_ru'].get(f'profession.{NS}.{cat}'):
+            problems.append(f'ru_ru: нет перевода profession.{NS}.{cat}')
+    if problems:
+        raise SystemExit('самопроверка не прошла:\n  ' + '\n  '.join(problems))
+
+
+self_check()
 
 # ---------- класс-контейнер (Forge требует @Mod-точку входа; исходник — src/mmcustom/MmCustomMod.java) ----------
 with open(os.path.join(HERE, 'resources', NS, 'MmCustomMod.class'), 'rb') as f:

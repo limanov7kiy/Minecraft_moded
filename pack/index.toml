@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "813e8d8eca104c4dbf7302e07b7ca8eb2de6acc0e9bdd92b4ec9b71c66f67c6c"
+hash = "5680482f776da854a3f11f345005a1967954c02c765823f4aa54e32903661681"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -7288,8 +7288,8 @@ file = "mods/mm-compat-0.5.25.jar"
 hash = "c38dd8e4b0eee2f3b0691121985e835b9d0fd6d9bcb85e99ea669871b50273a7"
 
 [[files]]
-file = "mods/mm-origins-custom-1.0.1.jar"
-hash = "e8d911d428475309e5bc82f265c32b802d4cef0ebfde43e64e3a9f785c7c95e3"
+file = "mods/mm-origins-custom-1.0.2.jar"
+hash = "969ee929140dd000c7018846e91d924f6a8bb16709e7735b2d2bf069e89d74ff"
 
 [[files]]
 file = "mods/mm-perf-0.3.9-client.jar"

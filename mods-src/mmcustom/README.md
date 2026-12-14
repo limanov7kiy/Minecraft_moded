@@ -35,8 +35,14 @@ PACKWIZ=/path/to/packwiz bash scripts/refresh.sh
 (определения умений) вырезаны дословно из arknights_skills 1.1.1, поэтому бюджет новых веток равен бюджету существующих.
 Названия умений (`skill.*`) приходят из готовых переводов arknights_skills, новые ключи — только названия веток (`profession.mmcustom.*`).
 
+Названия и описания веток и сил — с суффиксами, как их ищет Origins 1.10 / Apoli 2.9 (`PartialOrigin`, `PowerData`):
+`origin.mmcustom.<ветка>.name`, `origin.mmcustom.<ветка>.description`, `power.mmcustom.<ветка>/<сила>.name`, `power.mmcustom.<ветка>/<сила>.description`
+(в пути силы косая черта сохраняется). Ключ без суффикса Origins не читает — в окне выбора будут сырые ключи (так было в batch 1, R-027).
+
 ## Проверки после изменения данных
 
-Журнал сервера после обновления: `Data pack `mmcustom` loaded successfully!`, нет `Error loading power` / `Removed … missing powers`.
-Форма сил Origins сверяется по кодекам Apoli (вложен в Origins как Jar-in-Jar) и по рабочим примерам из пака — так были найдены обе ошибки batch 1
-(`action_on_hit` ждёт `bientity_action`; у категории Pufferfish's Skills обязателен `skills.json`).
+- `build.py` заканчивается самопроверкой: у каждой ветки и каждой видимой силы есть `.name` и `.description` в ru_ru и en_us, все силы из
+  `origins/*.json` существуют, у каждой категории все пять файлов. Сборка падает, если что-то отсутствует.
+- Журнал сервера после обновления: `Data pack `mmcustom` loaded successfully!`, нет `Error loading power` / `Removed … missing powers`.
+- Форма сил Origins сверять по кодекам Apoli (вложен в Origins как Jar-in-Jar) и по рабочим примерам из пака — так были найдены ошибки batch 1
+  (`action_on_hit` ждёт `bientity_action`; у категории Pufferfish's Skills обязателен `skills.json`; ключи переводов — с `.name`).
