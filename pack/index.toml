@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "be7b6a3e4d74c376e8a162cc5b85c0e0b358eb5f58fe2de73b581f13477a9243"
+hash = "40e00b4d0ef0a06678aa380356200e48815feabefe728746363f8a0b3059cf9b"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6690,6 +6690,10 @@ hash = "f07afaba9decbc85bc7e6d07d5f8b44c3090963f369e27303f4d580a7017cac8"
 metafile = true
 
 [[files]]
+file = "mods/connectivity-1.20.1-7.7.jar"
+hash = "c77023b250e6d7227b8c1ca92c8dd071a0d98ceadf62cfd9736cdc0eb153b4f8"
+
+[[files]]
 file = "mods/contigency-contract-lite.pw.toml"
 hash = "aae85ecbdd1e9b180b78643ade9b81fe4c85b2d2c8f6e46c8597d19c9935877c"
 metafile = true
@@ -6994,13 +6998,13 @@ file = "mods/hardcorerevival-forge-1.20.1-20.1.19.jar"
 hash = "5b8355559c394323f6810fb726de9be5d3f0ac6c316361aff838f8fde21576af"
 
 [[files]]
-file = "mods/hexcasting.pw.toml"
-hash = "2825a74160e5bb9ead7fe14c6e03f5bf82261f41f1515841a37f76ef99367004"
+file = "mods/hex-casting.pw.toml"
+hash = "d9c706f5ea76a5e0e1847b5b3e065f0c99b28f2af0fd0ed291f988874ee45190"
 metafile = true
 
 [[files]]
 file = "mods/hexerei.pw.toml"
-hash = "d87afd3ab3d2579268b4b9fbcc4a1ed775e2ecb98000e8c5e837c773dc4fd500"
+hash = "6b75e21a40b8dcfe80a1d29ce4b8b3168b07f1329688de128f49bafb802d169b"
 metafile = true
 
 [[files]]
@@ -7019,7 +7023,7 @@ metafile = true
 
 [[files]]
 file = "mods/inline.pw.toml"
-hash = "47a610feb1223dbfdb2ccad6bbf2ef2f84ca46cd3316a31606c858f6f4452555"
+hash = "b449e490600e89d6ce55b7e85f57073d799298f2b2501b2918745c4652b5b842"
 metafile = true
 
 [[files]]
@@ -7403,7 +7407,7 @@ metafile = true
 
 [[files]]
 file = "mods/paucal.pw.toml"
-hash = "407c36558754a1035cc6b353741d8641013bdc166351ec2936f2351720c53101"
+hash = "3a4c0fe9052e2c63f96a08066fb18ba08f501e06e8ffd6e2c9240e86eab21304"
 metafile = true
 
 [[files]]
@@ -7594,7 +7598,7 @@ file = "mods/ss-21-quasar-1.8.0-forge.jar"
 hash = "e2136ef30a23c3688e27044121cff1df497a7e907d03bf8fb47b4c122a858fc0"
 
 [[files]]
-file = "mods/starlight.pw.toml"
+file = "mods/starlight-forge.pw.toml"
 hash = "da83e6cc95f284c5c763b93df08955f99461594968c8fe0b09373eded08c272a"
 metafile = true
 

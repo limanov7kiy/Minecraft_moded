@@ -22,6 +22,9 @@ mr distanthorizons        # дальняя прорисовка
 mr lmd                    # Let Me Despawn (сервер): мобы с предметами/именами тоже деспавнятся — меньше мобов в мире (поток 8)
 mr fastfurnace            # сервер: кэш рецептов печей (поток 8)
 mr fastworkbench          # сервер: кэш рецептов верстака (поток 8)
+mr fast-noise             # both: оптимизация шума генерации мира (09.12; заявлено +10–18 %, у нас не замеряно); несовместим с Noisium/Moonrise/AntiXray — их в сборке нет
+mr starlight-forge        # both: движок освещения (09.12, у нас не замерялся; по README автора на 1.20 генерация почти без выигрыша) — кандидат на A/B или откат
+#jar connectivity         # both, на клиенте не обязателен: Connectivity 1.20.1-7.7 (someaddon, CurseForge «connectivity», файл 8957366; закрытый код; CF без url — jar в репозитории). Чинит таймауты входа, ошибки размера пакетов (R-018, R-023, R-026); нужна cupboard; миксины required=false. Решение владельца 14.12: в прод без стенда, проверка на Millida. Откат — убрать pack/mods/connectivity-*.jar
 
 ## Магия
 mr electroblobs-wizardry-redux
@@ -36,6 +39,8 @@ mr botania
 mr occultism
 mr blood-magic
 mr mahou-tsukai
+mr hex-casting            # both (13.12, просьба владельца): магия паттернов; зависимости paucal, inline — ниже, patchouli и caelus уже в сборке
+mr hexerei                # both (14.12, просьба владельца): ведьмовство — ближайшее к Thaumcraft на 1.20.1 (сам Thaumcraft не выпускался новее 1.12.2); зависимостей нет
 
 ## Оружие
 mr timeless-and-classics-zero
@@ -182,6 +187,8 @@ mr guideme                 # нужна Applied Energistics 2 (>=20.1.7, <20.2)
 mr moonlight               # нужна Supplementaries и Amendments
 mr zeta                    # нужна Quark (>=1.0-28, <2.0)
 mr ldlib                  # нужна Originium Arts
+mr paucal                 # нужна Hex Casting (объявлена на Modrinth, 0.6.0)
+mr inline                 # нужна Hex Casting (объявлена на Modrinth, 1.2.2)
 
 ## Дополнения и связки — волна 1
 # Магия
@@ -372,6 +379,7 @@ mr iron-chests                    # Iron Chests 14.4.4 (alexbegt, GPL-3.0, both)
 
 ## Клиентские удобства (поток 28, решение владельца В28)
 mr controlling            # client: поиск по названию и категории в экране «Управление» + кнопка «только конфликты»; зависимость Searchables
+mr better-third-person    # client (12.12, просьба владельца): камера от третьего лица; зависимостей нет
 rp potato-craft-8x        # client: НЕОБЯЗАТЕЛЬНЫЙ ресурспак низких текстур 8x (CC-BY-4.0, автор — Modrinth «Potato Craft-8x»); в options.txt НЕ включён — игрок включает сам; ванильные текстуры, текстуры модов не меняет
 
 ## Сервер: автообновление с git (поток 67; docs/hosting.md «Автообновление сервера с git»)
