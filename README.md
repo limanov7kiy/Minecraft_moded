@@ -19,10 +19,12 @@
    в папку `.minecraft` экземпляра.
 3. Настройки экземпляра → «Пользовательские команды» → «Команда перед запуском»:
    ```
-   "$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/limanov7kiy/Minecraft_moded/refs/heads/claude/affectionate-davinci-4gddoh/pack/pack.toml
+   "$INST_JAVA" -jar packwiz-installer-bootstrap.jar --bootstrap-update-url https://raw.githubusercontent.com/limanov7kiy/Minecraft_moded/refs/heads/claude/affectionate-davinci-4gddoh/installer/packwiz-installer-update.json https://raw.githubusercontent.com/limanov7kiy/Minecraft_moded/refs/heads/claude/affectionate-davinci-4gddoh/pack/pack.toml
    ```
    Ветки `main` нет — сборка живёт в `claude/affectionate-davinci-4gddoh`, отсюда `refs/heads/...` в ссылке
    (со ссылкой на `main` будет 404 «Failed to download pack.toml»).
+   Флаг `--bootstrap-update-url` обязателен: без него загрузчик при каждом запуске спрашивает версию установщика
+   у GitHub API, а там лимит 60 запросов/час на IP — при общем интернете падает с ошибкой 403 (installer/README.md).
    Моды CurseForge с запретом стороннего скачивания лежат в репозитории готовыми jar (`pack/mods/*.jar`) и
    качаются установщиком по той же ссылке — вручную ничего скачивать не нужно.
 
