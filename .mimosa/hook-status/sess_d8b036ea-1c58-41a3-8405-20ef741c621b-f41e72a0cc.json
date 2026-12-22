@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "mimosa-hook-status/v1",
+  "recordedAt": "2026-12-22T12:24:57.673Z",
+  "sessionId": "sess_d8b036ea-1c58-41a3-8405-20ef741c621b",
+  "event": "PostToolUse",
+  "toolName": "Edit",
+  "file": "D:\\mm-scratch\\docs-installer.py",
+  "outcome": "inconclusive",
+  "coverage": "partial",
+  "findingCount": 0,
+  "durationMs": 10,
+  "hostState": "hook_complete",
+  "reportHint": ".mimosa/reports/"
+}

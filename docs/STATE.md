@@ -251,3 +251,22 @@ R-027 (Кирпич / Borovist, 14.12 02:02; статус «новый» — у�
 `claude/autoupdate-stable`; правки пака уходить должны в обе ветки одновременно.
 **Выпущено 15.12, 03:35** (решение владельца «Выпускай»; вопрос задан в 01:10, до ответа ничего не отправлялось — коммит ждал в ветке `claude/mmcustom-1.0.2-ready`). Обе ветки → e20832d, raw отдаёт `2026.12.15-1` сразу. Обновитель на ближайшей проверке (03:35:13) сам перезапустил пустой сервер: установка, запуск 03:36:56, Done 03:43:28 (323 с), панель — «Запущен и принимает игроков» через 22 с, порт отвечает. Журнал сервера: `mmcustom (version 1.0.1 -> 1.0.2)`, `Data pack mmcustom loaded successfully!`, ошибок сил Origins нет; в `mods/` только `mm-origins-custom-1.0.2.jar`. R-027 закрыт «исправлено» (2026.12.15-1), Кирпичу отправлено продолжение с просьбой проверить в игре (окно выбора и дерево — клиентские экраны, журналом не проверяются).
 Урок: fetch-refspec клона покрывает только основную ветку, поэтому локальный `origin/claude/autoupdate-stable` — застывший снимок (показал коммит 31.10 и поднял ложную тревогу); состояние stable проверять через `git ls-remote`.
+
+## 2026-12-22 — У клиентов 403 от api.github.com при запуске (packwiz-installer-bootstrap)
+Скриншот от владельца (22.12, игрок доложил напрямую, в Таблице записи нет): «There was an error downloading packwiz-installer:
+java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/comp500/packwiz-installer/releases/latest».
+Причина: `packwiz-installer-bootstrap` при каждом запуске игры спрашивает у GitHub API последнюю версию установщика (Bootstrap.java,
+`DEFAULT_UPDATE_URL`), неавторизованный лимит GitHub — 60 запросов/час **на IP**; игроки за общим адресом (общежитие/NAT) или с частыми
+перезапусками его исчерпывают. Ошибка некритична при закешированном `minecraft/packwiz-installer.jar`: после «OK» установка продолжается
+(Bootstrap.init продолжает `LoadJAR.start`); фатальна только на свежей установке.
+**Сделано (22.12, коммит dd8bcfb, обе ветки; pack.toml не менялся — сервер не перезапускался):** в репозиторий добавлен `installer/`:
+закреплённый `packwiz-installer.jar` v0.5.14 (последний релиз, sha256 c9f64690…5598 = кешу игроков) и
+`installer/packwiz-installer-update.json` — JSON в формате ответа GitHub API (`tag_name`, `assets[].name/browser_download_url/url`),
+который умеет читать bootstrap через флаг `--bootstrap-update-url` (сверено по исходникам packwiz/packwiz-installer-bootstrap).
+raw.githubusercontent лимитов API не имеет. Живой тест в чистой папке: свежая установка скачивает jar с нашего raw; с кешем v0.5.14 —
+«Already up to date!», ноль обращений к api.github.com. Образцовый экземпляр (`D:/instances/1.20.1/instance.cfg`) обновлён.
+**Новая прекоманда клиента** (Prism → экземпляр → Настройки → Custom commands → Pre-launch command):
+`"$INST_JAVA" -jar packwiz-installer-bootstrap.jar --bootstrap-update-url https://raw.githubusercontent.com/limanov7kiy/Minecraft_moded/refs/heads/claude/affectionate-davinci-4gddoh/installer/packwiz-installer-update.json https://raw.githubusercontent.com/limanov7kiy/Minecraft_moded/refs/heads/claude/affectionate-davinci-4gddoh/pack/pack.toml`
+**Нужно от владельца:** перевыпустить и раздать экземпляр Prism с новой прекомандой (или дать игрокам строку выше — меняется в GUI).
+Раздаваемый bootstrap (v?, флаги `bootstrap-update-url/main-jar/no-update` — проверены по строкам классов) заменять не нужно.
+Обновление установщика в будущем: новый jar в `installer/`, его версия в `tag_name` JSON, sha256 проверить; игроки получат сами.
