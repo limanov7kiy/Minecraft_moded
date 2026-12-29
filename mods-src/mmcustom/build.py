@@ -55,7 +55,7 @@ license="MIT"
 modId="mmcustom"
 version="%s"
 displayName="MM Origins Custom"
-description="Стартовые выборы Minecraft_moded: собственные подклассы Arknights (batch 1: Vanguard). Только данные."
+description="MM Origins Custom: собственные подклассы Arknights (Vanguard, Guard). Только данные."
 authors="Minecraft_moded"
 [[dependencies.mmcustom]]
     modId="forge"
@@ -456,46 +456,38 @@ put_branch(oid, 'minecraft:fire_charge', 27, 'Primal Guard',
             'primal_guard_price': ("Primal Guard's Price", 'Стихии размеренны: −10 % скорости атаки.', 'The elements are measured: −10% attack speed.')},
            ('melee_damage', 'resistance', 'health_low'))
 
-# 4.9 Наёмник — «Контракт»: +30 % урона, пока тратится выносливость (−1 в секунду), цена — сама выносливость
+# 4.9 Наёмник — «Контракт»: +30 % урона на 15 с; цена — усталость (Голод), которая через флаг Nostalgic Tweaks
+# `staminaHungerEffect` бьёт по общей полоске выносливости (молния): при беге тратится вдвое быстрее, восстанавливается вдвое медленнее.
+# Сверено по байткоду Nostalgic Tweaks 2.0.0-beta.922 (StaminaData.tick/isNotHalfRate: hasNegativeEffect → дополнительный тик расхода).
 oid = 'guard_mercenary'
 BUFF = f'{NS}:{oid}/contract_buff'
+FATIGUE = {**effect('minecraft:hunger', 40), "show_icon": True}
 put_branch(oid, 'minecraft:emerald', 28, 'Mercenary',
-           'Наёмник стражи: клавиша активной силы заключает «Контракт» — +30 % урона, пока идёт выносливость (−1 в секунду, запас 20). '
-           'Выносливость восстанавливается по 1 за 2 с, когда Контракта нет.',
-           'Guard Mercenary: the active power key signs a "Contract" — +30% attack damage while stamina lasts (−1 per second, 20 total). '
-           'Stamina recovers 1 per 2 s while no Contract is active.',
+           'Наёмник стражи: клавиша активной силы заключает «Контракт» на 15 секунд — +30 % урона. Цена — усталость: пока действует '
+           'Контракт, выносливость (полоска с молнией) при беге тратится вдвое быстрее и восстанавливается вдвое медленнее. Перезарядка 30 с.',
+           'Guard Mercenary: the active power key signs a "Contract" for 15 seconds — +30% attack damage. The price is fatigue: while the '
+           'Contract lasts, stamina (the lightning bar) drains twice as fast when sprinting and recovers twice as slowly. Cooldown 30 s.',
            {
-               'mercenary_stamina': act('resource', min=0, max=20, start_value=20,
-                                        hud_render={"should_render": True, "bar_index": 7, "sprite_location": BAR},
-                                        min_action=act('revoke_power', power=BUFF, source=f'{NS}:contract')),
-               'mercenary_recover': {
-                   "type": A + "action_over_time", "interval": 40,
-                   "entity_action": resource_change(oid, 'mercenary_stamina', 1),
-                   "condition": {"type": A + "power_active", "power": BUFF, "inverted": True}},
-               'mercenary_contract': act('active_self', cooldown=40, hud_render={"should_render": False},
+               'mercenary_contract': act('active_self', cooldown=600, hud_render={"should_render": False},
                                         key={"key": "key.origins.primary_active"},
                                         entity_action=act('and', actions=[
                                             act('revoke_power', power=BUFF, source=f'{NS}:contract'),
                                             act('grant_power', power=BUFF, source=f'{NS}:contract'),
-                                            act('play_sound', sound='minecraft:item.trident.thunder', volume=0.6, pitch=1.4)]),
-                                        **{"condition": {"type": A + "resource",
-                                                         "resource": f'{NS}:{oid}/mercenary_stamina',
-                                                         "comparison": ">=", "compare_to": 10}}),
+                                            act('play_sound', sound='minecraft:item.trident.thunder', volume=0.6, pitch=1.4)])),
                'contract_buff': {
                    "type": A + "multiple", "hidden": True,
                    "damage": attribute_mod('generic.attack_damage', 'multiply_total', 0.3, 'Contract'),
-                   "tick": act('action_over_time', interval=20,
-                               entity_action=resource_change(oid, 'mercenary_stamina', -1))},
+                   "fatigue": act('action_over_time', interval=20,
+                                  rising_action=act('apply_effect', effect=FATIGUE),
+                                  entity_action=act('apply_effect', effect=FATIGUE)),
+                   "expiry": act('action_over_time', interval=300,
+                                 entity_action=act('revoke_power', power=BUFF, source=f'{NS}:contract'))},
            },
-           {'mercenary_stamina': ('Mercenary Stamina', 'Запас выносливости Наёмника: 0–20. Показан полоской на экране.',
-                                  "The Mercenary's stamina: 0–20. Shown as a bar on screen."),
-            'mercenary_recover': ('Rested', 'Без Контракта выносливость растёт на 1 каждые 2 секунды.',
-                                  'Without a Contract, stamina recovers 1 every 2 seconds.'),
-            'mercenary_contract': ('Contract',
-                                   'Клавиша активной силы при выносливости 10+: +30 % урона, пока хватит выносливости (−1 в секунду). '
-                                   'На нуле Контракт разрывается.',
-                                   'Active power key at 10+ stamina: +30% attack damage while stamina lasts (−1 per second). '
-                                   'At zero the Contract breaks.')},
+           {'mercenary_contract': ('Contract',
+                                   'Клавиша активной силы: +30 % урона на 15 секунд. Цена — усталость: выносливость (полоска с молнией) при беге '
+                                   'тратится вдвое быстрее и восстанавливается вдвое медленнее, пока действует Контракт. Перезарядка 30 секунд.',
+                                   'Active power key: +30% attack damage for 15 seconds. The price is fatigue: while the Contract lasts, stamina '
+                                   '(the lightning bar) drains twice as fast when sprinting and recovers twice as slowly. Cooldown 30 seconds.')},
            ('melee_damage', 'sprinting_speed_low', 'health_low'), granted=('contract_buff',))
 
 # ---------- слой веток (MERGE: replace=false → дополнит списки веток классов) ----------

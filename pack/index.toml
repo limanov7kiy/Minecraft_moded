@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "5680482f776da854a3f11f345005a1967954c02c765823f4aa54e32903661681"
+hash = "e17ef3998d716a5ad4078edc2e0b68100434b46e28919ef30be0df2750171b5f"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -4262,11 +4262,11 @@ hash = "bc2e8a7a2f7a70796a6e2e97f3410275be73879cf576b463bcd3e429a5922a9f"
 
 [[files]]
 file = "config/nostalgic_tweaks/nostalgic_tweaks-server.json"
-hash = "a5d0f6dc7f1a7a30344fc3743b8ccf71cdce32fec35983cf0d4f5927b8ee72cd"
+hash = "98033401b3665dd77d6ef64a63c169d8a362a4a8f879b1481fd843f63da9cd0b"
 
 [[files]]
 file = "config/nostalgic_tweaks/nostalgic_tweaks.json"
-hash = "77d46b4ef9a1a1617dc7487a5fc2eb6586971cf4c0d9b55e57c89b2a99379512"
+hash = "1f703ffd07d203051d0d404f02e6a569a8127c704eae84d0abbc6279274d90c8"
 
 [[files]]
 file = "config/sereneseasonsplus-common.toml"
@@ -7288,8 +7288,8 @@ file = "mods/mm-compat-0.5.25.jar"
 hash = "c38dd8e4b0eee2f3b0691121985e835b9d0fd6d9bcb85e99ea669871b50273a7"
 
 [[files]]
-file = "mods/mm-origins-custom-1.0.2.jar"
-hash = "969ee929140dd000c7018846e91d924f6a8bb16709e7735b2d2bf069e89d74ff"
+file = "mods/mm-origins-custom-1.0.3.jar"
+hash = "ed6b862c3a3028ab9d7a1db6bf8fcc89dcb56ae292543711b29881f58fa35dfa"
 
 [[files]]
 file = "mods/mm-perf-0.3.9-client.jar"

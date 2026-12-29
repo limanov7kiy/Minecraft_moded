@@ -89,7 +89,7 @@
     "staminaRecharge": 12,
     "staminaCooldown": 0,
     "staminaSaturationEffect": false,
-    "staminaHungerEffect": false,
+    "staminaHungerEffect": true,
     "oldNightmares": false,
     "disableSprint": false,
     "leftClickDoor": false,
