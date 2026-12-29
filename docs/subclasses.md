@@ -147,8 +147,16 @@
 ## Заметки по реализации
 
 - Поля каждого типа силы сверяются с реальными кодеками: `mods-src/mmcustom/tools/codec_index.py` строит индекс из jar (javap),
-  `tools/validate_origins.py` проверяет JSON сил по нему; в сборщике — самопроверка переводов и состава файлов.
-- Урон по площади — без команд: в Apoli есть действие `area_of_effect`.
+  `tools/validate_origins.py` проверяет JSON сил по нему; сборщик (`build.py --check`) падает на неизвестном типе, отсутствующем
+  обязательном поле, незнакомом поле или неверном виде значения. Калибровка (29.12): 348 сил `arknights_skills` + `arknights_races` —
+  6 замечаний, все настоящие (устаревшие поля, которые игра молча игнорирует: `inverted` на уровне силы, `space` у raycast,
+  `cooldown` у action_on_block_break, несуществующий `origins:type`); на jar 1.0.0 ловит ошибку batch 1 (`entity_action` вместо
+  `bientity_action`). Самостоятельно найдено и убрано: `permission_level` у `execute_command` — уровень прав Apoli берёт из
+  конфига сервера, поле игнорируется (правка уйдёт со следующей версией мода, 1.0.3).
+- Урон по площади — без команд: в Apoli есть действие `area_of_effect` (`bientity_action`, `bientity_condition`, `radius`, `shape`, `include_target`).
+- Формат `multiple`: каждый ключ объекта, кроме общих полей силы, — вложенная сила (без обёртки `values`).
+- Модификатор — объект `{operation, value, resource?, modifiers?}` без `type`; операции — `add_base_early`, `add_total_late`,
+  `multiply_total_multiplicative`, `set_total` и т. д.; у модификатора атрибута добавляются `attribute` и `name`.
 - Состояния вроде «в резерве» / «давно не атаковал» требуют функций датапака (счётчики через tick-тег): в mmcustom появятся
   `data/mmcustom/functions/` и `data/minecraft/tags/functions/{tick,load}.json`.
 - Чужие ошибки `arknights_skills` 1.1.1: ветка Charger подписана как Pioneer; слой Defender ссылается на несуществующие
@@ -167,6 +175,6 @@
 | Порция | Состояние |
 |---|---|
 | Vanguard (3) | в сборке (2026.12.15-1); игроками в игре не проверена; привести к матрице |
-| Guard (9) | следующая: инструмент проверки → данные → стенд → выпуск |
+| Guard (9) | следующая: инструмент проверки готов (29.12) → данные → стенд → выпуск |
 | Defender (4), Sniper (6), Caster (7), Medic (6), Supporter (5+1), Specialist (6) | после Guard |
 | Расы | после подклассов |

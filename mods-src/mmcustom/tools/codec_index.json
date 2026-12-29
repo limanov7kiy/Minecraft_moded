@@ -1,0 +1,7826 @@
+{
+ "source": [
+  "origins-forge-1.20.1-1.10.0.9-all.jar",
+  "additionalentityattributes-forge-1.4.0.5+1.20.1.jar",
+  "apoli-forge-1.20.1-2.9.0.8.jar",
+  "calio-forge-1.20.1-1.11.0.5.jar",
+  "puffish_attributes-0.8.2-1.20-forge.jar",
+  "puffish_skills_origins-0.2.1-1.20.1-forge.jar"
+ ],
+ "types": {
+  "origins:sprite": [
+   {
+    "reg": "BADGE_FACTORIES",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "origins:tooltip": [
+   {
+    "reg": "BADGE_FACTORIES",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "origins:keybind": [
+   {
+    "reg": "BADGE_FACTORIES",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "origins:crafting_recipe": [
+   {
+    "reg": "BADGE_FACTORIES",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "origins:origin": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/origins/common/condition/configuration/OriginConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "LOOT_CONDITION_TYPES",
+    "form": {
+     "record": "net/minecraft/world/level/storage/loot/predicates/LootItemConditionType",
+     "field": "*"
+    }
+   }
+  ],
+  "origins:like_water": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "origins:water_breathing": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "origins:scare_creepers": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "origins:water_vision": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/origins/common/power/configuration/WaterVisionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "origins:no_slowdown": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/origins/common/power/configuration/NoSlowdownConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "origins:conduit_power_on_land": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "origins:action_on_callback": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/origins/common/power/configuration/OriginsCallbackConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "origins:temporary_cobweb": [
+   {
+    "reg": "BLOCKS",
+    "form": {
+     "record": "io/github/apace100/origins/content/TemporaryCobwebBlock",
+     "field": "*"
+    }
+   }
+  ],
+  "origins:water_protection": [
+   {
+    "reg": "ENCHANTMENTS",
+    "form": {
+     "record": "io/github/apace100/origins/enchantment/WaterProtectionEnchantment",
+     "field": "*"
+    }
+   }
+  ],
+  "origins:enderian_pearl": [
+   {
+    "reg": "ENTITY_TYPES",
+    "form": {}
+   }
+  ],
+  "origins:orb_of_origin": [
+   {
+    "reg": "ITEMS",
+    "form": {
+     "record": "io/github/apace100/origins/content/OrbOfOriginItem",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:power": [
+   {
+    "reg": "LOOT_CONDITIONS",
+    "form": {
+     "record": "net/minecraft/world/level/storage/loot/predicates/LootItemConditionType",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/PowerSourceConfiguration",
+     "field": "OPTIONAL_CODEC"
+    }
+   }
+  ],
+  "apoli:add_power": [
+   {
+    "reg": "LOOT_FUNCTIONS",
+    "form": {
+     "record": "net/minecraft/world/level/storage/loot/functions/LootItemFunctionType",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:remove_power": [
+   {
+    "reg": "LOOT_FUNCTIONS",
+    "form": {
+     "record": "net/minecraft/world/level/storage/loot/functions/LootItemFunctionType",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:add_base_early": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:add_base_late": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:add_total_late": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:max_base": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:max_total": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:min_base": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:min_total": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:multiply_base_additive": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:multiply_base_multiplicative": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:multiply_total_additive": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:multiply_total_multiplicative": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:set_base": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:set_total": [
+   {
+    "reg": "MODIFIER_OPERATIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/ModifierData",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_on_block_break": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOnBlockBreakConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_on_callback": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOnCallbackConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_on_item_use": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOnItemUseConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_on_land": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/ActionOnLandPower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:action_on_wake_up": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOnWakeUpConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_over_time": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOverTimeConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:active_self": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ActiveSelfConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:attacker_action_when_hit": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ActionWhenHitConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:attribute": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/AttributeConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/AttributeComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:burn": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/BurnConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:climbing": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ClimbingConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:conditioned_attribute": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ConditionedAttributeConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:conditioned_restrict_armor": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/RestrictArmorConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:cooldown": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/CooldownConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:creative_flight": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:damage_over_time": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/DamageOverTimeConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:disable_regen": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:effect_immunity": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/EffectImmunityConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:elytra_flight": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ElytraFlightConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:entity_glow": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/EntityGlowConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:entity_group": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/EntityGroupPower",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "group": {
+       "req": true,
+       "scalar": "ENTITY_GROUP"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:exhaust": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ExhaustOverTimeConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "amount": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:fire_immunity": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:fire_projectile": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/FireProjectileConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/FireProjectileConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:ignore_water": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:inventory": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/InventoryConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/InventoryConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:invisibility": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/InvisibilityConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:invulnerability": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/InvulnerablePower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:launch": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/LaunchConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:lava_vision": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/LavaVisionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:model_color": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ColorConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_break_speed": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyValueBlockConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_damage_dealt": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyDamageDealtConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_damage_taken": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyDamageTakenConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_exhaustion": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ValueModifyingPowerConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_xp_gain": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ValueModifyingPowerConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_falling": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyFallingConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_food": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyFoodConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_harvest": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyHarvestConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_jump": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyJumpConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_lava_speed": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/AttributeModifyingPowerConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_player_spawn": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyPlayerSpawnConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_projectile_damage": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyDamageDealtConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_swim_speed": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/AttributeModifyingPowerConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:multiple": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "keys": {
+      "@power_map": true
+     }
+    }
+   }
+  ],
+  "apoli:night_vision": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/NightVisionPower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:particle": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ParticleConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:phasing": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/PhasingConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_block_selection": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/PreventBlockActionPower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:prevent_block_use": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/PreventBlockActionPower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:prevent_death": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/PreventDeathConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_entity_render": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/PreventEntityRenderConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_item_use": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/PreventItemActionPower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:prevent_sleep": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/PreventSleepConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:recipe": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/RecipePower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:resource": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ResourceConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/ResourceComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:restrict_armor": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/RestrictArmorConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:self_action_on_hit": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ConditionedCombatActionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:self_action_on_kill": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ConditionedCombatActionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:self_action_when_hit": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ActionWhenHitConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:shader": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ShaderConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:shaking": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:simple": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:stacking_status_effect": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/StackingStatusEffectConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:starting_equipment": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/StartingInventoryConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:swimming": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:target_action_on_hit": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ConditionedCombatActionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:toggle": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/power/configuration/power/TogglePowerConfiguration$Impl",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/entity/ToggleAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:toggle_night_vision": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ToggleNightVisionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:walk_on_fluid": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/WalkOnFluidPower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:self_glow": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/EntityGlowConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_air_speed": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ValueModifyingPowerConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_on_entity_use": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/BiEntityInteractionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_entity_use": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/BiEntityInteractionConfiguration",
+     "field": "PREVENTING_CODEC"
+    }
+   }
+  ],
+  "apoli:action_on_being_used": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/BiEntityInteractionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_being_used": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/BiEntityInteractionConfiguration",
+     "field": "PREVENTING_CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_game_event": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/PreventGameEventConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:keep_inventory": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/KeepInventoryConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_when_damage_taken": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ActionWhenHitConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_on_block_use": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/BlockInteractionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:freeze": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_when_hit": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/CombatHitActionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:action_on_hit": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/CombatHitActionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:attribute_modify_transfer": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/AttributeModifyTransferConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_camera_submersion": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyFogTypeConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_slipperiness": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyValueBlockConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:item_on_item": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ItemOnItemConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:tooltip": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/TooltipConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_status_effect_amplifier": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyStatusEffectConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_status_effect_duration": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyStatusEffectConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_entity_collision": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/BiEntityConditionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:overlay": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/OverlayConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_feature_render": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/PreventFeatureRenderPower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:modify_crafting": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyCraftingConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_elytra_flight": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/EntityActionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:status_bar_texture": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/OverrideHudTexturePower",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:modify_block_render": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyBlockRenderConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_fluid_render": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyFluidRenderConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_attribute": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyAttributeConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:prevent_sprinting": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_healing": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ValueModifyingPowerConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_insomnia_ticks": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ValueModifyingPowerConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_grindstone": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyGrindstoneConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:replace_loot_table": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ReplaceLootTableConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_velocity": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyVelocityConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:grounded": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:power_restricted": [
+   {
+    "reg": "RECIPE_SERIALIZERS",
+    "form": {
+     "record": "net/minecraft/world/item/crafting/SimpleCraftingRecipeSerializer",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:modified": [
+   {
+    "reg": "RECIPE_SERIALIZERS",
+    "form": {
+     "record": "net/minecraft/world/item/crafting/SimpleCraftingRecipeSerializer",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:invert": [
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/bientity/InvertBiEntityAction",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "bientity_condition"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:actor_action": [
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "entity_action"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:target_action": [
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "entity_action"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:mount": [
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:set_in_love": [
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:tame": [
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:add_velocity": [
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/AddBiEntityVelocityConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/AddVelocityConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:damage": [
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/DamageConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/DamageConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/DamageItemConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:offset": [
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/block/OffsetAction",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/block/OffsetCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:set_block": [
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/block/SetBlockAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:add_block": [
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/block/AddBlockAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:execute_command": [
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/CommandConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/CommandConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:bonemeal": [
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/action/block/BonemealAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:modify_block_state": [
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/action/configuration/ModifyBlockStateConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:explode": [
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/action/configuration/ExplodeConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/action/configuration/ExplodeConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:area_of_effect": [
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/block/AreaOfEffectAction",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/action/entity/AreaOfEffectAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:add_xp": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/ExperienceConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:apply_effect": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/entity/ApplyEffectAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:block_action_at": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/entity/BlockActionAtAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:change_resource": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/ChangeResourceConfiguration",
+     "field": "ANY_CODEC"
+    }
+   }
+  ],
+  "apoli:clear_effect": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/entity/ClearEffectAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:extinguish": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:set_on_fire": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "duration": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:heal": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "amount": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:gain_air": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "value": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:set_fall_distance": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "fall_distance": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:equipped_item_action": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/EquippedItemConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:feed": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/FoodConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:give": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/GiveConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:play_sound": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/PlaySoundConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:spawn_effect_cloud": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/SpawnEffectCloudConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:spawn_entity": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/SpawnEntityConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:trigger_cooldown": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/entity/TriggerCooldownAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:emit_game_event": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/entity/EmitGameEventAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:set_resource": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/ChangeResourceConfiguration",
+     "field": "SET_CODEC"
+    }
+   }
+  ],
+  "apoli:grant_power": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/PowerSourceConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:revoke_power": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/PowerSourceConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:dismount": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:passenger_action": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/VehicleActionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:riding_action": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/VehicleActionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:crafting_table": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/action/entity/CraftingTableAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:ender_chest": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/action/entity/EnderChestAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:swing_hand": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/power/factory/action/entity/SwingHandAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:raycast": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/action/configuration/RaycastConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/condition/configuration/RaycastConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:spawn_particles": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/action/configuration/SpawnParticlesConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_death_ticks": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/entity/ModifyDeathTicksAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:modify_resource": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/ModifyResourceConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:drop_inventory": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/DropInventoryConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_inventory": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/ModifyInventoryConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:replace_inventory": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/ReplaceInventoryConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:modify_stat": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/ModifyStatConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:grant_advancement": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "advancement": {
+       "req": true,
+       "scalar": "IDENTIFIER"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:revoke_advancement": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "advancement": {
+       "req": true,
+       "scalar": "IDENTIFIER"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:selector": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/SelectorConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:consume": [
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/item/ConsumeItemAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:modify": [
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/item/ModifyItemAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:merge_nbt": [
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/item/MergeNbtItemAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:remove_enchantment": [
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/RemoveEnchantmentConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:holder": [
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/item/HolderAction",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:actor_condition": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "entity_condition"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:target_condition": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "entity_condition"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:either": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "entity_condition"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:both": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "entity_condition"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:undirected": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "bientity_condition"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:distance": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/DoubleComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:can_see": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/ClipContextConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:owner": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:riding": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/BiEntityConditionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:riding_root": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/BiEntityConditionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:riding_recursive": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/IntComparingBiEntityConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:attack_target": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:attacker": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/damage/AttackerCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:relative_rotation": [
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/condition/configuration/RelativeRotationConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:category": [
+   {
+    "reg": "BIOME_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/biome/CategoryBiomeCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:high_humidity": [
+   {
+    "reg": "BIOME_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:precipitation": [
+   {
+    "reg": "BIOME_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/biome/PropertyBiomeCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:temperature": [
+   {
+    "reg": "BIOME_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/FloatComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:in_tag": [
+   {
+    "reg": "BIOME_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/biome/InTagCondition",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/block/InTagBlockCondition",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/damage/InTagCondition",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/entity/InTagCondition",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "FLUID_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/fluid/InTagFluidCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:movement_blocking": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:replacable": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:replaceable": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:light_blocking": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:water_loggable": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:exposed_to_sky": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:fluid": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/block/FluidBlockCondition",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "FLUID_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/fluid/FluidMatchesCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:attachable": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:block": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/block/BlockTypeCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:adjacent": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/AdjacentConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:light_level": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/LightLevelConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:block_state": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/BlockStateConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:height": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:material": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/power/factory/condition/block/MaterialCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:block_entity": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:slipperiness": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/FloatComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:blast_resistance": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/FloatComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:hardness": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/FloatComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:nbt": [
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/block/NbtCondition",
+     "field": "*"
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "nbt": {
+       "req": true,
+       "scalar": "NBT"
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/item/NbtCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:amount": [
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/FloatComparisonConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:name": [
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/damage/NameCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:fire": [
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/damage/SimpleTagCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:projectile": [
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/ProjectileConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:bypasses_armor": [
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/damage/SimpleTagCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:explosive": [
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/damage/SimpleTagCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:from_falling": [
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/damage/SimpleTagCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:unblockable": [
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/damage/SimpleTagCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:out_of_world": [
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/damage/SimpleTagCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:daytime": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:fall_flying": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:exposed_to_sun": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:in_rain": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:invisible": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:on_fire": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:sneaking": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:sprinting": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:collided_horizontally": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:tamed": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:moving": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:brightness": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:saturation_level": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:health": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:relative_health": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:fall_distance": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:time_of_day": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:air": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:food_level": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:xp_levels": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:xp_points": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "comparison": {
+       "req": true,
+       "scalar": "STRING"
+      },
+      "compare_to": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:enchantment": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/EnchantmentConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/EnchantmentConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:block_collision": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/BlockCollisionConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:power_active": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/entity/PowerActiveCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:status_effect": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/StatusEffectConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:submerged_in": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/entity/SubmergedInCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:entity_type": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "entity_type": {
+       "req": true,
+       "scalar": "ENTITY_TYPE"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:fluid_height": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/FluidTagComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:on_block": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/entity/OnBlockCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:in_block": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "block_condition": {
+       "req": true,
+       "dispatch": "block_condition"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:dimension": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "dimension": {
+       "req": true,
+       "scalar": "DIMENSION"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:using_item": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "item_condition": {
+       "req": false,
+       "dispatch": "item_condition"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:predicate": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "predicate": {
+       "req": true,
+       "scalar": "f_135803_"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:equipped_item": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/EquippedItemConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:command": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/CommandComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:block_in_radius": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/BlockInRadiusConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:biome": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/BiomeConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:scoreboard": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/ScoreboardComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:in_block_anywhere": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/InBlockAnywhereConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:using_effective_tool": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:advancement": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:gamemode": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:elytra_flight_possible": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/apace100/apoli/condition/configuration/ElytraFlightPossibleConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:living": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:passenger": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/IntComparingBiEntityConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:passenger_recursive": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/IntComparingBiEntityConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:exists": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:creative_flying": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:power_type": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "power_type": {
+       "req": true,
+       "scalar": "registryKey"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:ability": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "ability": {
+       "req": true,
+       "scalar": "PLAYER_ABILITY"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:glowing": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {}
+   }
+  ],
+  "apoli:empty": [
+   {
+    "reg": "FLUID_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   },
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:still": [
+   {
+    "reg": "FLUID_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:food": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:meat": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:ingredient": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/item/IngredientCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:armor_value": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:harvest_level": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:fireproof": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:enchantable": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:power_count": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/configuration/PowerCountConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:has_power": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/ItemHasPowerConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:smeltable": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:is_damageable": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:durability": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:relative_durability": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/FloatComparisonConfiguration",
+     "field": "CODEC"
+    }
+   }
+  ],
+  "apoli:is_equippable": [
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "record": "io/github/edwinmindcraft/apoli/common/condition/item/IsEquippableCondition",
+     "field": "*"
+    }
+   }
+  ],
+  "calio:flying": [
+   {
+    "reg": "PLAYER_ABILITIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/calio/common/ability/FlyingAbility",
+     "field": "*"
+    }
+   }
+  ],
+  "calio:mayfly": [
+   {
+    "reg": "PLAYER_ABILITIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/calio/common/ability/AllowFlyingAbility",
+     "field": "*"
+    }
+   }
+  ],
+  "calio:instabuild": [
+   {
+    "reg": "PLAYER_ABILITIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/calio/common/ability/InstabuildAbility",
+     "field": "*"
+    }
+   }
+  ],
+  "calio:invulnerable": [
+   {
+    "reg": "PLAYER_ABILITIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/calio/common/ability/InvulnerableAbility",
+     "field": "*"
+    }
+   }
+  ],
+  "calio:maynotbuild": [
+   {
+    "reg": "PLAYER_ABILITIES",
+    "form": {
+     "record": "io/github/edwinmindcraft/calio/common/ability/InvulnerableAbility",
+     "field": "*"
+    }
+   }
+  ],
+  "apoli:and": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "dispatch": "entity_action"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "dispatch": "bientity_action"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "dispatch": "block_action"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "dispatch": "item_action"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "entity_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "bientity_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "block_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "item_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "FLUID_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "fluid_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIOME_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "biome_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "damage_condition"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "apoli:chance": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "entity_action"
+      },
+      "chance": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "bientity_action"
+      },
+      "chance": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "block_action"
+      },
+      "chance": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "item_action"
+      },
+      "chance": {
+       "req": true,
+       "scalar": "FLOAT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:if_else": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "entity_condition"
+      },
+      "if_action": {
+       "req": true,
+       "dispatch": "entity_action"
+      },
+      "else_action": {
+       "req": false,
+       "dispatch": "entity_action"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "bientity_condition"
+      },
+      "if_action": {
+       "req": true,
+       "dispatch": "bientity_action"
+      },
+      "else_action": {
+       "req": false,
+       "dispatch": "bientity_action"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "block_condition"
+      },
+      "if_action": {
+       "req": true,
+       "dispatch": "block_action"
+      },
+      "else_action": {
+       "req": false,
+       "dispatch": "block_action"
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "keys": {
+      "condition": {
+       "req": true,
+       "dispatch": "item_condition"
+      },
+      "if_action": {
+       "req": true,
+       "dispatch": "item_action"
+      },
+      "else_action": {
+       "req": false,
+       "dispatch": "item_action"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:if_else_list": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "record": "apoli:meta:if_else@entity_action",
+        "field": "*"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "record": "apoli:meta:if_else@bientity_action",
+        "field": "*"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "record": "apoli:meta:if_else@block_action",
+        "field": "*"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "record": "apoli:meta:if_else@item_action",
+        "field": "*"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "apoli:choice": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "record": "apoli:meta:weighted_action@entity_action",
+        "field": "*"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "record": "apoli:meta:weighted_action@bientity_action",
+        "field": "*"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "record": "apoli:meta:weighted_action@block_action",
+        "field": "*"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "keys": {
+      "actions": {
+       "req": true,
+       "list": {
+        "record": "apoli:meta:weighted_action@item_action",
+        "field": "*"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "apoli:delay": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "entity_action"
+      },
+      "ticks": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "bientity_action"
+      },
+      "ticks": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "block_action"
+      },
+      "ticks": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "item_action"
+      },
+      "ticks": {
+       "req": true,
+       "scalar": "INT"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:side": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "entity_action"
+      },
+      "side": {
+       "req": true,
+       "scalar": "SIDE"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "bientity_action"
+      },
+      "side": {
+       "req": true,
+       "scalar": "SIDE"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "block_action"
+      },
+      "side": {
+       "req": true,
+       "scalar": "SIDE"
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "keys": {
+      "action": {
+       "req": true,
+       "dispatch": "item_action"
+      },
+      "side": {
+       "req": true,
+       "scalar": "SIDE"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:nothing": [
+   {
+    "reg": "ENTITY_ACTIONS",
+    "form": {
+     "keys": {}
+    }
+   },
+   {
+    "reg": "BIENTITY_ACTIONS",
+    "form": {
+     "keys": {}
+    }
+   },
+   {
+    "reg": "BLOCK_ACTIONS",
+    "form": {
+     "keys": {}
+    }
+   },
+   {
+    "reg": "ITEM_ACTIONS",
+    "form": {
+     "keys": {}
+    }
+   }
+  ],
+  "apoli:constant": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "value": {
+       "req": true,
+       "scalar": "BOOL"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "value": {
+       "req": true,
+       "scalar": "BOOL"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "keys": {
+      "value": {
+       "req": true,
+       "scalar": "BOOL"
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "keys": {
+      "value": {
+       "req": true,
+       "scalar": "BOOL"
+      }
+     }
+    }
+   },
+   {
+    "reg": "FLUID_CONDITIONS",
+    "form": {
+     "keys": {
+      "value": {
+       "req": true,
+       "scalar": "BOOL"
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIOME_CONDITIONS",
+    "form": {
+     "keys": {
+      "value": {
+       "req": true,
+       "scalar": "BOOL"
+      }
+     }
+    }
+   },
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "keys": {
+      "value": {
+       "req": true,
+       "scalar": "BOOL"
+      }
+     }
+    }
+   }
+  ],
+  "apoli:or": [
+   {
+    "reg": "ENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "entity_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIENTITY_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "bientity_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BLOCK_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "block_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "ITEM_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "item_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "FLUID_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "fluid_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "BIOME_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "biome_condition"
+       }
+      }
+     }
+    }
+   },
+   {
+    "reg": "DAMAGE_CONDITIONS",
+    "form": {
+     "keys": {
+      "conditions": {
+       "req": true,
+       "list": {
+        "dispatch": "damage_condition"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "puffish_skills_origins:unlock_category": [
+   {
+    "reg": "POWER_FACTORIES",
+    "form": {
+     "keys": {
+      "category": {
+       "req": true,
+       "scalar": "IDENTIFIER"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "records": {
+  "apoli:meta:if_else@entity_action": {
+   "*": {
+    "condition": {
+     "req": true,
+     "dispatch": "entity_condition"
+    },
+    "action": {
+     "req": true,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "apoli:meta:weighted_action@entity_action": {
+   "*": {
+    "element": {
+     "req": true,
+     "dispatch": "entity_action"
+    },
+    "weight": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "apoli:meta:if_else@bientity_action": {
+   "*": {
+    "condition": {
+     "req": true,
+     "dispatch": "bientity_condition"
+    },
+    "action": {
+     "req": true,
+     "dispatch": "bientity_action"
+    }
+   }
+  },
+  "apoli:meta:weighted_action@bientity_action": {
+   "*": {
+    "element": {
+     "req": true,
+     "dispatch": "bientity_action"
+    },
+    "weight": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "apoli:meta:if_else@block_action": {
+   "*": {
+    "condition": {
+     "req": true,
+     "dispatch": "block_condition"
+    },
+    "action": {
+     "req": true,
+     "dispatch": "block_action"
+    }
+   }
+  },
+  "apoli:meta:weighted_action@block_action": {
+   "*": {
+    "element": {
+     "req": true,
+     "dispatch": "block_action"
+    },
+    "weight": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "apoli:meta:if_else@item_action": {
+   "*": {
+    "condition": {
+     "req": true,
+     "dispatch": "item_condition"
+    },
+    "action": {
+     "req": true,
+     "dispatch": "item_action"
+    }
+   }
+  },
+  "apoli:meta:weighted_action@item_action": {
+   "*": {
+    "element": {
+     "req": true,
+     "dispatch": "item_action"
+    },
+    "weight": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "calio/StatusEffectInstance": {
+   "*": {
+    "effect": {
+     "req": true,
+     "scalar": "IDENTIFIER"
+    },
+    "duration": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "amplifier": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "is_ambient": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "show_particles": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "show_icon": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/origins/common/condition/configuration/OriginConfiguration": {
+   "CODEC": {}
+  },
+  "io/github/edwinmindcraft/apoli/api/configuration/NoConfiguration": {
+   "CODEC": {}
+  },
+  "io/github/edwinmindcraft/origins/common/power/configuration/WaterVisionConfiguration": {
+   "CODEC": {}
+  },
+  "io/github/edwinmindcraft/origins/common/power/configuration/NoSlowdownConfiguration": {
+   "CODEC": {}
+  },
+  "io/github/edwinmindcraft/origins/common/power/configuration/OriginsCallbackConfiguration": {
+   "CODEC": {
+    "entity_action_respawned": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "entity_action_removed": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "entity_action_gained": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "entity_action_lost": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "entity_action_added": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "entity_action_chosen": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "execute_chosen_when_orb": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/apace100/origins/content/TemporaryCobwebBlock": {
+   "*": {}
+  },
+  "io/github/apace100/origins/enchantment/WaterProtectionEnchantment": {
+   "*": {}
+  },
+  "io/github/apace100/origins/content/OrbOfOriginItem": {
+   "*": {}
+  },
+  "net/minecraft/world/level/storage/loot/predicates/LootItemConditionType": {
+   "*": {}
+  },
+  "net/minecraft/world/level/storage/loot/functions/LootItemFunctionType": {
+   "*": {}
+  },
+  "io/github/edwinmindcraft/apoli/api/power/ModifierData": {
+   "CODEC": {
+    "value": {
+     "req": true,
+     "scalar": "DOUBLE"
+    },
+    "resource": {
+     "req": false,
+     "record": "io/github/edwinmindcraft/calio/api/network/CodecSet",
+     "field": "*"
+    },
+    "modifier": {
+     "req": false,
+     "list": {
+      "modifier": true
+     }
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOnBlockBreakConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "block_action": {
+     "req": false,
+     "dispatch": "block_action"
+    },
+    "only_when_harvested": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOnCallbackConfiguration": {
+   "CODEC": {
+    "entity_action_respawned": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "entity_action_removed": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "entity_action_gained": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "entity_action_lost": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "entity_action_added": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOnItemUseConfiguration": {
+   "CODEC": {
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "trigger": {
+     "req": false,
+     "scalar": "enumValue:ActionOnItemUseConfiguration$TriggerType"
+    },
+    "priority": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/ActionOnLandPower": {
+   "*": {
+    "entity_action": {
+     "req": true,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOnWakeUpConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "block_action": {
+     "req": false,
+     "dispatch": "block_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ActionOverTimeConfiguration": {
+   "CODEC": {
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "rising_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "falling_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "interval": {
+     "req": false,
+     "scalar": "intRange"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ActiveSelfConfiguration": {
+   "CODEC": {
+    "cooldown": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "hud_render": {
+     "req": false,
+     "record": "io/github/apace100/apoli/util/HudRender",
+     "field": "CODEC"
+    },
+    "entity_action": {
+     "req": true,
+     "dispatch": "entity_action"
+    },
+    "key": {
+     "req": false,
+     "record": "io/github/edwinmindcraft/apoli/api/power/IActivePower$Key",
+     "field": "BACKWARD_COMPATIBLE_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ActionWhenHitConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/power/configuration/power/ICooldownPowerConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "damage_condition": {
+     "req": false,
+     "dispatch": "damage_condition"
+    },
+    "entity_action": {
+     "req": true,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/AttributeConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "record": "io/github/apace100/apoli/util/AttributedEntityAttributeModifier",
+      "field": "*"
+     },
+     "single": "modifier",
+     "plural": "modifiers"
+    },
+    "update_health": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   },
+   "MAP_CODEC": {
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "record": "io/github/apace100/apoli/util/AttributedEntityAttributeModifier",
+      "field": "*"
+     },
+     "single": "modifier",
+     "plural": "modifiers"
+    },
+    "update_health": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/BurnConfiguration": {
+   "CODEC": {
+    "interval": {
+     "req": true,
+     "scalar": "intRange"
+    },
+    "burn_duration": {
+     "req": true,
+     "scalar": "INT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ClimbingConfiguration": {
+   "CODEC": {
+    "allow_holding": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "hold_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ConditionedAttributeConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/AttributeConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "tick_rate": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/RestrictArmorConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/RestrictArmorConfiguration",
+     "field": "EQUIPMENT_MAP_CODEC"
+    },
+    "tick_rate": {
+     "req": false,
+     "scalar": "INT"
+    }
+   },
+   "EQUIPMENT_MAP_CODEC": {
+    "head": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "chest": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "legs": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "feet": {
+     "req": false,
+     "dispatch": "item_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/CooldownConfiguration": {
+   "CODEC": {
+    "cooldown": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "hud_render": {
+     "req": false,
+     "record": "io/github/apace100/apoli/util/HudRender",
+     "field": "CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/DamageOverTimeConfiguration": {
+   "CODEC": {
+    "interval": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "onset_delay": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "damage_easy": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "damage": {
+     "req": true,
+     "scalar": "FLOAT"
+    },
+    "damage_type": {
+     "req": false,
+     "scalar": "DAMAGE_TYPE"
+    },
+    "damage_source": {
+     "req": false,
+     "scalar": "DAMAGE_SOURCE_DESCRIPTION"
+    },
+    "protection_enchantment": {
+     "req": false,
+     "scalar": "ENCHANTMENT"
+    },
+    "protection_effectiveness": {
+     "req": false,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/EffectImmunityConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "STATUS_EFFECT"
+     },
+     "single": "effect",
+     "plural": "effects"
+    },
+    "inverted": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ElytraFlightConfiguration": {
+   "CODEC": {
+    "render_elytra": {
+     "req": true,
+     "scalar": "BOOL"
+    },
+    "texture_location": {
+     "req": false,
+     "scalar": "IDENTIFIER"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/EntityGlowConfiguration": {
+   "CODEC": {
+    "entity_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "use_teams": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ColorConfiguration",
+     "field": "NO_ALPHA"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/EntityGroupPower": {
+   "*": {
+    "group": {
+     "req": true,
+     "scalar": "ENTITY_GROUP"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ExhaustOverTimeConfiguration": {
+   "CODEC": {
+    "interval": {
+     "req": false,
+     "scalar": "intRange"
+    },
+    "exhaustion": {
+     "req": true,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/FireProjectileConfiguration": {
+   "CODEC": {
+    "cooldown": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "hud_render": {
+     "req": false,
+     "record": "io/github/apace100/apoli/util/HudRender",
+     "field": "CODEC"
+    },
+    "entity_type": {
+     "req": true,
+     "scalar": "m_194605_"
+    },
+    "count": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "speed": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "divergence": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "sound": {
+     "req": false,
+     "scalar": "SOUND_EVENT"
+    },
+    "tag": {
+     "req": false,
+     "scalar": "NBT"
+    },
+    "key": {
+     "req": false,
+     "record": "io/github/edwinmindcraft/apoli/api/power/IActivePower$Key",
+     "field": "BACKWARD_COMPATIBLE_CODEC"
+    },
+    "interval": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "start_delay": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "projectile_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "shooter_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/InventoryConfiguration": {
+   "CODEC": {
+    "title": {
+     "req": false,
+     "scalar": "STRING"
+    },
+    "drop_on_death": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "container_type": {
+     "req": false,
+     "scalar": "enumValue:InventoryPower$ContainerType"
+    },
+    "drop_on_death_filter": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "key": {
+     "req": false,
+     "record": "io/github/edwinmindcraft/apoli/api/power/IActivePower$Key",
+     "field": "BACKWARD_COMPATIBLE_CODEC"
+    },
+    "recoverable": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/InvisibilityConfiguration": {
+   "CODEC": {
+    "render_armor": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "render_outline": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/InvulnerablePower": {
+   "*": {
+    "damage_condition": {
+     "req": true,
+     "dispatch": "damage_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/LaunchConfiguration": {
+   "CODEC": {
+    "cooldown": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "speed": {
+     "req": true,
+     "scalar": "FLOAT"
+    },
+    "sound": {
+     "req": false,
+     "scalar": "SOUND_EVENT"
+    },
+    "hud_render": {
+     "req": false,
+     "record": "io/github/apace100/apoli/util/HudRender",
+     "field": "CODEC"
+    },
+    "key": {
+     "req": false,
+     "record": "io/github/edwinmindcraft/apoli/api/power/IActivePower$Key",
+     "field": "BACKWARD_COMPATIBLE_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/LavaVisionConfiguration": {
+   "CODEC": {
+    "s": {
+     "req": true,
+     "scalar": "FLOAT"
+    },
+    "v": {
+     "req": true,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ColorConfiguration": {
+   "CODEC": {
+    "red": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "green": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "blue": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "alpha": {
+     "req": false,
+     "scalar": "FLOAT"
+    }
+   },
+   "NO_ALPHA": {
+    "red": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "green": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "blue": {
+     "req": false,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyValueBlockConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "MODIFIER_CODEC"
+    },
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyDamageDealtConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "MODIFIER_CODEC"
+    },
+    "damage_condition": {
+     "req": false,
+     "dispatch": "damage_condition"
+    },
+    "target_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "self_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "target_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "bientity_action": {
+     "req": false,
+     "dispatch": "bientity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyDamageTakenConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "MODIFIER_CODEC"
+    },
+    "damage_condition": {
+     "req": false,
+     "dispatch": "damage_condition"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "self_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "attacker_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "bientity_action": {
+     "req": false,
+     "dispatch": "bientity_action"
+    },
+    "apply_armor_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    },
+    "damage_armor_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ValueModifyingPowerConfiguration": {
+   "CODEC": {
+    "modifier": {
+     "req": false,
+     "modifier": true
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyFallingConfiguration": {
+   "CODEC": {
+    "velocity": {
+     "req": false,
+     "scalar": "DOUBLE"
+    },
+    "take_fall_damage": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "MODIFIER_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyFoodConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "*"
+    },
+    "@flatten1": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "*"
+    },
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "replace_stack": {
+     "req": false,
+     "scalar": "ITEM_STACK"
+    },
+    "item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "always_edible": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "prevent_effects": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyHarvestConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "MODIFIER_CODEC"
+    },
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "allow": {
+     "req": true,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyJumpConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "MODIFIER_CODEC"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/AttributeModifyingPowerConfiguration": {
+   "CODEC": {
+    "modifier": {
+     "req": false,
+     "record": "io/github/edwinmindcraft/apoli/api/power/IModifierOperation",
+     "field": "*"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyPlayerSpawnConfiguration": {
+   "CODEC": {
+    "dimension": {
+     "req": true,
+     "scalar": "DIMENSION"
+    },
+    "dimension_distance_multiplier": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "spawn_strategy": {
+     "req": false,
+     "scalar": "enumValue:ModifyPlayerSpawnConfiguration$SpawnStrategy"
+    },
+    "structure": {
+     "req": false,
+     "scalar": "registryKey"
+    },
+    "respawn_sound": {
+     "req": false,
+     "scalar": "SOUND_EVENT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/NightVisionPower": {
+   "*": {
+    "strength": {
+     "req": false,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ParticleConfiguration": {
+   "CODEC": {
+    "particle": {
+     "req": true,
+     "scalar": "PARTICLE_EFFECT_OR_TYPE"
+    },
+    "frequency": {
+     "req": true,
+     "scalar": "intRange"
+    },
+    "visible_in_first_person": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "spread": {
+     "req": false,
+     "scalar": "VECTOR"
+    },
+    "offset_y": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "count": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "visible_while_invisible": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "speed": {
+     "req": false,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/PhasingConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "blacklist": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "render_type": {
+     "req": false,
+     "scalar": "enumValue:PhasingConfiguration$RenderType"
+    },
+    "view_distance": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "phase_down_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/PreventBlockActionPower": {
+   "*": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/PreventDeathConfiguration": {
+   "CODEC": {
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "damage_condition": {
+     "req": false,
+     "dispatch": "damage_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/PreventEntityRenderConfiguration": {
+   "CODEC": {
+    "entity_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/PreventItemActionPower": {
+   "*": {
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/PreventSleepConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "message": {
+     "req": false,
+     "scalar": "STRING"
+    },
+    "set_spawn_point": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/RecipePower": {
+   "*": {
+    "recipe": {
+     "req": true,
+     "scalar": "RECIPE"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ResourceConfiguration": {
+   "CODEC": {
+    "hud_render": {
+     "req": false,
+     "record": "io/github/apace100/apoli/util/HudRender",
+     "field": "CODEC"
+    },
+    "start_value": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "min": {
+     "req": true,
+     "scalar": "INT"
+    },
+    "max": {
+     "req": true,
+     "scalar": "INT"
+    },
+    "min_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "max_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ConditionedCombatActionConfiguration": {
+   "CODEC": {
+    "cooldown": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "hud_render": {
+     "req": false,
+     "record": "io/github/apace100/apoli/util/HudRender",
+     "field": "CODEC"
+    },
+    "damage_condition": {
+     "req": false,
+     "dispatch": "damage_condition"
+    },
+    "target_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    },
+    "entity_action": {
+     "req": true,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ShaderConfiguration": {
+   "CODEC": {
+    "shader": {
+     "req": true,
+     "scalar": "IDENTIFIER"
+    },
+    "toggleable": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/StackingStatusEffectConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "record": "calio/StatusEffectInstance",
+      "field": "*"
+     },
+     "single": "effect",
+     "plural": "effects"
+    },
+    "min_stacks": {
+     "req": true,
+     "scalar": "INT"
+    },
+    "max_stacks": {
+     "req": true,
+     "scalar": "INT"
+    },
+    "duration_per_stack": {
+     "req": true,
+     "scalar": "INT"
+    },
+    "tick_rate": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/StartingInventoryConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "POSITIONED_ITEM_STACK"
+     },
+     "single": "stack",
+     "plural": "stacks"
+    },
+    "recurrent": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/configuration/power/TogglePowerConfiguration$Impl": {
+   "CODEC": {}
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ToggleNightVisionConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/power/configuration/power/TogglePowerConfiguration",
+     "field": "INACTIVE_MAP_CODEC"
+    },
+    "strength": {
+     "req": false,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/WalkOnFluidPower": {
+   "*": {
+    "fluid": {
+     "req": true,
+     "scalar": "FLUID_TAG"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/BiEntityInteractionConfiguration": {
+   "CODEC": {
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "bientity_action": {
+     "req": false,
+     "dispatch": "bientity_action"
+    },
+    "priority": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/power/configuration/power/InteractionPowerConfiguration",
+     "field": "MAP_CODEC"
+    }
+   },
+   "PREVENTING_CODEC": {
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "bientity_action": {
+     "req": false,
+     "dispatch": "bientity_action"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/power/configuration/power/InteractionPowerConfiguration",
+     "field": "PREVENTING_MAP_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/PreventGameEventConfiguration": {
+   "CODEC": {
+    "tag": {
+     "req": false,
+     "scalar": "GAME_EVENT_TAG"
+    },
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "GAME_EVENT"
+     },
+     "single": "event",
+     "plural": "events"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/KeepInventoryConfiguration": {
+   "CODEC": {
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "slots": {
+     "req": false,
+     "scalar": "INTS"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/BlockInteractionConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "block_action": {
+     "req": false,
+     "dispatch": "block_action"
+    },
+    "directions": {
+     "req": false,
+     "scalar": "DIRECTION_SET"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/power/configuration/power/InteractionPowerConfiguration",
+     "field": "MAP_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/CombatHitActionConfiguration": {
+   "CODEC": {
+    "cooldown": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "hud_render": {
+     "req": false,
+     "record": "io/github/apace100/apoli/util/HudRender",
+     "field": "CODEC"
+    },
+    "damage_condition": {
+     "req": false,
+     "dispatch": "damage_condition"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "bientity_action": {
+     "req": true,
+     "dispatch": "bientity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/AttributeModifyTransferConfiguration": {
+   "CODEC": {
+    "class": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/power/factory/PowerFactory",
+     "field": "IGNORE_NAMESPACE_CODEC"
+    },
+    "attribute": {
+     "req": true,
+     "scalar": "Attribute"
+    },
+    "multiplier": {
+     "req": false,
+     "scalar": "DOUBLE"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyFogTypeConfiguration": {
+   "CODEC": {
+    "to": {
+     "req": true,
+     "scalar": "CAMERA_SUBMERSION_TYPE"
+    },
+    "from": {
+     "req": false,
+     "scalar": "CAMERA_SUBMERSION_TYPE"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ItemOnItemConfiguration": {
+   "CODEC": {
+    "using_item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "on_item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "result_from_on_stack": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "result": {
+     "req": false,
+     "scalar": "ITEM_STACK"
+    },
+    "using_item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "on_item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "result_item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/TooltipConfiguration": {
+   "CODEC": {
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "order": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "TEXT"
+     },
+     "single": "text",
+     "plural": "texts"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyStatusEffectConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "STATUS_EFFECT"
+     },
+     "single": "status_effect",
+     "plural": "status_effects"
+    },
+    "@flatten1": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "MODIFIER_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/configuration/ConfiguredBiEntityCondition": {
+   "optional(bientity_condition)": {
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/BiEntityConditionConfiguration": {
+   "CODEC": {
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/OverlayConfiguration": {
+   "CODEC": {
+    "texture": {
+     "req": true,
+     "scalar": "IDENTIFIER"
+    },
+    "strength": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/common/power/configuration/ColorConfiguration",
+     "field": "NO_ALPHA"
+    },
+    "draw_mode": {
+     "req": true,
+     "scalar": "CODEC"
+    },
+    "draw_phase": {
+     "req": true,
+     "scalar": "CODEC"
+    },
+    "hide_with_hud": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "visible_in_third_person": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/PreventFeatureRenderPower": {
+   "*": {
+    "feature": {
+     "req": true,
+     "scalar": "STRING"
+    },
+    "features": {
+     "req": true,
+     "list": {
+      "scalar": "STRING"
+     }
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyCraftingConfiguration": {
+   "CODEC": {
+    "recipe": {
+     "req": false,
+     "scalar": "IDENTIFIER"
+    },
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "result": {
+     "req": false,
+     "scalar": "ITEM_STACK"
+    },
+    "item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "block_action": {
+     "req": false,
+     "dispatch": "block_action"
+    },
+    "item_action_after_crafting": {
+     "req": false,
+     "dispatch": "item_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/configuration/ConfiguredEntityAction": {
+   "optional(entity_action)": {
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/EntityActionConfiguration": {
+   "CODEC": {
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/OverrideHudTexturePower": {
+   "*": {
+    "texture": {
+     "req": false,
+     "scalar": "IDENTIFIER"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyBlockRenderConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "block": {
+     "req": true,
+     "scalar": "BLOCK"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyFluidRenderConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "fluid_condition": {
+     "req": false,
+     "dispatch": "fluid_condition"
+    },
+    "fluid": {
+     "req": true,
+     "scalar": "FLUID"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyAttributeConfiguration": {
+   "CODEC": {
+    "attribute": {
+     "req": true,
+     "scalar": "Attribute"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "MODIFIER_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyGrindstoneConfiguration": {
+   "CODEC": {
+    "top_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "bottom_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "output_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "result_stack": {
+     "req": false,
+     "scalar": "ITEM_STACK"
+    },
+    "item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "item_action_after_grinding": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "block_action": {
+     "req": false,
+     "dispatch": "block_action"
+    },
+    "result_type": {
+     "req": false,
+     "scalar": "enumValue:ModifyGrindstonePower$ResultType"
+    },
+    "xp_modifier": {
+     "req": false,
+     "modifier": true
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ReplaceLootTableConfiguration": {
+   "CODEC": {
+    "replace": {
+     "req": true,
+     "scalar": "REPLACEMENTS_DATA_TYPE"
+    },
+    "priority": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/power/configuration/ModifyVelocityConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration",
+     "field": "MODIFIER_CODEC"
+    },
+    "axes": {
+     "req": false,
+     "scalar": "AXIS_SET"
+    }
+   }
+  },
+  "net/minecraft/world/item/crafting/SimpleCraftingRecipeSerializer": {
+   "*": {}
+  },
+  "io/github/edwinmindcraft/apoli/common/action/bientity/InvertBiEntityAction": {
+   "*": {
+    "action": {
+     "req": true,
+     "dispatch": "bientity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/AddBiEntityVelocityConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "scalar": "VEC3F"
+    },
+    "client": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "server": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "set": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/DamageConfiguration": {
+   "CODEC": {
+    "damage_type": {
+     "req": false,
+     "scalar": "DAMAGE_TYPE"
+    },
+    "source": {
+     "req": false,
+     "scalar": "DAMAGE_SOURCE_DESCRIPTION"
+    },
+    "amount": {
+     "req": true,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/block/OffsetAction": {
+   "*": {
+    "action": {
+     "req": true,
+     "dispatch": "block_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/block/SetBlockAction": {
+   "*": {
+    "@scalar": {
+     "scalar": "create"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/block/AddBlockAction": {
+   "*": {
+    "@scalar": {
+     "scalar": "create"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/CommandConfiguration": {
+   "CODEC": {
+    "command": {
+     "req": true,
+     "scalar": "STRING"
+    }
+   },
+   "MAP_CODEC": {
+    "command": {
+     "req": true,
+     "scalar": "STRING"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/block/BonemealAction": {
+   "*": {
+    "effects": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/configuration/ModifyBlockStateConfiguration": {
+   "CODEC": {
+    "property": {
+     "req": true,
+     "scalar": "STRING"
+    },
+    "operation": {
+     "req": false,
+     "scalar": "RESOURCE_OPERATION"
+    },
+    "change": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "value": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "enum": {
+     "req": false,
+     "scalar": "STRING"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/configuration/ExplodeConfiguration": {
+   "CODEC": {
+    "power": {
+     "req": true,
+     "scalar": "FLOAT"
+    },
+    "destruction_type": {
+     "req": false,
+     "scalar": "BACKWARDS_COMPATIBLE_DESTRUCTION_TYPE"
+    },
+    "damage_self": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "indestructible": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "destructible": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "create_fire": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/block/AreaOfEffectAction": {
+   "*": {
+    "@scalar": {
+     "scalar": "create"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/AddVelocityConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "scalar": "VEC3F"
+    },
+    "space": {
+     "req": false,
+     "scalar": "SPACE"
+    },
+    "set": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "client": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "server": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/ExperienceConfiguration": {
+   "CODEC": {
+    "points": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "levels": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/entity/ApplyEffectAction": {
+   "*": {
+    "effect": {
+     "req": true,
+     "record": "calio/StatusEffectInstance",
+     "field": "*"
+    },
+    "effects": {
+     "req": true,
+     "list": {
+      "record": "calio/StatusEffectInstance",
+      "field": "*"
+     }
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/entity/BlockActionAtAction": {
+   "*": {
+    "block_action": {
+     "req": true,
+     "dispatch": "block_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/ChangeResourceConfiguration": {
+   "ANY_CODEC": {
+    "resource": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/calio/api/network/CodecSet",
+     "field": "*"
+    },
+    "change": {
+     "req": true,
+     "scalar": "INT"
+    },
+    "operation": {
+     "req": false,
+     "scalar": "RESOURCE_OPERATION"
+    }
+   },
+   "SET_CODEC": {
+    "resource": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/calio/api/network/CodecSet",
+     "field": "*"
+    },
+    "value": {
+     "req": true,
+     "scalar": "INT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/entity/ClearEffectAction": {
+   "*": {
+    "effect": {
+     "req": false,
+     "scalar": "STATUS_EFFECT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/EquippedItemConfiguration": {
+   "CODEC": {
+    "equipment_slot": {
+     "req": true,
+     "scalar": "EQUIPMENT_SLOT"
+    },
+    "action": {
+     "req": true,
+     "dispatch": "item_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/FoodConfiguration": {
+   "CODEC": {
+    "food": {
+     "req": true,
+     "scalar": "INT"
+    },
+    "saturation": {
+     "req": true,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/GiveConfiguration": {
+   "CODEC": {
+    "stack": {
+     "req": true,
+     "scalar": "ITEM_STACK"
+    },
+    "item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "preferred_slot": {
+     "req": false,
+     "scalar": "EQUIPMENT_SLOT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/PlaySoundConfiguration": {
+   "CODEC": {
+    "sound": {
+     "req": true,
+     "scalar": "SOUND_EVENT"
+    },
+    "volume": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "pitch": {
+     "req": false,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/SpawnEffectCloudConfiguration": {
+   "CODEC": {
+    "radius": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "radius_on_use": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "wait_time": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "record": "calio/StatusEffectInstance",
+      "field": "*"
+     },
+     "single": "effect",
+     "plural": "effects"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/SpawnEntityConfiguration": {
+   "CODEC": {
+    "entity_type": {
+     "req": true,
+     "scalar": "ENTITY_TYPE"
+    },
+    "tag": {
+     "req": false,
+     "scalar": "NBT"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/entity/TriggerCooldownAction": {
+   "*": {
+    "power": {
+     "req": true,
+     "scalar": "PowerReference"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/entity/ToggleAction": {
+   "*": {
+    "power": {
+     "req": true,
+     "scalar": "PowerReference"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/entity/EmitGameEventAction": {
+   "*": {
+    "event": {
+     "req": true,
+     "scalar": "GAME_EVENT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/PowerSourceConfiguration": {
+   "CODEC": {
+    "power": {
+     "req": true,
+     "scalar": "PowerReference"
+    },
+    "source": {
+     "req": true,
+     "scalar": "IDENTIFIER"
+    }
+   },
+   "OPTIONAL_CODEC": {
+    "power": {
+     "req": true,
+     "scalar": "PowerReference"
+    },
+    "source": {
+     "req": false,
+     "scalar": "IDENTIFIER"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/VehicleActionConfiguration": {
+   "CODEC": {
+    "action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "bientity_action": {
+     "req": false,
+     "dispatch": "bientity_action"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "recursive": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/entity/AreaOfEffectAction": {
+   "*": {
+    "@scalar": {
+     "scalar": "create"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/entity/CraftingTableAction": {
+   "*": {}
+  },
+  "io/github/apace100/apoli/action/entity/EnderChestAction": {
+   "*": {}
+  },
+  "io/github/apace100/apoli/power/factory/action/entity/SwingHandAction": {
+   "*": {
+    "hand": {
+     "req": false,
+     "scalar": "HAND"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/configuration/RaycastConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/apace100/apoli/configuration/RaycastSettingsConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "before_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "@flatten1": {
+     "req": true,
+     "record": "io/github/apace100/apoli/action/configuration/RaycastConfiguration$CommandInfo",
+     "field": "MAP_CODEC"
+    },
+    "@flatten2": {
+     "req": true,
+     "record": "io/github/apace100/apoli/action/configuration/RaycastConfiguration$HitAction",
+     "field": "MAP_CODEC"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/configuration/SpawnParticlesConfiguration": {
+   "CODEC": {
+    "particle": {
+     "req": true,
+     "scalar": "PARTICLE_EFFECT_OR_TYPE"
+    },
+    "count": {
+     "req": true,
+     "scalar": "INT"
+    },
+    "speed": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "force": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "spread": {
+     "req": false,
+     "scalar": "VECTOR"
+    },
+    "offset_y": {
+     "req": false,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/entity/ModifyDeathTicksAction": {
+   "*": {
+    "modifier": {
+     "req": true,
+     "modifier": true
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/ModifyResourceConfiguration": {
+   "CODEC": {
+    "resource": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/calio/api/network/CodecSet",
+     "field": "*"
+    },
+    "modifier": {
+     "req": true,
+     "modifier": true
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/DropInventoryConfiguration": {
+   "CODEC": {
+    "inventory_type": {
+     "req": false,
+     "scalar": "INVENTORY_TYPE"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "ITEM_SLOT"
+     },
+     "single": "slot",
+     "plural": "slots"
+    },
+    "power": {
+     "req": false,
+     "scalar": "IDENTIFIER"
+    },
+    "throw_randomly": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "retain_ownership": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "amount": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/ModifyInventoryConfiguration": {
+   "CODEC": {
+    "inventory_type": {
+     "req": false,
+     "scalar": "INVENTORY_TYPE"
+    },
+    "process_mode": {
+     "req": false,
+     "scalar": "PROCESS_MODE"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "ITEM_SLOT"
+     },
+     "single": "slot",
+     "plural": "slots"
+    },
+    "power": {
+     "req": false,
+     "scalar": "IDENTIFIER"
+    },
+    "limit": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/ReplaceInventoryConfiguration": {
+   "CODEC": {
+    "inventory_type": {
+     "req": false,
+     "scalar": "INVENTORY_TYPE"
+    },
+    "entity_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "ITEM_SLOT"
+     },
+     "single": "slot",
+     "plural": "slots"
+    },
+    "power": {
+     "req": false,
+     "scalar": "IDENTIFIER"
+    },
+    "stack": {
+     "req": true,
+     "scalar": "ITEM_STACK"
+    },
+    "merge_nbt": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/ModifyStatConfiguration": {
+   "CODEC": {
+    "stat": {
+     "req": true,
+     "scalar": "STAT"
+    },
+    "modifier": {
+     "req": true,
+     "modifier": true
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/SelectorConfiguration": {
+   "CODEC": {
+    "selector": {
+     "req": true,
+     "scalar": "ENTITIES_SELECTOR"
+    },
+    "bientity_action": {
+     "req": true,
+     "dispatch": "bientity_action"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/FireProjectileConfiguration": {
+   "CODEC": {
+    "entity_type": {
+     "req": true,
+     "scalar": "ENTITY_TYPE"
+    },
+    "divergence": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "speed": {
+     "req": false,
+     "scalar": "FLOAT"
+    },
+    "count": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "tag": {
+     "req": false,
+     "scalar": "NBT"
+    },
+    "projectile_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/item/ConsumeItemAction": {
+   "*": {
+    "amount": {
+     "req": false,
+     "scalar": "INT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/item/ModifyItemAction": {
+   "*": {
+    "modifier": {
+     "req": true,
+     "scalar": "IDENTIFIER"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/DamageItemConfiguration": {
+   "CODEC": {
+    "amount": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "ignore_unbreaking": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/item/MergeNbtItemAction": {
+   "*": {
+    "nbt": {
+     "req": true,
+     "scalar": "STRING"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/RemoveEnchantmentConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "ENCHANTMENT"
+     },
+     "single": "enchantment",
+     "plural": "enchantments"
+    },
+    "levels": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "reset_repair_cost": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/item/HolderAction": {
+   "*": {
+    "entity_action": {
+     "req": true,
+     "dispatch": "entity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/configuration/DoubleComparisonConfiguration": {
+   "CODEC": {
+    "comparison": {
+     "req": true,
+     "scalar": "COMPARISON"
+    },
+    "compare_to": {
+     "req": true,
+     "scalar": "DOUBLE"
+    }
+   },
+   "MAP_CODEC": {
+    "comparison": {
+     "req": true,
+     "scalar": "COMPARISON"
+    },
+    "compare_to": {
+     "req": true,
+     "scalar": "DOUBLE"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/ClipContextConfiguration": {
+   "CODEC": {
+    "shape_type": {
+     "req": false,
+     "scalar": "SHAPE_TYPE"
+    },
+    "fluid_handling": {
+     "req": false,
+     "scalar": "FLUID_HANDLING"
+    }
+   }
+  },
+  "io/github/apace100/apoli/condition/configuration/RelativeRotationConfiguration": {
+   "CODEC": {
+    "axes": {
+     "req": false,
+     "scalar": "AXIS_SET"
+    },
+    "actor_rotation": {
+     "req": false,
+     "scalar": "enumValue:RelativeRotationCondition$RotationType"
+    },
+    "target_rotation": {
+     "req": false,
+     "scalar": "enumValue:RelativeRotationCondition$RotationType"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/DoubleComparisonConfiguration",
+     "field": "MAP_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/biome/CategoryBiomeCondition": {
+   "*": {
+    "category": {
+     "req": true,
+     "scalar": "STRING"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/biome/PropertyBiomeCondition": {
+   "*": {
+    "@scalar": {
+     "scalar": "create"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/configuration/FloatComparisonConfiguration": {
+   "CODEC": {
+    "comparison": {
+     "req": true,
+     "scalar": "COMPARISON"
+    },
+    "compare_to": {
+     "req": true,
+     "scalar": "FLOAT"
+    }
+   },
+   "MAP_CODEC": {
+    "comparison": {
+     "req": true,
+     "scalar": "COMPARISON"
+    },
+    "compare_to": {
+     "req": true,
+     "scalar": "FLOAT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/biome/InTagCondition": {
+   "*": {
+    "tag": {
+     "req": true,
+     "scalar": "BIOME_TAG"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/block/InTagBlockCondition": {
+   "*": {
+    "tag": {
+     "req": true,
+     "scalar": "BLOCK_TAG"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/block/FluidBlockCondition": {
+   "*": {
+    "fluid_condition": {
+     "req": true,
+     "dispatch": "fluid_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/block/OffsetCondition": {
+   "*": {
+    "condition": {
+     "req": true,
+     "dispatch": "block_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/block/BlockTypeCondition": {
+   "*": {
+    "@scalar": {
+     "scalar": "create"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/AdjacentConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "adjacent_condition": {
+     "req": true,
+     "dispatch": "block_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/LightLevelConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "light_type": {
+     "req": false,
+     "scalar": "enumValue:LightLayer"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/BlockStateConfiguration": {
+   "CODEC": {
+    "property": {
+     "req": true,
+     "scalar": "STRING"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "OPTIONAL_MAP_CODEC"
+    },
+    "value": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "enum": {
+     "req": false,
+     "scalar": "STRING"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration": {
+   "CODEC": {
+    "comparison": {
+     "req": true,
+     "scalar": "COMPARISON"
+    },
+    "compare_to": {
+     "req": true,
+     "scalar": "INT"
+    }
+   },
+   "MAP_CODEC": {
+    "comparison": {
+     "req": true,
+     "scalar": "COMPARISON"
+    },
+    "compare_to": {
+     "req": true,
+     "scalar": "INT"
+    }
+   },
+   "OPTIONAL_MAP_CODEC": {
+    "comparison": {
+     "req": false,
+     "scalar": "COMPARISON"
+    },
+    "compare_to": {
+     "req": false,
+     "scalar": "INT"
+    }
+   },
+   "*": {
+    "@scalar": {
+     "scalar": "mapCodec"
+    }
+   }
+  },
+  "io/github/apace100/apoli/power/factory/condition/block/MaterialCondition": {
+   "*": {
+    "material": {
+     "req": true,
+     "scalar": "LEGACY_MATERIAL"
+    },
+    "materials": {
+     "req": true,
+     "list": {
+      "scalar": "LEGACY_MATERIAL"
+     }
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/block/NbtCondition": {
+   "*": {
+    "nbt": {
+     "req": true,
+     "scalar": "NBT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/damage/NameCondition": {
+   "*": {
+    "name": {
+     "req": true,
+     "scalar": "STRING"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/damage/InTagCondition": {
+   "*": {
+    "tag": {
+     "req": true,
+     "scalar": "tag"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/damage/SimpleTagCondition": {
+   "*": {}
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/ProjectileConfiguration": {
+   "CODEC": {
+    "projectile": {
+     "req": false,
+     "scalar": "ENTITY_TYPE"
+    },
+    "projectile_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/damage/AttackerCondition": {
+   "*": {
+    "entity_condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/EnchantmentConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "enchantment": {
+     "req": false,
+     "scalar": "ENCHANTMENT"
+    },
+    "calculation": {
+     "req": false,
+     "scalar": "enumValue:EnchantmentConfiguration$Calculation"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/BlockCollisionConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "offset_x": {
+     "req": false,
+     "scalar": "DOUBLE"
+    },
+    "offset_y": {
+     "req": false,
+     "scalar": "DOUBLE"
+    },
+    "offset_z": {
+     "req": false,
+     "scalar": "DOUBLE"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/entity/PowerActiveCondition": {
+   "*": {
+    "power": {
+     "req": true,
+     "scalar": "PowerReference"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/StatusEffectConfiguration": {
+   "CODEC": {
+    "effect": {
+     "req": true,
+     "scalar": "STATUS_EFFECT"
+    },
+    "min_amplifier": {
+     "req": false,
+     "scalar": "intRange"
+    },
+    "max_amplifier": {
+     "req": false,
+     "scalar": "intRange"
+    },
+    "min_duration": {
+     "req": false,
+     "scalar": "intRange"
+    },
+    "max_duration": {
+     "req": false,
+     "scalar": "intRange"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/entity/SubmergedInCondition": {
+   "*": {
+    "fluid": {
+     "req": true,
+     "scalar": "FLUID_TAG"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/entity/InTagCondition": {
+   "*": {
+    "tag": {
+     "req": true,
+     "scalar": "ENTITY_TAG"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/FluidTagComparisonConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/DoubleComparisonConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "fluid": {
+     "req": true,
+     "scalar": "FLUID_TAG"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/entity/OnBlockCondition": {
+   "*": {
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/ResourceComparisonConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "resource": {
+     "req": true,
+     "scalar": "PowerReference"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/EquippedItemConfiguration": {
+   "CODEC": {
+    "equipment_slot": {
+     "req": true,
+     "scalar": "EQUIPMENT_SLOT"
+    },
+    "item_condition": {
+     "req": true,
+     "dispatch": "item_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/CommandComparisonConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/common/action/configuration/CommandConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "@flatten1": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "MAP_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/AttributeComparisonConfiguration": {
+   "CODEC": {
+    "attribute": {
+     "req": true,
+     "scalar": "Attribute"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/DoubleComparisonConfiguration",
+     "field": "MAP_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/BlockInRadiusConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": true,
+     "dispatch": "block_condition"
+    },
+    "radius": {
+     "req": true,
+     "scalar": "INT"
+    },
+    "shape": {
+     "req": false,
+     "scalar": "enumValue:Shape"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "*"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/BiomeConfiguration": {
+   "CODEC": {
+    "condition": {
+     "req": false,
+     "dispatch": "biome_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/ScoreboardComparisonConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/DoubleComparisonConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "objective": {
+     "req": true,
+     "scalar": "STRING"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/InBlockAnywhereConfiguration": {
+   "CODEC": {
+    "block_condition": {
+     "req": true,
+     "dispatch": "block_condition"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "*"
+    }
+   }
+  },
+  "io/github/apace100/apoli/condition/configuration/RaycastConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/apace100/apoli/configuration/RaycastSettingsConfiguration",
+     "field": "MAP_CODEC"
+    },
+    "match_bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "hit_bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    }
+   }
+  },
+  "io/github/apace100/apoli/condition/configuration/ElytraFlightPossibleConfiguration": {
+   "CODEC": {
+    "check_state": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "check_ability": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/IntComparingBiEntityConfiguration": {
+   "CODEC": {
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "*"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/InventoryConfiguration": {
+   "CODEC": {
+    "inventory_types": {
+     "req": false,
+     "scalar": "INVENTORY_TYPE_SET"
+    },
+    "process_mode": {
+     "req": false,
+     "scalar": "PROCESS_MODE"
+    },
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "@flatten": {
+     "req": true,
+     "alt": {
+      "scalar": "ITEM_SLOT"
+     },
+     "single": "slot",
+     "plural": "slots"
+    },
+    "@flatten1": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "*"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/fluid/InTagFluidCondition": {
+   "*": {
+    "tag": {
+     "req": true,
+     "scalar": "FLUID_TAG"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/fluid/FluidMatchesCondition": {
+   "*": {
+    "fluid": {
+     "req": true,
+     "scalar": "FLUID"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/item/IngredientCondition": {
+   "*": {
+    "ingredient": {
+     "req": true,
+     "scalar": "EITHER_INGREDIENTS"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/item/NbtCondition": {
+   "*": {
+    "nbt": {
+     "req": true,
+     "scalar": "NBT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/configuration/PowerCountConfiguration": {
+   "CODEC": {
+    "slot": {
+     "req": false,
+     "scalar": "EQUIPMENT_SLOT"
+    },
+    "@flatten": {
+     "req": true,
+     "record": "io/github/edwinmindcraft/apoli/api/configuration/IntegerComparisonConfiguration",
+     "field": "MAP_CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/action/configuration/ItemHasPowerConfiguration": {
+   "CODEC": {
+    "slot": {
+     "req": false,
+     "scalar": "EQUIPMENT_SLOT"
+    },
+    "power": {
+     "req": true,
+     "scalar": "IDENTIFIER"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/common/condition/item/IsEquippableCondition": {
+   "*": {
+    "equipment_slot": {
+     "req": true,
+     "scalar": "EQUIPMENT_SLOT"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/calio/common/ability/FlyingAbility": {
+   "*": {}
+  },
+  "io/github/edwinmindcraft/calio/common/ability/AllowFlyingAbility": {
+   "*": {}
+  },
+  "io/github/edwinmindcraft/calio/common/ability/InstabuildAbility": {
+   "*": {}
+  },
+  "io/github/edwinmindcraft/calio/common/ability/InvulnerableAbility": {
+   "*": {}
+  },
+  "io/github/edwinmindcraft/calio/api/network/PropagatingDefaultedOptionalFieldCodec": {
+   "*": {}
+  },
+  "io/github/edwinmindcraft/calio/api/network/CodecSet": {
+   "*": {}
+  },
+  "io/github/apace100/apoli/util/HudRender": {
+   "CODEC": {
+    "should_render": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "bar_index": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "sprite_location": {
+     "req": false,
+     "scalar": "f_135803_"
+    },
+    "condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    },
+    "inverted": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   },
+   "MAP_CODEC": {
+    "should_render": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "bar_index": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "sprite_location": {
+     "req": false,
+     "scalar": "f_135803_"
+    },
+    "condition": {
+     "req": false,
+     "dispatch": "entity_condition"
+    },
+    "inverted": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/IActivePower$Key": {
+   "BACKWARD_COMPATIBLE_CODEC": {
+    "@either": [
+     {
+      "record": "io/github/edwinmindcraft/apoli/api/power/IActivePower$Key",
+      "field": "CODEC"
+     },
+     {
+      "scalar": "STRING"
+     }
+    ]
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/configuration/power/ICooldownPowerConfiguration": {
+   "MAP_CODEC": {
+    "cooldown": {
+     "req": false,
+     "scalar": "INT"
+    },
+    "hud_render": {
+     "req": false,
+     "record": "io/github/apace100/apoli/util/HudRender",
+     "field": "CODEC"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/configuration/ListConfiguration": {
+   "modifierCodec(modifier)": {
+    "modifier": {
+     "req": false,
+     "modifier": true
+    }
+   },
+   "MODIFIER_CODEC": {
+    "modifier": {
+     "req": false,
+     "modifier": true
+    }
+   },
+   "*": {},
+   "attributeCodec(modifier)": {
+    "modifier": {
+     "req": false,
+     "record": "io/github/edwinmindcraft/apoli/api/power/IModifierOperation",
+     "field": "*"
+    }
+   },
+   "ATTRIBUTE_CODEC": {
+    "modifier": {
+     "req": false,
+     "record": "io/github/edwinmindcraft/apoli/api/power/IModifierOperation",
+     "field": "*"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/configuration/power/TogglePowerConfiguration": {
+   "INACTIVE_MAP_CODEC": {
+    "active_by_default": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "key": {
+     "req": false,
+     "record": "io/github/edwinmindcraft/apoli/api/power/IActivePower$Key",
+     "field": "BACKWARD_COMPATIBLE_CODEC"
+    },
+    "retain_state": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/configuration/power/InteractionPowerConfiguration": {
+   "MAP_CODEC": {
+    "hands": {
+     "req": false,
+     "scalar": "HAND_SET"
+    },
+    "action_result": {
+     "req": false,
+     "scalar": "ACTION_RESULT"
+    },
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "held_item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "result_stack": {
+     "req": false,
+     "scalar": "ITEM_STACK"
+    },
+    "result_item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    }
+   },
+   "PREVENTING_MAP_CODEC": {
+    "hands": {
+     "req": false,
+     "scalar": "HAND_SET"
+    },
+    "item_condition": {
+     "req": false,
+     "dispatch": "item_condition"
+    },
+    "held_item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    },
+    "result_stack": {
+     "req": false,
+     "scalar": "ITEM_STACK"
+    },
+    "result_item_action": {
+     "req": false,
+     "dispatch": "item_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/factory/PowerFactory": {
+   "IGNORE_NAMESPACE_CODEC": {}
+  },
+  "io/github/edwinmindcraft/apoli/api/power/IFactory": {
+   "*": {
+    "@scalar": {
+     "scalar": "create"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/configuration/AreaOfEffectConfiguration": {
+   "*": {
+    "@scalar": {
+     "scalar": "create"
+    }
+   }
+  },
+  "io/github/apace100/apoli/configuration/RaycastSettingsConfiguration": {
+   "MAP_CODEC": {
+    "distance": {
+     "req": true,
+     "scalar": "DOUBLE"
+    },
+    "block": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "entity": {
+     "req": false,
+     "scalar": "BOOL"
+    },
+    "shape_type": {
+     "req": false,
+     "scalar": "SHAPE_TYPE"
+    },
+    "fluid_handling": {
+     "req": false,
+     "scalar": "FLUID_HANDLING"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/configuration/RaycastConfiguration$CommandInfo": {
+   "MAP_CODEC": {
+    "command_at_hit": {
+     "req": false,
+     "scalar": "STRING"
+    },
+    "command_hit_offset": {
+     "req": false,
+     "scalar": "DOUBLE"
+    },
+    "command_along_ray": {
+     "req": false,
+     "scalar": "STRING"
+    },
+    "command_step": {
+     "req": false,
+     "scalar": "DOUBLE"
+    },
+    "command_along_ray_only_on_hit": {
+     "req": false,
+     "scalar": "BOOL"
+    }
+   }
+  },
+  "io/github/apace100/apoli/action/configuration/RaycastConfiguration$HitAction": {
+   "MAP_CODEC": {
+    "block_action": {
+     "req": false,
+     "dispatch": "block_action"
+    },
+    "hit_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "miss_action": {
+     "req": false,
+     "dispatch": "entity_action"
+    },
+    "bientity_action": {
+     "req": false,
+     "dispatch": "bientity_action"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/IConditionFactory": {
+   "*": {
+    "@scalar": {
+     "scalar": "create"
+    }
+   }
+  },
+  "io/github/apace100/apoli/util/AttributedEntityAttributeModifier": {
+   "*": {
+    "attribute": {
+     "req": true,
+     "scalar": "Attribute"
+    },
+    "operation": {
+     "req": true,
+     "scalar": "MODIFIER_OPERATION"
+    },
+    "value": {
+     "req": true,
+     "scalar": "DOUBLE"
+    },
+    "name": {
+     "req": false,
+     "scalar": "STRING"
+    }
+   }
+  },
+  "io/github/edwinmindcraft/apoli/api/power/IModifierOperation": {
+   "*": {}
+  }
+ },
+ "registries": {
+  "BADGE_FACTORIES": [
+   "origins:sprite",
+   "origins:tooltip",
+   "origins:keybind",
+   "origins:crafting_recipe"
+  ],
+  "ENTITY_CONDITIONS": [
+   "origins:origin",
+   "apoli:daytime",
+   "apoli:fall_flying",
+   "apoli:exposed_to_sun",
+   "apoli:in_rain",
+   "apoli:invisible",
+   "apoli:on_fire",
+   "apoli:exposed_to_sky",
+   "apoli:sneaking",
+   "apoli:sprinting",
+   "apoli:swimming",
+   "apoli:collided_horizontally",
+   "apoli:climbing",
+   "apoli:tamed",
+   "apoli:moving",
+   "apoli:brightness",
+   "apoli:saturation_level",
+   "apoli:health",
+   "apoli:relative_health",
+   "apoli:fall_distance",
+   "apoli:time_of_day",
+   "apoli:air",
+   "apoli:food_level",
+   "apoli:xp_levels",
+   "apoli:xp_points",
+   "apoli:enchantment",
+   "apoli:block_collision",
+   "apoli:power_active",
+   "apoli:status_effect",
+   "apoli:submerged_in",
+   "apoli:entity_type",
+   "apoli:in_tag",
+   "apoli:power",
+   "apoli:fluid_height",
+   "apoli:on_block",
+   "apoli:in_block",
+   "apoli:resource",
+   "apoli:dimension",
+   "apoli:entity_group",
+   "apoli:using_item",
+   "apoli:predicate",
+   "apoli:equipped_item",
+   "apoli:command",
+   "apoli:attribute",
+   "apoli:block_in_radius",
+   "apoli:biome",
+   "apoli:scoreboard",
+   "apoli:in_block_anywhere",
+   "apoli:using_effective_tool",
+   "apoli:advancement",
+   "apoli:gamemode",
+   "apoli:raycast",
+   "apoli:elytra_flight_possible",
+   "apoli:riding",
+   "apoli:riding_root",
+   "apoli:riding_recursive",
+   "apoli:living",
+   "apoli:passenger",
+   "apoli:passenger_recursive",
+   "apoli:nbt",
+   "apoli:exists",
+   "apoli:creative_flying",
+   "apoli:power_type",
+   "apoli:ability",
+   "apoli:glowing",
+   "apoli:inventory",
+   "apoli:constant",
+   "apoli:and",
+   "apoli:or"
+  ],
+  "POWER_FACTORIES": [
+   "origins:like_water",
+   "origins:water_breathing",
+   "origins:scare_creepers",
+   "origins:water_vision",
+   "origins:no_slowdown",
+   "origins:conduit_power_on_land",
+   "origins:action_on_callback",
+   "apoli:action_on_block_break",
+   "apoli:action_on_callback",
+   "apoli:action_on_item_use",
+   "apoli:action_on_land",
+   "apoli:action_on_wake_up",
+   "apoli:action_over_time",
+   "apoli:active_self",
+   "apoli:attacker_action_when_hit",
+   "apoli:attribute",
+   "apoli:burn",
+   "apoli:climbing",
+   "apoli:conditioned_attribute",
+   "apoli:conditioned_restrict_armor",
+   "apoli:cooldown",
+   "apoli:creative_flight",
+   "apoli:damage_over_time",
+   "apoli:disable_regen",
+   "apoli:effect_immunity",
+   "apoli:elytra_flight",
+   "apoli:entity_glow",
+   "apoli:entity_group",
+   "apoli:exhaust",
+   "apoli:fire_immunity",
+   "apoli:fire_projectile",
+   "apoli:ignore_water",
+   "apoli:inventory",
+   "apoli:invisibility",
+   "apoli:invulnerability",
+   "apoli:launch",
+   "apoli:lava_vision",
+   "apoli:model_color",
+   "apoli:modify_break_speed",
+   "apoli:modify_damage_dealt",
+   "apoli:modify_damage_taken",
+   "apoli:modify_exhaustion",
+   "apoli:modify_xp_gain",
+   "apoli:modify_falling",
+   "apoli:modify_food",
+   "apoli:modify_harvest",
+   "apoli:modify_jump",
+   "apoli:modify_lava_speed",
+   "apoli:modify_player_spawn",
+   "apoli:modify_projectile_damage",
+   "apoli:modify_swim_speed",
+   "apoli:multiple",
+   "apoli:night_vision",
+   "apoli:particle",
+   "apoli:phasing",
+   "apoli:prevent_block_selection",
+   "apoli:prevent_block_use",
+   "apoli:prevent_death",
+   "apoli:prevent_entity_render",
+   "apoli:prevent_item_use",
+   "apoli:prevent_sleep",
+   "apoli:recipe",
+   "apoli:resource",
+   "apoli:restrict_armor",
+   "apoli:self_action_on_hit",
+   "apoli:self_action_on_kill",
+   "apoli:self_action_when_hit",
+   "apoli:shader",
+   "apoli:shaking",
+   "apoli:simple",
+   "apoli:stacking_status_effect",
+   "apoli:starting_equipment",
+   "apoli:swimming",
+   "apoli:target_action_on_hit",
+   "apoli:toggle",
+   "apoli:toggle_night_vision",
+   "apoli:walk_on_fluid",
+   "apoli:self_glow",
+   "apoli:modify_air_speed",
+   "apoli:action_on_entity_use",
+   "apoli:prevent_entity_use",
+   "apoli:action_on_being_used",
+   "apoli:prevent_being_used",
+   "apoli:prevent_game_event",
+   "apoli:keep_inventory",
+   "apoli:action_when_damage_taken",
+   "apoli:action_on_block_use",
+   "apoli:freeze",
+   "apoli:action_when_hit",
+   "apoli:action_on_hit",
+   "apoli:attribute_modify_transfer",
+   "apoli:modify_camera_submersion",
+   "apoli:modify_slipperiness",
+   "apoli:item_on_item",
+   "apoli:tooltip",
+   "apoli:modify_status_effect_amplifier",
+   "apoli:modify_status_effect_duration",
+   "apoli:prevent_entity_collision",
+   "apoli:overlay",
+   "apoli:prevent_feature_render",
+   "apoli:modify_crafting",
+   "apoli:prevent_elytra_flight",
+   "apoli:status_bar_texture",
+   "apoli:modify_block_render",
+   "apoli:modify_fluid_render",
+   "apoli:modify_attribute",
+   "apoli:prevent_sprinting",
+   "apoli:modify_healing",
+   "apoli:modify_insomnia_ticks",
+   "apoli:modify_grindstone",
+   "apoli:replace_loot_table",
+   "apoli:modify_velocity",
+   "apoli:grounded",
+   "puffish_skills_origins:unlock_category"
+  ],
+  "BLOCKS": [
+   "origins:temporary_cobweb"
+  ],
+  "ENCHANTMENTS": [
+   "origins:water_protection"
+  ],
+  "ENTITY_TYPES": [
+   "origins:enderian_pearl"
+  ],
+  "ITEMS": [
+   "origins:orb_of_origin"
+  ],
+  "LOOT_CONDITION_TYPES": [
+   "origins:origin"
+  ],
+  "LOOT_CONDITIONS": [
+   "apoli:power"
+  ],
+  "LOOT_FUNCTIONS": [
+   "apoli:add_power",
+   "apoli:remove_power"
+  ],
+  "MODIFIER_OPERATIONS": [
+   "apoli:add_base_early",
+   "apoli:add_base_late",
+   "apoli:add_total_late",
+   "apoli:max_base",
+   "apoli:max_total",
+   "apoli:min_base",
+   "apoli:min_total",
+   "apoli:multiply_base_additive",
+   "apoli:multiply_base_multiplicative",
+   "apoli:multiply_total_additive",
+   "apoli:multiply_total_multiplicative",
+   "apoli:set_base",
+   "apoli:set_total"
+  ],
+  "RECIPE_SERIALIZERS": [
+   "apoli:power_restricted",
+   "apoli:modified"
+  ],
+  "BIENTITY_ACTIONS": [
+   "apoli:invert",
+   "apoli:actor_action",
+   "apoli:target_action",
+   "apoli:mount",
+   "apoli:set_in_love",
+   "apoli:tame",
+   "apoli:add_velocity",
+   "apoli:damage",
+   "apoli:and",
+   "apoli:chance",
+   "apoli:if_else",
+   "apoli:if_else_list",
+   "apoli:choice",
+   "apoli:delay",
+   "apoli:side",
+   "apoli:nothing"
+  ],
+  "BLOCK_ACTIONS": [
+   "apoli:offset",
+   "apoli:set_block",
+   "apoli:add_block",
+   "apoli:execute_command",
+   "apoli:bonemeal",
+   "apoli:modify_block_state",
+   "apoli:explode",
+   "apoli:area_of_effect",
+   "apoli:and",
+   "apoli:chance",
+   "apoli:if_else",
+   "apoli:if_else_list",
+   "apoli:choice",
+   "apoli:delay",
+   "apoli:side",
+   "apoli:nothing"
+  ],
+  "ENTITY_ACTIONS": [
+   "apoli:add_velocity",
+   "apoli:add_xp",
+   "apoli:apply_effect",
+   "apoli:block_action_at",
+   "apoli:change_resource",
+   "apoli:clear_effect",
+   "apoli:extinguish",
+   "apoli:execute_command",
+   "apoli:set_on_fire",
+   "apoli:exhaust",
+   "apoli:heal",
+   "apoli:gain_air",
+   "apoli:set_fall_distance",
+   "apoli:damage",
+   "apoli:equipped_item_action",
+   "apoli:feed",
+   "apoli:give",
+   "apoli:play_sound",
+   "apoli:spawn_effect_cloud",
+   "apoli:spawn_entity",
+   "apoli:trigger_cooldown",
+   "apoli:toggle",
+   "apoli:emit_game_event",
+   "apoli:set_resource",
+   "apoli:grant_power",
+   "apoli:revoke_power",
+   "apoli:explode",
+   "apoli:dismount",
+   "apoli:passenger_action",
+   "apoli:riding_action",
+   "apoli:area_of_effect",
+   "apoli:crafting_table",
+   "apoli:ender_chest",
+   "apoli:swing_hand",
+   "apoli:raycast",
+   "apoli:spawn_particles",
+   "apoli:modify_death_ticks",
+   "apoli:modify_resource",
+   "apoli:drop_inventory",
+   "apoli:modify_inventory",
+   "apoli:replace_inventory",
+   "apoli:modify_stat",
+   "apoli:grant_advancement",
+   "apoli:revoke_advancement",
+   "apoli:selector",
+   "apoli:fire_projectile",
+   "apoli:and",
+   "apoli:chance",
+   "apoli:if_else",
+   "apoli:if_else_list",
+   "apoli:choice",
+   "apoli:delay",
+   "apoli:side",
+   "apoli:nothing"
+  ],
+  "ITEM_ACTIONS": [
+   "apoli:consume",
+   "apoli:modify",
+   "apoli:damage",
+   "apoli:merge_nbt",
+   "apoli:remove_enchantment",
+   "apoli:holder",
+   "apoli:and",
+   "apoli:chance",
+   "apoli:if_else",
+   "apoli:if_else_list",
+   "apoli:choice",
+   "apoli:delay",
+   "apoli:side",
+   "apoli:nothing"
+  ],
+  "BIENTITY_CONDITIONS": [
+   "apoli:invert",
+   "apoli:actor_condition",
+   "apoli:target_condition",
+   "apoli:either",
+   "apoli:both",
+   "apoli:undirected",
+   "apoli:distance",
+   "apoli:can_see",
+   "apoli:owner",
+   "apoli:riding",
+   "apoli:riding_root",
+   "apoli:riding_recursive",
+   "apoli:attack_target",
+   "apoli:attacker",
+   "apoli:relative_rotation",
+   "apoli:constant",
+   "apoli:and",
+   "apoli:or"
+  ],
+  "BIOME_CONDITIONS": [
+   "apoli:category",
+   "apoli:high_humidity",
+   "apoli:precipitation",
+   "apoli:temperature",
+   "apoli:in_tag",
+   "apoli:constant",
+   "apoli:and",
+   "apoli:or"
+  ],
+  "BLOCK_CONDITIONS": [
+   "apoli:movement_blocking",
+   "apoli:replacable",
+   "apoli:replaceable",
+   "apoli:light_blocking",
+   "apoli:water_loggable",
+   "apoli:exposed_to_sky",
+   "apoli:in_tag",
+   "apoli:fluid",
+   "apoli:offset",
+   "apoli:attachable",
+   "apoli:block",
+   "apoli:adjacent",
+   "apoli:light_level",
+   "apoli:block_state",
+   "apoli:height",
+   "apoli:material",
+   "apoli:block_entity",
+   "apoli:slipperiness",
+   "apoli:blast_resistance",
+   "apoli:hardness",
+   "apoli:nbt",
+   "apoli:constant",
+   "apoli:and",
+   "apoli:or"
+  ],
+  "DAMAGE_CONDITIONS": [
+   "apoli:amount",
+   "apoli:name",
+   "apoli:in_tag",
+   "apoli:fire",
+   "apoli:projectile",
+   "apoli:attacker",
+   "apoli:bypasses_armor",
+   "apoli:explosive",
+   "apoli:from_falling",
+   "apoli:unblockable",
+   "apoli:out_of_world",
+   "apoli:constant",
+   "apoli:and",
+   "apoli:or"
+  ],
+  "FLUID_CONDITIONS": [
+   "apoli:empty",
+   "apoli:still",
+   "apoli:in_tag",
+   "apoli:fluid",
+   "apoli:constant",
+   "apoli:and",
+   "apoli:or"
+  ],
+  "ITEM_CONDITIONS": [
+   "apoli:food",
+   "apoli:meat",
+   "apoli:ingredient",
+   "apoli:armor_value",
+   "apoli:harvest_level",
+   "apoli:enchantment",
+   "apoli:nbt",
+   "apoli:fireproof",
+   "apoli:enchantable",
+   "apoli:empty",
+   "apoli:amount",
+   "apoli:power_count",
+   "apoli:has_power",
+   "apoli:smeltable",
+   "apoli:is_damageable",
+   "apoli:durability",
+   "apoli:relative_durability",
+   "apoli:is_equippable",
+   "apoli:constant",
+   "apoli:and",
+   "apoli:or"
+  ],
+  "PLAYER_ABILITIES": [
+   "calio:flying",
+   "calio:mayfly",
+   "calio:instabuild",
+   "calio:invulnerable",
+   "calio:maynotbuild"
+  ]
+ }
+}

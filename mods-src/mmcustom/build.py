@@ -9,8 +9,14 @@
 Геометрия ветки (28 узлов: 10 на главной, 9+9 на боковых) и определения умений взяты из templates/ — дословно из эталона,
 поэтому бюджет каждой новой ветки равен бюджету существующих (главная ×10 по +3–5%, боковые ×9 и ×9).
 
-Запуск:  python -I mods-src/mmcustom/build.py        → pack/mods/mm-origins-custom-<VERSION>.jar
-Затем:   PACKWIZ=... bash scripts/refresh.sh, поднять версию сборки (pack.toml, config/mm_pack_version.txt)."""
+Запуск:  python -I mods-src/mmcustom/build.py            → pack/mods/mm-origins-custom-<VERSION>.jar
+         python -I mods-src/mmcustom/build.py --check     → только самопроверки, jar не писать
+Затем:   PACKWIZ=... bash scripts/refresh.sh, поднять версию сборки (pack.toml, config/mm_pack_version.txt).
+Самопроверка: переводы и состав файлов + каждый JSON сил сверяется с индексом реальных кодеков Origins/Apoli
+(tools/codec_index.py → codec_index.json; проверяет tools/validate_origins.py): опечатка в имени поля не видна
+в журнале игры — DFU молча игнорирует незнакомые ключи, — а здесь это ошибка сборки (так ловилась ошибка batch 1:
+action_on_hit ждёт bientity_action, а не entity_action)."""
+import importlib.util
 import json
 import os
 import sys
@@ -18,9 +24,10 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
-VERSION = '1.0.2'
+VERSION = '1.0.3'  # 1.0.2 в сборке с 2026.12.15-1; следующая порция (Guard) выйдет с этой версией
 OUT = os.path.join(REPO, 'pack', 'mods', 'mm-origins-custom-%s.jar' % VERSION)
 NS = 'mmcustom'
+CHECK_ONLY = '--check' in sys.argv[1:]
 
 files = {}
 
@@ -90,12 +97,12 @@ put(f'data/{NS}/origins/{oid}.json', {
 put(f'data/{NS}/powers/{oid}/skill.json', {
     "type": "puffish_skills_origins:unlock_category", "category": f'{NS}:{oid}', "hidden": True
 })
+# уровень прав для команд — из конфига Apoli на сервере (executeCommand.permissionLevel), в JSON его нет
 put(f'data/{NS}/powers/{oid}/banner_aura.json', {
     "type": "origins:action_over_time",
     "interval": 60,
     "entity_action": {"type": "origins:execute_command", "command":
-        "execute as @a[distance=..8,predicate=mmcustom:empty_mainhand] run effect give @s minecraft:regeneration 6 0 true",
-        "permission_level": 2}
+        "execute as @a[distance=..8,predicate=mmcustom:empty_mainhand] run effect give @s minecraft:regeneration 6 0 true"}
 })
 put(f'data/{NS}/powers/{oid}/banner_mark.json', {
     "type": "origins:attribute",
@@ -158,8 +165,7 @@ put(f'data/{NS}/powers/{oid}/skill.json', {
 put(f'data/{NS}/powers/{oid}/strategist_aura.json', {
     "type": "origins:action_over_time", "interval": 80,
     "entity_action": {"type": "origins:execute_command", "command":
-        "execute as @a[distance=..12,predicate=mmcustom:empty_mainhand] run effect give @s minecraft:strength 8 0 true",
-        "permission_level": 2}
+        "execute as @a[distance=..12,predicate=mmcustom:empty_mainhand] run effect give @s minecraft:strength 8 0 true"}
 })
 put(f'data/{NS}/powers/{oid}/strategist_tradeoff.json', {
     "type": "origins:attribute",
@@ -317,9 +323,24 @@ def self_check():
             problems.append(f'ru_ru: нет перевода profession.{NS}.{cat}')
     if problems:
         raise SystemExit('самопроверка не прошла:\n  ' + '\n  '.join(problems))
+    # JSON сил — по индексу реальных кодеков (tools/codec_index.json): неизвестный тип, незнакомое или отсутствующее
+    # поле, неверный вид значения — ошибка сборки; предупреждения (тип другого мода, неразобранная форма) — в вывод
+    spec = importlib.util.spec_from_file_location('validate_origins', os.path.join(HERE, 'tools', 'validate_origins.py'))
+    vo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vo)
+    errors, warnings, (checked, soft) = vo.validate_files(
+        {name: text for name, text in files.items() if name.startswith(f'data/{NS}/powers/') and name.endswith('.json')})
+    for w in warnings:
+        problems.append('предупреждение: ' + w)
+    if errors or warnings:
+        raise SystemExit('проверка сил по кодекам Origins/Apoli (%d типов, мягких мест %d):\n  %s'
+                         % (checked, soft, '\n  '.join(errors + warnings)))
 
 
 self_check()
+if CHECK_ONLY:
+    sys.stdout.buffer.write(('самопроверки пройдены, файлов: %d (jar не собирался: --check)\n' % len(files)).encode('utf-8'))
+    sys.exit(0)
 
 # ---------- класс-контейнер (Forge требует @Mod-точку входа; исходник — src/mmcustom/MmCustomMod.java) ----------
 with open(os.path.join(HERE, 'resources', NS, 'MmCustomMod.class'), 'rb') as f:
