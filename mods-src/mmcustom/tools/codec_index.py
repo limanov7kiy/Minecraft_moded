@@ -536,7 +536,7 @@ def main():
             elif op == 'putstatic' and comment.startswith('Field '):
                 ns_of_field[comment[len('Field '):].rsplit(':', 1)[0]] = last_str
 
-    types, records, pending, queued, requeued, registries = {}, {}, [], set(), set(), {}
+    types, records, pending, queued, requeued, registries = {}, {}, [], set(), {}, {}
 
     def add_type(tid, reg, spec):
         """Тип в реестре. Один идентификатор бывает зарегистрирован в нескольких реестрах (execute_command —
@@ -551,8 +551,10 @@ def main():
             pending.append(key)
 
     def requeue(cls, field):
-        if (cls, field) not in requeued:  # второй раз поле не возвращаем: пустой результат — тоже результат
-            requeued.add((cls, field))
+        """Вернуть поле в очередь, когда его источник ещё не готов; цепочка ожиданий конечна, поэтому не больше 8 раз."""
+        n = requeued.get((cls, field), 0)
+        if n < 8:
+            requeued[(cls, field)] = n + 1
             pending.append((cls, field))
 
     def remember(cls, field, keys):
@@ -727,9 +729,13 @@ def main():
                 add_type(tid, reg, {})
                 continue
             if impl[0] != 'REF_invokeStatic':
-                # ссылка на конструктор (XxxPower::new, XxxAction::new): форма — в самом классе
+                # ссылка на конструктор (XxxPower::new, XxxAction::new): форма — в самом классе,
+                # а если её там нет (вложенная запись Impl интерфейса) — во внешнем классе
                 disassemble([impl[1]])
                 refs = [r for r in codec_statics(impl[1]) if 'record' in resolve(r)]
+                if not refs and '$' in impl[1]:
+                    disassemble([impl[1].split('$')[0]])
+                    refs = [r for r in codec_statics(impl[1].split('$')[0]) if 'record' in resolve(r)]
                 s = {'record': refs[0][0], 'field': refs[0][1]} if refs else {'record': impl[1], 'field': '*'}
             else:
                 s = schema_from_method(cls, impl[2])
@@ -813,6 +819,19 @@ def main():
             k = keys_of(methods[field], describe)
             if k:
                 result[field] = k
+        outer = cls.split('$')[0]
+        if not result and field != '*' and outer != cls and (disassemble([outer]) or True) \
+                and field in codec_fields(cache.get(outer, ({}, {}))[0]):
+            # вложенная запись (Xxx$Impl) ссылается на кодек внешнего класса — берём его форму
+            done = records.get(outer, {}).get(field)
+            if TRACE:
+                print('alias %s.%s: внешняя форма %s' % (short(cls), field, 'готова' if done is not None else 'ждёт'))
+            if done is not None:
+                result[field] = done
+            else:
+                want(outer, field)
+                requeue(cls, field)
+                continue
         if not result and field == '*':  # встроенный кодек: запись собирает метод класса (конструктор, фабрика),
             for mname, instrs in methods.items():  # либо статическое поле (CODEC / MAP_CODEC), либо конструктор родителя
                 if mname != '<clinit>':
@@ -827,8 +846,7 @@ def main():
                 elif codec_fields(methods) and (cls, '*') not in requeued:  # поля ещё не обработаны — вернуться после них
                     for f in codec_fields(methods):
                         want(cls, f)
-                    requeued.add((cls, '*'))
-                    pending.append((cls, '*'))
+                    requeue(cls, '*')
                     continue
             if not result:  # поле передаётся в конструктор родителя — кодек собирает родитель
                 supers = sorted({callee(c)[0] for ins in methods.values() for op, c in ins if op == 'invokespecial' and callee(c)[1] == '<init>'})
@@ -885,10 +903,10 @@ def main():
                     result[field] = {'@either': [resolve(r) for r in ref]}
                 elif kind == 'factory':
                     tag, k = factory_shape(*ref)
-                    if k is None:  # источник ещё не обработан — вернуться к полю после него
+                    if k is None:  # источник ещё не обработан — вернуться к полю после него (пустым не запоминать)
                         requeue(cls, field)
-                    else:
-                        result[field] = k
+                        continue
+                    result[field] = k
                 else:
                     owner, name = (cls, ref) if kind == 'method' else ref
                     if kind == 'method' and ref in methods:
@@ -897,9 +915,10 @@ def main():
                             result[field] = k
                     elif name in records.get(owner, {}):
                         result[field] = records[owner][name]
-                    else:  # источник ещё не обработан — вернуться к полю после него
+                    else:  # источник ещё не обработан — вернуться к полю после него (пустым не запоминать)
                         want(owner, name)
                         requeue(cls, field)
+                        continue
             if not result:
                 for instrs in methods.values():  # поле инициализируется в методе-фабрике
                     for op, comment in instrs:
@@ -950,6 +969,8 @@ def main():
                     merged[k] = v
             result = {f: merged}
         records.setdefault(cls, {})[field] = result.get(field, result.get('*', {}))
+        if TRACE:
+            print('store %s.%s: %d полей' % (short(cls), field, len(records[cls][field])))
         for per in result.values():
             for spec in per.values():
                 for node in nested_nodes(spec):

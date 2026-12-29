@@ -36,6 +36,11 @@ def put(path, obj):
     files[path] = json.dumps(obj, ensure_ascii=False, indent=1)
 
 
+def put_text(path, text):
+    """Сырой текст (mcfunction): без JSON-сериализации — на стенде 29.12 функции в кавычках не загрузились."""
+    files[path] = text
+
+
 def load(name):
     with open(os.path.join(HERE, 'templates', name), encoding='utf-8') as f:
         return json.load(f)
@@ -84,25 +89,43 @@ authors="Minecraft_moded"
     side="BOTH"
 ''' % VERSION
 put('pack.mcmeta', {"pack": {"description": "MM Origins Custom data", "pack_format": 15}})
+A = 'apoli:'  # типы Apoli; типы Origins записываем как origins:… — игра читает оба написания
 
-# ---------- 1. ЗНАМЕНОСЕЦ ----------
+# ---------- 1. ЗНАМЕНОСЕЦ (по матрице: режим-переключатель «знамя вверх») ----------
 oid = 'vanguard_standard_bearer'
+UP = f'{NS}:{oid}/banner_up'
 put(f'data/{NS}/origins/{oid}.json', {
     "icon": {"item": "minecraft:white_banner"},
     "impact": 1,
     "order": 10,
-    "powers": [f'{NS}:{oid}/skill', f'{NS}:{oid}/banner_aura', f'{NS}:{oid}/banner_mark']
+    "powers": [f'{NS}:{oid}/skill', f'{NS}:{oid}/banner_up', f'{NS}:{oid}/banner_aura', f'{NS}:{oid}/banner_guard',
+               f'{NS}:{oid}/banner_peace', f'{NS}:{oid}/banner_mark']
 })
 # сила, открывающая дерево подкласса (как arkbranches:<ветка>/skill в эталоне)
 put(f'data/{NS}/powers/{oid}/skill.json', {
     "type": "puffish_skills_origins:unlock_category", "category": f'{NS}:{oid}', "hidden": True
 })
+# знамя поднято/опущено клавишей активной силы; остальные силы знамени работают только пока оно поднято
+put(f'data/{NS}/powers/{oid}/banner_up.json', {
+    "type": "apoli:toggle", "key": {"key": "key.origins.primary_active"}, "active_by_default": False, "retain_state": False
+})
 # уровень прав для команд — из конфига Apoli на сервере (executeCommand.permissionLevel), в JSON его нет
 put(f'data/{NS}/powers/{oid}/banner_aura.json', {
-    "type": "origins:action_over_time",
-    "interval": 60,
+    "type": "origins:action_over_time", "interval": 60,
     "entity_action": {"type": "origins:execute_command", "command":
-        "execute as @a[distance=..8,predicate=mmcustom:empty_mainhand] run effect give @s minecraft:regeneration 6 0 true"}
+        "execute as @a[distance=..8] run effect give @s minecraft:regeneration 6 0 true"},
+    "condition": {"type": A + "power_active", "power": UP}
+})
+put(f'data/{NS}/powers/{oid}/banner_guard.json', {
+    "type": A + "modify_damage_taken",
+    "modifier": {"operation": A + "multiply_total_multiplicative", "value": -0.5, "name": "Banner guard"},
+    "condition": {"type": A + "power_active", "power": UP}
+})
+# с поднятым знаменем не атакует (оригинал: «не атакует при навыке»)
+put(f'data/{NS}/powers/{oid}/banner_peace.json', {
+    "type": A + "modify_damage_dealt",
+    "modifier": {"operation": A + "multiply_total_multiplicative", "value": -1.0, "name": "Banner peace"},
+    "condition": {"type": A + "power_active", "power": UP}
 })
 put(f'data/{NS}/powers/{oid}/banner_mark.json', {
     "type": "origins:attribute",
@@ -151,7 +174,7 @@ put(f'data/{NS}/powers/{oid}/agent_trickle.json', {
                       "resource": f'{NS}:{oid}/agent_charge', "change": 2, "operation": "add"}
 })
 
-# ---------- 3. СТРАТЕГ ----------
+# ---------- 3. СТРАТЕГ (по матрице: аура игрокам «в резерве» — определение владельца от 23.12) ----------
 oid = 'vanguard_strategist'
 put(f'data/{NS}/origins/{oid}.json', {
     "icon": {"item": "minecraft:map"},
@@ -162,22 +185,35 @@ put(f'data/{NS}/origins/{oid}.json', {
 put(f'data/{NS}/powers/{oid}/skill.json', {
     "type": "puffish_skills_origins:unlock_category", "category": f'{NS}:{oid}', "hidden": True
 })
+# «в резерве» = не наносил урона 30 с и дольше (счётчик mm_res ведут функции датапака, см. ниже)
 put(f'data/{NS}/powers/{oid}/strategist_aura.json', {
     "type": "origins:action_over_time", "interval": 80,
     "entity_action": {"type": "origins:execute_command", "command":
-        "execute as @a[distance=..12,predicate=mmcustom:empty_mainhand] run effect give @s minecraft:strength 8 0 true"}
+        "execute as @a[distance=..12,scores={mm_res=600..}] run effect give @s minecraft:strength 8 0 true"}
 })
 put(f'data/{NS}/powers/{oid}/strategist_tradeoff.json', {
     "type": "origins:attribute",
     "modifiers": [{"attribute": "generic.attack_damage", "operation": "multiply_base", "value": -0.1}]
 })
 
-# ---------- предикат: пустая главная рука (для аур Стратега/Знаменосца) ----------
-put(f'data/{NS}/predicate/empty_mainhand.json', {
-    "condition": "minecraft:entity_properties",
-    "entity": "this",
-    "predicate": {"equipment": {"mainhand": {"items": "minecraft:air"}}}
-})
+# ---------- «резерв»: счётчик тиков с последнего нанесённого урона у каждого игрока ----------
+# mm_dmg — ванильная статистика урона (обновляется сама), mm_last — её прошлое значение, mm_res — тики без урона.
+put_text(f'data/{NS}/functions/load.mcfunction', '\n'.join([
+    'execute unless data storage mmcustom:state init run scoreboard objectives add mm_dmg custom:damage_dealt',
+    'execute unless data storage mmcustom:state init run scoreboard objectives add mm_last dummy',
+    'execute unless data storage mmcustom:state init run scoreboard objectives add mm_res dummy',
+    'data merge storage mmcustom:state {init:1b}',
+]) + '\n')
+put_text(f'data/{NS}/functions/tick.mcfunction', 'execute as @a run function mmcustom:reserve_tick\n')
+put_text(f'data/{NS}/functions/reserve_tick.mcfunction', '\n'.join([
+    'scoreboard players add @s mm_res 1',
+    'execute unless score @s mm_dmg = @s mm_dmg run return 0',
+    'execute if score @s mm_dmg = @s mm_last run return 0',
+    'scoreboard players operation @s mm_last = @s mm_dmg',
+    'scoreboard players set @s mm_res 0',
+]) + '\n')
+put('data/minecraft/tags/functions/load.json', {"values": [f'{NS}:load']})
+put('data/minecraft/tags/functions/tick.json', {"values": [f'{NS}:tick']})
 # предикат: оружие (меч/топор) в главной руке — для ауры Инструктора
 put(f'data/{NS}/predicate/weapon_mainhand.json', {
     "condition": "minecraft:entity_properties",
@@ -188,7 +224,6 @@ put(f'data/{NS}/predicate/weapon_mainhand.json', {
 # ---------- 4. GUARD: 9 подклассов (матрица «оригинал → реализация» — docs/subclasses.md) ----------
 # Только проверенные словарём Apoli конструкции (tools/codec_index.json): action_on_hit ждёт bientity_action,
 # area_of_effect — bientity_action + bientity_condition, модификатор — {operation, value[, resource]}.
-A = 'apoli:'
 GUARD_TREES, GUARD_LANGS, GUARD_POWERS = {}, {}, {}
 BAR = 'origins:textures/gui/community/spiderkolo/resource_bar_02.png'
 
@@ -522,10 +557,18 @@ P = f'power.{NS}.'
 RU = {
     f"origin.{NS}.vanguard_standard_bearer.name": "Standard Bearer",
     f"origin.{NS}.vanguard_standard_bearer.description":
-        "Знаменосец авангарда: союзники рядом с пустой главной рукой восстанавливают силы под вашим знаменем. Цена: −2 к максимуму здоровья.",
+        "Знаменосец авангарда: клавиша активной силы поднимает и опускает знамя. Поднятое знамя: союзники в 8 блоках восстанавливают "
+        "здоровье, вы получаете вдвое меньше урона, но сами не атакуете. Цена: −2 к максимуму здоровья.",
+    P + "vanguard_standard_bearer/banner_up.name": "Banner Up",
+    P + "vanguard_standard_bearer/banner_up.description":
+        "Клавиша активной силы (по умолчанию G) поднимает и опускает знамя. Опущенное знамя ничего не делает.",
     P + "vanguard_standard_bearer/banner_aura.name": "Banner Aura",
     P + "vanguard_standard_bearer/banner_aura.description":
-        "Союзники в 8 блоках с пустой главной рукой каждые 3 секунды получают Регенерацию I на 6 секунд.",
+        "Пока знамя поднято: союзники в 8 блоках каждые 3 секунды получают Регенерацию I на 6 секунд.",
+    P + "vanguard_standard_bearer/banner_guard.name": "Banner Guard",
+    P + "vanguard_standard_bearer/banner_guard.description": "Пока знамя поднято: вы получаете вдвое меньше урона.",
+    P + "vanguard_standard_bearer/banner_peace.name": "Banner Peace",
+    P + "vanguard_standard_bearer/banner_peace.description": "Пока знамя поднято: ваши атаки не наносят урона.",
     P + "vanguard_standard_bearer/banner_mark.name": "Banner's Price",
     P + "vanguard_standard_bearer/banner_mark.description": "Цена знамени: −2 к максимуму здоровья.",
 
@@ -546,10 +589,11 @@ RU = {
 
     f"origin.{NS}.vanguard_strategist.name": "Strategist",
     f"origin.{NS}.vanguard_strategist.description":
-        "Стратег авангарда: союзники с пустой главной рукой рядом получают Силу. Цена: ваш урон −10%.",
+        "Стратег авангарда: союзники в 12 блоках, находящиеся в резерве (не наносили урона 30 секунд и дольше), получают Силу. "
+        "Цена: ваш урон −10%.",
     P + "vanguard_strategist/strategist_aura.name": "Strategist's Aura",
     P + "vanguard_strategist/strategist_aura.description":
-        "Союзники в 12 блоках с пустой главной рукой каждые 4 секунды получают Силу I на 8 секунд.",
+        "Союзники в 12 блоках в резерве (30 секунд без нанесённого урона) каждые 4 секунды получают Силу I на 8 секунд.",
     P + "vanguard_strategist/strategist_tradeoff.name": "Strategist's Price",
     P + "vanguard_strategist/strategist_tradeoff.description": "Цена стратегии: −10% вашего урона.",
 
@@ -560,14 +604,20 @@ RU = {
 EN = dict(RU)
 EN.update({
     f"origin.{NS}.vanguard_standard_bearer.description":
-        "Vanguard Standard Bearer: allies nearby with an empty main hand regenerate under your banner. Cost: −2 max health.",
+        "Vanguard Standard Bearer: the active power key raises and lowers the banner. Raised: allies within 8 blocks regenerate, "
+        "you take half damage, but you deal none. Cost: −2 max health.",
     f"origin.{NS}.vanguard_agent.description":
         "Vanguard Agent: hits charge your dash (Origins active power key, G by default, at 20+ charge). "
         "Charge is spent and recovers over time and from attacks.",
     f"origin.{NS}.vanguard_strategist.description":
-        "Vanguard Strategist: allies with an empty main hand nearby gain Strength. Cost: your damage −10%.",
+        "Vanguard Strategist: allies within 12 blocks who are in reserve (no damage dealt for 30+ seconds) gain Strength. "
+        "Cost: your damage −10%.",
+    P + "vanguard_standard_bearer/banner_up.description":
+        "The active power key (G by default) raises and lowers the banner. A lowered banner does nothing.",
     P + "vanguard_standard_bearer/banner_aura.description":
-        "Allies within 8 blocks with an empty main hand gain Regeneration I for 6 seconds every 3 seconds.",
+        "While the banner is raised: allies within 8 blocks gain Regeneration I for 6 seconds every 3 seconds.",
+    P + "vanguard_standard_bearer/banner_guard.description": "While the banner is raised: you take half damage.",
+    P + "vanguard_standard_bearer/banner_peace.description": "While the banner is raised: your attacks deal no damage.",
     P + "vanguard_standard_bearer/banner_mark.description": "The banner's price: −2 max health.",
     P + "vanguard_agent/agent_charge.description": "Dash charge: 0 to 40, starts at 20. Shown as a bar on screen.",
     P + "vanguard_agent/agent_hit_charge.description": "Each of your hits on a target grants +5 charge.",
@@ -576,7 +626,7 @@ EN.update({
         "Key: Origins active power (G by default).",
     P + "vanguard_agent/agent_trickle.description": "Charge recovers on its own: +2 every 5 seconds.",
     P + "vanguard_strategist/strategist_aura.description":
-        "Allies within 12 blocks with an empty main hand gain Strength I for 8 seconds every 4 seconds.",
+        "Allies within 12 blocks who are in reserve (30 seconds without dealing damage) gain Strength I for 8 seconds every 4 seconds.",
     P + "vanguard_strategist/strategist_tradeoff.description": "The strategist's price: −10% of your damage.",
 })
 # подклассы, добавленные через put_branch (Guard): те же ключи, названия английские, описания русские
