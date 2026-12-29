@@ -178,15 +178,303 @@ put(f'data/{NS}/predicate/empty_mainhand.json', {
     "entity": "this",
     "predicate": {"equipment": {"mainhand": {"items": "minecraft:air"}}}
 })
+# предикат: оружие (меч/топор) в главной руке — для ауры Инструктора
+put(f'data/{NS}/predicate/weapon_mainhand.json', {
+    "condition": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {"equipment": {"mainhand": {"items": ["#minecraft:swords", "#minecraft:axes"]}}}
+})
 
-# ---------- слой веток (MERGE: replace=false → дополнит список веток Авангарда) ----------
+# ---------- 4. GUARD: 9 подклассов (матрица «оригинал → реализация» — docs/subclasses.md) ----------
+# Только проверенные словарём Apoli конструкции (tools/codec_index.json): action_on_hit ждёт bientity_action,
+# area_of_effect — bientity_action + bientity_condition, модификатор — {operation, value[, resource]}.
+A = 'apoli:'
+GUARD_TREES, GUARD_LANGS, GUARD_POWERS = {}, {}, {}
+BAR = 'origins:textures/gui/community/spiderkolo/resource_bar_02.png'
+
+
+def act(t, **kw):
+    return {"type": A + t, **kw}
+
+
+def effect(eff, duration, amp=0):
+    return {"effect": eff, "duration": duration, "amplifier": amp, "show_particles": False}
+
+
+def damage(amount, dtype='minecraft:player_attack'):
+    return act('damage', amount=amount, damage_type=dtype)
+
+
+def resource_change(oid, name, change, op='add'):
+    return act('change_resource', resource=f'{NS}:{oid}/{name}', change=change, operation=op)
+
+
+def targeted(action):
+    return act('target_action', action=action)
+
+
+def on_hit(bientity_action, **kw):
+    return act('action_on_hit', bientity_action=bientity_action, **kw)
+
+
+# «не игрок»: цели для урона по площади — только мобы (игроки в радиусе не задеваются)
+NOT_PLAYER = {"type": A + "target_condition",
+              "condition": {"type": A + "entity_type", "entity_type": "minecraft:player", "inverted": True}}
+
+
+def aoe(radius, action, include_target=False):
+    return act('area_of_effect', radius=radius, bientity_action=targeted(action),
+               bientity_condition=NOT_PLAYER, include_target=include_target)
+
+
+def attribute_mod(attribute, operation, value, name):
+    return act('attribute', modifiers=[{"attribute": attribute, "operation": operation, "value": value, "name": name}])
+
+
+def put_branch(oid, icon, order, title, ru, en, powers, langs, tree, klass='arkskills:guard', granted=()):
+    """Подкласс: выбор в слое, сила-дерево, силы и переводы. powers — {имя: JSON}; langs — {имя: (название, RU, EN)}
+    видимых сил; granted — силы, выдаваемые по ходу игры (grant_power), в списке сил расы их нет."""
+    put(f'data/{NS}/origins/{oid}.json', {
+        "icon": {"item": icon}, "impact": 1, "order": order,
+        "powers": [f'{NS}:{oid}/skill'] + [f'{NS}:{oid}/{name}' for name in powers if name not in granted]})
+    put(f'data/{NS}/powers/{oid}/skill.json', {
+        "type": "puffish_skills_origins:unlock_category", "category": f'{NS}:{oid}', "hidden": True})
+    for name, data in powers.items():
+        put(f'data/{NS}/powers/{oid}/{name}.json', data)
+    GUARD_TREES[oid] = tree
+    GUARD_LANGS[oid] = {'icon': icon, 'title': title, 'ru': ru, 'en': en, 'powers': langs, 'class': klass}
+
+
+# 4.1 Центурион — каждый удар ранит соседей вокруг (урон по площади), цена: −10 % скорости атаки
+oid = 'guard_centurion'
+put_branch(oid, 'minecraft:iron_axe', 20, 'Centurion',
+           'Центурион стражи: каждый удар ранит всех врагов вокруг вас (3 урона и отброс). Цена: −10 % скорости атаки.',
+           'Guard Centurion: every hit wounds all enemies around you (3 damage and knockback). Cost: −10% attack speed.',
+           {
+               'centurion_sweep': on_hit(act('actor_action', action=aoe(3.0, act('and', actions=[
+                   damage(3), act('add_velocity', x=0.3, y=0.3, z=0.3)])))),
+               'centurion_price': attribute_mod('generic.attack_speed', 'multiply_total', -0.1, 'Centurion price'),
+           },
+           {'centurion_sweep': ('Centurion Sweep',
+                                'Каждый ваш удар по цели ранит всех врагов в 3 блоках вокруг вас: 3 урона и отброс.',
+                                'Every hit on a target wounds all enemies within 3 blocks of you: 3 damage and knockback.'),
+            'centurion_price': ("Centurion's Price", 'Тяжёлые замахи: −10 % скорости атаки.',
+                                'Heavy swings: −10% attack speed.')},
+           ('melee_damage', 'melee_resistance', 'health_low'))
+
+# 4.2 Артс-боец — Arts-урон сквозь броню + лечение от удара, цена: −10 % скорости атаки
+oid = 'guard_arts_fighter'
+put_branch(oid, 'minecraft:blaze_powder', 21, 'Arts Fighter',
+           'Артс-боец стражи: удары несут магический урон сквозь броню (2), а попадания лечат вас (1, не чаще чем раз в 2 с). '
+           'Цена: −10 % скорости атаки.',
+           'Guard Arts Fighter: hits carry Arts damage through armor (2) and hits heal you (1, at most every 2 s). '
+           'Cost: −10% attack speed.',
+           {
+               'arts_fighter_arts': on_hit(targeted(damage(2, 'minecraft:magic'))),
+               'arts_fighter_mend': act('self_action_on_hit', cooldown=40, entity_action=act('heal', amount=1.0)),
+               'arts_fighter_price': attribute_mod('generic.attack_speed', 'multiply_total', -0.1, 'Arts Fighter price'),
+           },
+           {'arts_fighter_arts': ('Arts Strike', 'Каждый удар дополнительно наносит 2 магического урона — броня не защищает.',
+                                  'Each hit deals 2 extra Arts damage that armor does not block.'),
+            'arts_fighter_mend': ('Arts Mend', 'Попадание восстанавливает 1 здоровья — не чаще чем раз в 2 секунды.',
+                                  'A hit restores 1 health, at most every 2 seconds.'),
+            'arts_fighter_price': ("Arts Fighter's Price", 'Медленные формулы: −10 % скорости атаки.',
+                                   'Slow forms: −10% attack speed.')},
+           ('melee_damage', 'healing', 'health_low'))
+
+# 4.3 Инструктор — удар по взгляду на 5 блоков + аура силы союзникам с оружием, цена: −10 % урона
+oid = 'guard_instructor'
+put_branch(oid, 'minecraft:writable_book', 22, 'Instructor',
+           'Инструктор стражи: клавиша активной силы бьёт первую цель по взгляду до 5 блоков (6 урона, перезарядка 1 с), '
+           'союзники с оружием в руке рядом получают Силу. Цена: −10 % урона.',
+           'Guard Instructor: the active power key strikes the first target in sight up to 5 blocks away (6 damage, 1 s cooldown); '
+           'allies nearby holding a weapon gain Strength. Cost: −10% attack damage.',
+           {
+               'instructor_reach': act('active_self', cooldown=15, hud_render={"should_render": False},
+                                       key={"key": "key.origins.primary_active"},
+                                       entity_action=act('raycast', distance=5.0, block=True, entity=True,
+                                                         hit_action=damage(6))),
+               'instructor_aura': act('action_over_time', interval=80, entity_action=act('execute_command', command=(
+                   'execute as @a[distance=..8,predicate=mmcustom:weapon_mainhand] '
+                   'run effect give @s minecraft:strength 8 0 true'))),
+               'instructor_price': attribute_mod('generic.attack_damage', 'multiply_total', -0.1, 'Instructor price'),
+           },
+           {'instructor_reach': ("Instructor's Reach",
+                                 'Клавиша активной силы: удар по первой цели по взгляду до 5 блоков — 6 урона, перезарядка 1 с.',
+                                 'Active power key: strike the first target in sight up to 5 blocks away for 6 damage, 1 s cooldown.'),
+            'instructor_aura': ("Instructor's Aura",
+                                'Союзники в 8 блоках с мечом или топором в руке каждые 4 секунды получают Силу I на 4 секунды.',
+                                'Allies within 8 blocks holding a sword or axe gain Strength I for 4 seconds every 4 seconds.'),
+            'instructor_price': ("Instructor's Price", 'Наставник, не боец: −10 % урона.', 'A teacher, not a duelist: −10% attack damage.')},
+           ('melee_damage', 'healing', 'health_low'))
+
+# 4.4 Фехтовальщик — заряд от ударов, клавиша — всплеск силы, цена: −10 % урона
+oid = 'guard_swordmaster'
+put_branch(oid, 'minecraft:iron_sword', 23, 'Swordmaster',
+           'Фехтовальщик стражи: удары копят заряд (+4), при заряде 20+ клавиша активной силы даёт всплеск: Сила II и Скорость I на 5 с. '
+           'Цена: −10 % урона.',
+           'Guard Swordmaster: hits build charge (+4); at 20+ charge the active power key triggers a burst: Strength II and Speed I for 5 s. '
+           'Cost: −10% attack damage.',
+           {
+               'swordmaster_charge': act('resource', min=0, max=40, start_value=0,
+                                         hud_render={"should_render": True, "bar_index": 5, "sprite_location": BAR}),
+               'swordmaster_gain': on_hit(act('actor_action', action=resource_change(oid, 'swordmaster_charge', 4))),
+               'swordmaster_burst': act('active_self', cooldown=100, hud_render={"should_render": False},
+                                        key={"key": "key.origins.primary_active"},
+                                        entity_action=act('and', actions=[
+                                            act('apply_effect', effect=effect('minecraft:strength', 100, 1)),
+                                            act('apply_effect', effect=effect('minecraft:speed', 100)),
+                                            resource_change(oid, 'swordmaster_charge', -20)]),
+                                        **{"condition": {"type": A + "resource",
+                                                         "resource": f'{NS}:{oid}/swordmaster_charge',
+                                                         "comparison": ">=", "compare_to": 20}}),
+               'swordmaster_price': attribute_mod('generic.attack_damage', 'multiply_total', -0.1, 'Swordmaster price'),
+           },
+           {'swordmaster_charge': ('Swordmaster Charge', 'Заряд от ударов: от 0 до 40. Показан полоской на экране.',
+                                   'Charge from hits: 0 to 40. Shown as a bar on screen.'),
+            'swordmaster_gain': ('Charge on Hit', 'Каждый ваш удар по цели даёт +4 заряда.', 'Each of your hits on a target grants +4 charge.'),
+            'swordmaster_burst': ('Swordmaster Burst',
+                                  'Клавиша активной силы при заряде 20+: Сила II и Скорость I на 5 секунд, тратит 20 заряда, перезарядка 5 с.',
+                                  'Active power key at 20+ charge: Strength II and Speed I for 5 s, spends 20 charge, 5 s cooldown.'),
+            'swordmaster_price': ("Swordmaster's Price", 'Слабые одиночные удары: −10 % урона.', 'Weak single strikes: −10% attack damage.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'))
+
+# 4.5 Освободитель — копит +2 % урона за каждые 2 с без атаки (до +60 %), сброс при ударе
+oid = 'guard_liberator'
+put_branch(oid, 'minecraft:chain', 24, 'Liberator',
+           'Освободитель стражи: пока вы не атакуете, копится решимость — +2 % урона за каждые 2 с (до +60 %). Удар сбрасывает её.',
+           'Guard Liberator: while you do not attack, resolve builds — +2% damage every 2 s (up to +60%). A hit resets it.',
+           {
+               'liberator_resolve': act('resource', min=0, max=30, start_value=30,
+                                        hud_render={"should_render": True, "bar_index": 6, "sprite_location": BAR}),
+               'liberator_build': act('action_over_time', interval=40,
+                                      entity_action=resource_change(oid, 'liberator_resolve', 1)),
+               # ResourceOperation в Apoli — только add и set (стенд 29.12: «set_total» не читается)
+               'liberator_release': on_hit(act('actor_action', action=resource_change(oid, 'liberator_resolve', 0, 'set'))),
+               'liberator_power': act('modify_damage_dealt', modifier={
+                   "operation": A + "multiply_total_multiplicative", "value": 0.02,
+                   "resource": f'{NS}:{oid}/liberator_resolve'}),
+           },
+           {'liberator_resolve': ('Liberator Resolve', 'Решимость: 0–30, растёт на 1 каждые 2 с без атаки, сбрасывается ударом. Показана полоской.',
+                                  'Resolve: 0–30, +1 every 2 s without attacking, reset by a hit. Shown as a bar.'),
+            'liberator_build': ('Quiet Build-up', 'Каждые 2 секунды без атаки: +1 решимости.', '+1 resolve every 2 seconds without attacking.'),
+            'liberator_release': ('Release on Strike', 'Ваш удар по цели сбрасывает решимость в ноль (сам удар уже с бонусом).',
+                                  'Your hit on a target resets resolve to zero (the hit itself already has the bonus).'),
+            'liberator_power': ("Liberator's Edge", 'Каждая единица решимости: +2 % урона (до +60 %).',
+                                'Each point of resolve: +2% damage (up to +60%).')},
+           ('melee_damage', 'melee_resistance', 'health_low'))
+
+# 4.6 Жнец — урон по площади + вампиризм, без естественной регенерации
+oid = 'guard_reaper'
+put_branch(oid, 'minecraft:iron_hoe', 25, 'Reaper',
+           'Жнец стражи: удары ранят всех врагов вокруг цели (2 урона в 3 блоках), каждое попадание лечит вас на 1. '
+           'Естественной регенерации нет.',
+           'Guard Reaper: hits wound every enemy around the target (2 damage in 3 blocks), each hit heals you for 1. '
+           'No natural regeneration.',
+           {
+               'reaper_sweep': on_hit(targeted(aoe(3.0, damage(2)))),
+               'reaper_harvest': act('self_action_on_hit', entity_action=act('heal', amount=1.0)),
+               'reaper_no_regen': act('disable_regen'),
+           },
+           {'reaper_sweep': ('Reaper Sweep', 'Удар по цели ранит всех врагов в 3 блоках вокруг неё: 2 урона.',
+                             'A hit on the target wounds every enemy within 3 blocks of it for 2 damage.'),
+            'reaper_harvest': ('Harvest', 'Каждое попадание восстанавливает 1 здоровья.', 'Each hit restores 1 health.'),
+            'reaper_no_regen': ("Reaper's Toll", 'Естественная регенерация не работает — лечитесь ударами и зельями.',
+                                'No natural regeneration — heal with your hits and potions.')},
+           ('melee_damage', 'healing', 'health_low'))
+
+# 4.7 Землетряс — ударная волна вокруг цели: замедление + отброс, цена: −15 % скорости атаки
+oid = 'guard_earthshaker'
+put_branch(oid, 'minecraft:anvil', 26, 'Earthshaker',
+           'Землетряс стражи: каждый удар посылает волну вокруг цели — враги в 4 блоках получают Замедление II на 3 с и подброс. '
+           'Цена: −15 % скорости атаки.',
+           'Guard Earthshaker: every hit sends a shockwave around the target — enemies within 4 blocks get Slowness II for 3 s and are tossed up. '
+           'Cost: −15% attack speed.',
+           {
+               'earthshaker_wave': on_hit(targeted(aoe(4.0, act('and', actions=[
+                   act('apply_effect', effect=effect('minecraft:slowness', 60, 1)),
+                   act('add_velocity', x=0.0, y=0.25, z=0.0)])))),
+               'earthshaker_smoke': on_hit(targeted(act('spawn_particles', particle='minecraft:large_smoke', count=20, speed=0.05))),
+               'earthshaker_price': attribute_mod('generic.attack_speed', 'multiply_total', -0.15, 'Earthshaker price'),
+           },
+           {'earthshaker_wave': ('Earthshaker Wave', 'Удар по цели: волна в 4 блоках — Замедление II на 3 секунды и подброс врагов.',
+                                 'A hit on the target: a wave in 4 blocks — Slowness II for 3 s and enemies tossed up.'),
+            'earthshaker_smoke': ('Shockwave', 'Пыль ударной волны.', 'The dust of the shockwave.'),
+            'earthshaker_price': ("Earthshaker's Price", 'Тяжёлый молот: −15 % скорости атаки.', 'A heavy hammer: −15% attack speed.')},
+           ('melee_damage', 'melee_resistance', 'health_low'))
+
+# 4.8 Первозданный страж — стихии на ударе: 10 % поджог, 10 % заморозка; цена: −10 % скорости атаки
+oid = 'guard_primal_guard'
+put_branch(oid, 'minecraft:fire_charge', 27, 'Primal Guard',
+           'Первозданный страж: каждый удар с шансом 10 % поджигает цель (4 с) и с шансом 10 % замораживает (Замедление II на 5 с). '
+           'Цена: −10 % скорости атаки.',
+           'Primal Guard: each hit has a 10% chance to ignite the target (4 s) and a 10% chance to freeze it (Slowness II for 5 s). '
+           'Cost: −10% attack speed.',
+           {
+               'primal_guard_elements': on_hit(targeted(act('and', actions=[
+                   act('chance', chance=0.1, action=act('set_on_fire', duration=80)),
+                   act('chance', chance=0.1, action=act('apply_effect', effect=effect('minecraft:slowness', 100, 1)))]))),
+               'primal_guard_price': attribute_mod('generic.attack_speed', 'multiply_total', -0.1, 'Primal Guard price'),
+           },
+           {'primal_guard_elements': ('Primal Elements', 'Удар: 10 % шанс поджечь цель на 4 с, 10 % шанс заморозить (Замедление II на 5 с).',
+                                      'Hit: 10% chance to ignite the target for 4 s, 10% chance to freeze (Slowness II for 5 s).'),
+            'primal_guard_price': ("Primal Guard's Price", 'Стихии размеренны: −10 % скорости атаки.', 'The elements are measured: −10% attack speed.')},
+           ('melee_damage', 'resistance', 'health_low'))
+
+# 4.9 Наёмник — «Контракт»: +30 % урона, пока тратится выносливость (−1 в секунду), цена — сама выносливость
+oid = 'guard_mercenary'
+BUFF = f'{NS}:{oid}/contract_buff'
+put_branch(oid, 'minecraft:emerald', 28, 'Mercenary',
+           'Наёмник стражи: клавиша активной силы заключает «Контракт» — +30 % урона, пока идёт выносливость (−1 в секунду, запас 20). '
+           'Выносливость восстанавливается по 1 за 2 с, когда Контракта нет.',
+           'Guard Mercenary: the active power key signs a "Contract" — +30% attack damage while stamina lasts (−1 per second, 20 total). '
+           'Stamina recovers 1 per 2 s while no Contract is active.',
+           {
+               'mercenary_stamina': act('resource', min=0, max=20, start_value=20,
+                                        hud_render={"should_render": True, "bar_index": 7, "sprite_location": BAR},
+                                        min_action=act('revoke_power', power=BUFF, source=f'{NS}:contract')),
+               'mercenary_recover': {
+                   "type": A + "action_over_time", "interval": 40,
+                   "entity_action": resource_change(oid, 'mercenary_stamina', 1),
+                   "condition": {"type": A + "power_active", "power": BUFF, "inverted": True}},
+               'mercenary_contract': act('active_self', cooldown=40, hud_render={"should_render": False},
+                                        key={"key": "key.origins.primary_active"},
+                                        entity_action=act('and', actions=[
+                                            act('revoke_power', power=BUFF, source=f'{NS}:contract'),
+                                            act('grant_power', power=BUFF, source=f'{NS}:contract'),
+                                            act('play_sound', sound='minecraft:item.trident.thunder', volume=0.6, pitch=1.4)]),
+                                        **{"condition": {"type": A + "resource",
+                                                         "resource": f'{NS}:{oid}/mercenary_stamina',
+                                                         "comparison": ">=", "compare_to": 10}}),
+               'contract_buff': {
+                   "type": A + "multiple", "hidden": True,
+                   "damage": attribute_mod('generic.attack_damage', 'multiply_total', 0.3, 'Contract'),
+                   "tick": act('action_over_time', interval=20,
+                               entity_action=resource_change(oid, 'mercenary_stamina', -1))},
+           },
+           {'mercenary_stamina': ('Mercenary Stamina', 'Запас выносливости Наёмника: 0–20. Показан полоской на экране.',
+                                  "The Mercenary's stamina: 0–20. Shown as a bar on screen."),
+            'mercenary_recover': ('Rested', 'Без Контракта выносливость растёт на 1 каждые 2 секунды.',
+                                  'Without a Contract, stamina recovers 1 every 2 seconds.'),
+            'mercenary_contract': ('Contract',
+                                   'Клавиша активной силы при выносливости 10+: +30 % урона, пока хватит выносливости (−1 в секунду). '
+                                   'На нуле Контракт разрывается.',
+                                   'Active power key at 10+ stamina: +30% attack damage while stamina lasts (−1 per second). '
+                                   'At zero the Contract breaks.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'), granted=('contract_buff',))
+
+# ---------- слой веток (MERGE: replace=false → дополнит списки веток классов) ----------
+# по одному блоку на класс: условие «выбран класс arknights_skills» + наши подклассы этого класса
+_classes = {}
+for _oid, _info in GUARD_LANGS.items():
+    _classes.setdefault(_info['class'], []).append(_oid)
+_classes.setdefault('arkskills:vanguard', []).extend([f'{NS}:vanguard_standard_bearer', f'{NS}:vanguard_agent',
+                                                       f'{NS}:vanguard_strategist'])
 put('data/origins/origin_layers/branch_layers.json', {
     "replace": False,
     "order": 5,
-    "origins": [
-        {"condition": {"type": "origins:origin", "origin": "arkskills:vanguard"},
-         "origins": [f"{NS}:vanguard_standard_bearer", f"{NS}:vanguard_agent", f"{NS}:vanguard_strategist"]}
-    ]
+    "origins": [{"condition": {"type": "origins:origin", "origin": klass}, "origins": oids}
+                for klass, oids in _classes.items()]
 })
 
 # ---------- puffish деревья: эталонная геометрия + бюджет ----------
@@ -200,6 +488,9 @@ TREES = {
 }
 ICONS = {'vanguard_standard_bearer': 'minecraft:white_banner',
          'vanguard_agent': 'minecraft:rabbit_foot', 'vanguard_strategist': 'minecraft:map'}
+for _oid, _info in GUARD_LANGS.items():
+    TREES[_oid] = GUARD_TREES[_oid]
+    ICONS[_oid] = _info['icon']
 cats = []
 for cat, (main, side_a, side_b) in TREES.items():
     base = f'data/{NS}/puffish_skills/categories/{cat}/'
@@ -288,6 +579,16 @@ EN.update({
         "Allies within 12 blocks with an empty main hand gain Strength I for 8 seconds every 4 seconds.",
     P + "vanguard_strategist/strategist_tradeoff.description": "The strategist's price: −10% of your damage.",
 })
+# подклассы, добавленные через put_branch (Guard): те же ключи, названия английские, описания русские
+for _oid, _info in GUARD_LANGS.items():
+    RU[f'origin.{NS}.{_oid}.name'] = EN[f'origin.{NS}.{_oid}.name'] = _info['title']
+    RU[f'origin.{NS}.{_oid}.description'] = _info['ru']
+    EN[f'origin.{NS}.{_oid}.description'] = _info['en']
+    RU[f'profession.{NS}.{_oid}'] = EN[f'profession.{NS}.{_oid}'] = _info['title']
+    for _pname, (_title, _ru, _en) in _info['powers'].items():
+        RU[f'power.{NS}.{_oid}/{_pname}.name'] = EN[f'power.{NS}.{_oid}/{_pname}.name'] = _title
+        RU[f'power.{NS}.{_oid}/{_pname}.description'] = _ru
+        EN[f'power.{NS}.{_oid}/{_pname}.description'] = _en
 put(f'assets/{NS}/lang/ru_ru.json', RU)
 put(f'assets/{NS}/lang/en_us.json', EN)
 
@@ -335,6 +636,8 @@ def self_check():
     if errors or warnings:
         raise SystemExit('проверка сил по кодекам Origins/Apoli (%d типов, мягких мест %d):\n  %s'
                          % (checked, soft, '\n  '.join(errors + warnings)))
+    sys.stdout.buffer.write(('силы по кодекам Origins/Apoli: проверено типов %d, мягких мест %d — ошибок нет\n'
+                             % (checked, soft)).encode('utf-8'))
 
 
 self_check()

@@ -5743,18 +5743,10 @@
    }
   },
   "io/github/edwinmindcraft/apoli/common/action/block/SetBlockAction": {
-   "*": {
-    "@scalar": {
-     "scalar": "create"
-    }
-   }
+   "*": {}
   },
   "io/github/edwinmindcraft/apoli/common/action/block/AddBlockAction": {
-   "*": {
-    "@scalar": {
-     "scalar": "create"
-    }
-   }
+   "*": {}
   },
   "io/github/edwinmindcraft/apoli/common/action/configuration/CommandConfiguration": {
    "CODEC": {
@@ -5832,8 +5824,25 @@
   },
   "io/github/edwinmindcraft/apoli/common/action/block/AreaOfEffectAction": {
    "*": {
-    "@scalar": {
-     "scalar": "create"
+    "radius": {
+     "req": false,
+     "scalar": "DOUBLE"
+    },
+    "block_action": {
+     "req": true,
+     "dispatch": "block_action"
+    },
+    "block_condition": {
+     "req": false,
+     "dispatch": "block_condition"
+    },
+    "shape": {
+     "req": false,
+     "scalar": "enumValue:Shape"
+    },
+    "include_target": {
+     "req": false,
+     "scalar": "BOOL"
     }
    }
   },
@@ -6098,8 +6107,25 @@
   },
   "io/github/apace100/apoli/action/entity/AreaOfEffectAction": {
    "*": {
-    "@scalar": {
-     "scalar": "create"
+    "radius": {
+     "req": false,
+     "scalar": "DOUBLE"
+    },
+    "bientity_action": {
+     "req": true,
+     "dispatch": "bientity_action"
+    },
+    "bientity_condition": {
+     "req": false,
+     "dispatch": "bientity_condition"
+    },
+    "shape": {
+     "req": false,
+     "scalar": "enumValue:Shape"
+    },
+    "include_target": {
+     "req": false,
+     "scalar": "BOOL"
     }
    }
   },
@@ -6501,11 +6527,7 @@
    }
   },
   "io/github/edwinmindcraft/apoli/common/condition/biome/PropertyBiomeCondition": {
-   "*": {
-    "@scalar": {
-     "scalar": "create"
-    }
-   }
+   "*": {}
   },
   "io/github/edwinmindcraft/apoli/api/configuration/FloatComparisonConfiguration": {
    "CODEC": {
@@ -6562,11 +6584,7 @@
    }
   },
   "io/github/edwinmindcraft/apoli/common/condition/block/BlockTypeCondition": {
-   "*": {
-    "@scalar": {
-     "scalar": "create"
-    }
-   }
+   "*": {}
   },
   "io/github/edwinmindcraft/apoli/common/condition/configuration/AdjacentConfiguration": {
    "CODEC": {
@@ -6647,8 +6665,13 @@
     }
    },
    "*": {
-    "@scalar": {
-     "scalar": "mapCodec"
+    "comparison": {
+     "req": false,
+     "scalar": "COMPARISON"
+    },
+    "compare_to": {
+     "req": false,
+     "scalar": "INT"
     }
    }
   },
@@ -7257,15 +7280,37 @@
   },
   "io/github/edwinmindcraft/apoli/api/power/IFactory": {
    "*": {
-    "@scalar": {
-     "scalar": "create"
+    "@flatten:0": {
+     "req": true,
+     "param": 0
+    },
+    "@flatten:2": {
+     "req": true,
+     "param": 2
     }
    }
   },
   "io/github/apace100/apoli/action/configuration/AreaOfEffectConfiguration": {
    "*": {
-    "@scalar": {
-     "scalar": "create"
+    "radius": {
+     "req": false,
+     "scalar": "DOUBLE"
+    },
+    "@flatten:0": {
+     "req": true,
+     "param": 0
+    },
+    "@flatten:1": {
+     "req": true,
+     "param": 1
+    },
+    "shape": {
+     "req": false,
+     "scalar": "enumValue:Shape"
+    },
+    "include_target": {
+     "req": false,
+     "scalar": "BOOL"
     }
    }
   },
@@ -7338,11 +7383,7 @@
    }
   },
   "io/github/edwinmindcraft/apoli/api/power/IConditionFactory": {
-   "*": {
-    "@scalar": {
-     "scalar": "create"
-    }
-   }
+   "*": {}
   },
   "io/github/apace100/apoli/util/AttributedEntityAttributeModifier": {
    "*": {

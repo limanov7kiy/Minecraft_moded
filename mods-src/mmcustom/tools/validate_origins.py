@@ -30,6 +30,12 @@ MODIFIER_KEYS = {  # ModifierData + ключ диспетчеризации; att
 INT_SCALARS = re.compile(r'^(POSITIVE_)?(NON_NEGATIVE_)?INT$')
 FLOAT_SCALARS = re.compile(r'^(POSITIVE_)?(NON_NEGATIVE_)?(FLOAT|DOUBLE)$')
 OBJECT_SCALARS = {'NBT', 'ITEM_STACK', 'DAMAGE_SOURCE_DESCRIPTION'}  # скаляры, значением которых бывает JSON-объект
+# перечисления (значения из байткода Apoli: ResourceOperation, Comparison, Shape) — имя не из списка игра не читает
+ENUM_VALUES = {
+    'RESOURCE_OPERATION': {'add', 'set'},
+    'COMPARISON': {'==', '<', '>', '<=', '>=', '!='},
+    'enumValue:Shape': {'cube', 'chebyshev', 'euclidean', 'manhattan', 'sphere', 'star'},
+}
 ATOM_SCALARS = re.compile(r'^(POSITIVE_)?(NON_NEGATIVE_)?(INT|FLOAT|DOUBLE)$|^(BOOL|BOOLEAN|STRING|IDENTIFIER|PowerReference|'
                           r'Attribute|RESOURCE_OPERATION|COMPARISON|SIDE|ENCHANTMENT|ENTITY_TYPE|DIMENSION|ENTITY_GROUP|'
                           r'SOUND_EVENT|registryKey|Fluid|BLOCK|ITEM|MODIFIER_OPERATION)$')
@@ -191,6 +197,10 @@ class Validator:
         self.check_object(where, value, MODIFIER_KEYS)
 
     def check_scalar(self, where, value, name):
+        if name in ENUM_VALUES:  # перечисление: только известные имена (иначе сила не загрузится целиком)
+            if value not in ENUM_VALUES[name]:
+                self.errors.append(f'{where}: «{value}» не входит в {name} ({", ".join(sorted(ENUM_VALUES[name]))})')
+            return
         if name in OBJECT_SCALARS or not _atom(name):
             return  # объектные и незнакомые скаляры не проверяем
         if isinstance(value, (dict, list)):

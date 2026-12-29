@@ -817,7 +817,7 @@ def main():
             for mname, instrs in methods.items():  # либо статическое поле (CODEC / MAP_CODEC), либо конструктор родителя
                 if mname != '<clinit>':
                     k = keys_of(instrs, describe)
-                    if k:
+                    if k and not ('@scalar' in k and len(k) == 1):  # «весь кодек — скаляр» не считается формой
                         result = {'*': k}
                         break
             if not result:

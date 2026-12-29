@@ -278,9 +278,24 @@ raw.githubusercontent лимитов API не имеет. Живой тест в
 (javap JDK 17; маленький интерпретатор стека повторяет методы, собирающие `instance.group(...)`; чтение реестров, помощников `register*`,
 общих «мета»-типов `and/or/chance/if_else/choice/delay`, модификаторов, `area_of_effect`, `multiple`): 329 типов, 407 регистраций, 312 с полями;
 `tools/codec_index.json` — результат; `tools/validate_origins.py` — проверка JSON сил (jar, папка data или отдельные файлы; exit 1 при ошибках).
-**Калибровка:** `arknights_skills` + `arknights_races` — 348 файлов, 2046 проверенных типов, 6 ошибок, и все шесть — настоящие устаревшие поля
+**Калибровка:** `arknights_skills` + `arknights_races` — 348 файлов, 2223 проверенных типа, 6 ошибок, и все шесть — настоящие устаревшие поля
 в чужих данных (перечень в `docs/subclasses.md`); на `mm-origins-custom-1.0.0.jar` ловит ошибку batch 1 дословно.
 `build.py`: самопроверка теперь включает эту проверку (`python -I mods-src/mmcustom/build.py --check` — без записи jar); VERSION в исходнике
 поднят до 1.0.3 (в сборке остаётся 1.0.2; 1.0.3 уйдёт вместе с порцией Guard после решения владельца). Из данных убран `permission_level`
 у `execute_command` — Apoli берёт уровень прав из конфига сервера (`executeCommand.permissionLevel`), поле игнорировалось (на работу аур
 не влияло). Сервер не трогался, pack.toml не менялся.
+
+## 2026-12-29 — Guard: данные 9 подклассов, проверка, стенд
+**Данные:** `mods-src/mmcustom/build.py` — Centurion, Arts Fighter, Instructor, Swordmaster, Liberator, Reaper, Earthshaker, Primal
+Guard, Mercenary (помощник `put_branch`: раса, сила-дерево, силы, переводы; слой веток теперь по одному блоку на класс — Vanguard
+и Guard; предикат `weapon_mainhand` для ауры Инструктора). Числа и цены — таблица в `docs/subclasses.md` (баланс — на решение владельца).
+Наёмник пока на собственном ресурсе «выносливость» (какой мод владелец назвал «модом на стамину» — не отвечено).
+**Проверка:** `build.py --check` — переводы и состав файлов + все JSON сил по кодекам: 116 типов, ошибок нет.
+**Стенд (D:/mm-scratch/test-fn, выделенный сервер, jar 1.0.3):** первый прогон — старт 45 мин (Done 2734 с), `mmcustom 1.0.3` загружен,
+`[puffish_skills] Data pack mmcustom loaded successfully!`, из всех сил одна ошибка: `guard_liberator/liberator_release` —
+`operation: "set_total"` не существует (ResourceOperation в Apoli — только `add` и `set`; Origins выкинул эту силу из расы).
+Исправлено на `set`; в валидатор добавлены перечисления (RESOURCE_OPERATION, COMPARISON, Shape) — теперь ловится до стенда.
+Урок: датапак-заплатка поверх jar не скрывает ошибку — `PowerLoader.accept(id, List)` читает стек копий файла из всех пакетов,
+поэтому проверять исправление можно только перезапуском. Повторный запуск стенда с исправленным jar — 29.12 вечером (результат ниже).
+Стенд запускается только Java 21 (`~/.gradle/jdks/eclipse_adoptium-21-amd64-windows.2/bin/java.exe`; в PATH Java 8, она не понимает
+`@user_jvm_args.txt`); RCON на стенде включён на время проверки (`standtest`), после — выключить.
