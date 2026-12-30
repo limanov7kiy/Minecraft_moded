@@ -40,6 +40,10 @@ Data-only мод для Origins + Pufferfish's Skills: подклассы, ко�
 Общие механики: силы стрелков и магов срабатывают на урон от снаряда (`damage_condition: apoli:projectile`); «летающие» — тег типов
 `mmcustom:flying`; призыви (тег `mm_summon`) живут 30/60 с по счётчику `mm_sum` (`summon_tick`).
 
+**Расы (1.1.0):** 7 рас, которых нет в `arknights_races`, — Cerato, Itra, Pilosa, Reproba, Cerberus, Nine-Tailed Vulpo, Unicorn
+(`data/mmcustom/origins/<раса>.json`, силы `mmcustom:<раса>/{status,…}`). Попадают в тот же выбор расы: `data/origins/origin_layers/origin.json`
+с `replace: false` — Origins объединяет списки слоёв из разных пакетов (сверено по `PartialLayer.merge`).
+
 ## Сборка
 
 ```

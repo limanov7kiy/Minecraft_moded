@@ -1093,6 +1093,99 @@ put_branch(oid, 'minecraft:phantom_membrane', 64, 'Skyranger',
             'skyranger_vs_ground': ("Skyranger's Limit", 'Снаряды наносят −20 % урона наземным целям.', 'Projectiles deal −20% damage to grounded targets.')},
            ('ranged_resistance', 'resistance', 'health_low'), X)
 
+# ================= 11. РАСЫ: 7 недостающих по вики (решение владельца 30.12: «расы, которых нет, желательно добавить») =================
+# В arknights_races 51 раса (arks:<раса>) в слое origins:origin. Origins сливает файлы одного слоя (replace: false — списки
+# объединяются, сверено по PartialLayer.merge), поэтому наши расы идут в тот же выбор расы из этого мода — с идентификаторами mmcustom:<раса>.
+# Приёмы — как у остальных рас: сила status (атрибуты) + одна особая сила. Лор — arknights.wiki.gg «Races».
+RACE_LANGS = {}
+
+
+def put_race(rid, icon, order, impact, title, ru, en, powers, langs):
+    """Раса для слоя origins:origin (без дерева умений и слоя веток)."""
+    put(f'data/{NS}/origins/{rid}.json', {"powers": [f'{NS}:{rid}/{name}' for name in powers],
+                                         "icon": {"item": icon}, "order": order, "impact": impact})
+    for name, data in powers.items():
+        put(f'data/{NS}/powers/{rid}/{name}.json', data)
+    RACE_LANGS[rid] = {'title': title, 'ru': ru, 'en': en, 'powers': langs}
+
+
+# Cerato — рогатые древние (динозавровые черты): сильный удар, тяжёлый шаг; удар отбрасывает цель
+put_race('cerato', 'minecraft:bone', 61, 2, 'Cerato',
+         'Церато: рогатая раса — +15 % урона в ближнем бою и −10 % скорости; каждый ваш удар отбрасывает цель.',
+         'Cerato: a horned race — +15% melee damage and −10% speed; each of your hits knocks the target back.',
+         {'status': act('attribute', modifiers=[
+             {"attribute": "generic.attack_damage", "operation": "multiply_total", "value": 0.15, "name": "Cerato"},
+             {"attribute": "generic.movement_speed", "operation": "multiply_total", "value": -0.10, "name": "Cerato"}]),
+          'gore': on_hit(targeted(act('add_velocity', x=0.4, y=0.3, z=0.4)))},
+         {'status': ('Horned Strength', '+15 % урона в ближнем бою и −10 % скорости передвижения.', '+15% melee damage and −10% speed.'),
+          'gore': ('Gore', 'Каждый ваш удар по цели отбрасывает её.', 'Each of your hits on a target knocks it back.')})
+
+# Itra — мелкие птичьи древние: лёгкие и быстрые, но хрупкие; не получают урона от падения
+put_race('itra', 'minecraft:feather', 62, 1, 'Itra',
+         'Итра: мелкая птичья раса — +10 % скорости, урона от падения нет; максимум здоровья −15 %.',
+         'Itra: a small bird race — +10% speed and no fall damage; −15% max health.',
+         {'status': act('attribute', modifiers=[
+             {"attribute": "generic.movement_speed", "operation": "multiply_base", "value": 0.10, "name": "Itra"},
+             {"attribute": "generic.max_health", "operation": "multiply_total", "value": -0.15, "name": "Itra"}]),
+          'light': act('modify_falling', velocity=0.0, take_fall_damage=False)},
+         {'status': ('Light Bones', '+10 % скорости и −15 % к максимуму здоровья.', '+10% speed and −15% max health.'),
+          'light': ('Feather Fall', 'Вы не получаете урона от падения.', 'You take no fall damage.')})
+
+# Pilosa — ленивцы/муравьеды: медлительные, выносливые, крепкие когти
+put_race('pilosa', 'minecraft:brown_wool', 63, 1, 'Pilosa',
+         'Пилоза: раса ленивцев — +15 % к максимуму здоровья и +25 % скорости добычи блоков, но −15 % скорости передвижения.',
+         'Pilosa: a sloth-like race — +15% max health and +25% block breaking speed, but −15% speed.',
+         {'status': act('attribute', modifiers=[
+             {"attribute": "generic.max_health", "operation": "multiply_total", "value": 0.15, "name": "Pilosa"},
+             {"attribute": "generic.movement_speed", "operation": "multiply_total", "value": -0.15, "name": "Pilosa"}]),
+          'claws': act('modify_break_speed', modifier={"operation": "multiply_base", "value": 0.25, "name": "Pilosa claws"})},
+         {'status': ('Slow and Steady', '+15 % к максимуму здоровья и −15 % скорости передвижения.', '+15% max health and −15% speed.'),
+          'claws': ('Strong Claws', '+25 % к скорости добычи блоков.', '+25% block breaking speed.')})
+
+# Reproba — «отвергнутые»: выносливые к лишениям — меньше урона, лечение действует чуть лучше
+put_race('reproba', 'minecraft:coal', 64, 1, 'Reproba',
+         'Репроба: раса отвергнутых — вы получаете на 10 % меньше урона, а лечение на вас действует на 10 % сильнее.',
+         'Reproba: a race of outcasts — you take 10% less damage and healing on you is 10% stronger.',
+         {'status': taken(mod(-0.10, name='Reproba')),
+          'endure': act('modify_healing', modifier=mod(0.10, name='Reproba'))},
+         {'status': ('Hardened', 'Вы получаете на 10 % меньше урона.', 'You take 10% less damage.'),
+          'endure': ('Endurance', 'Лечение на вас действует на 10 % сильнее.', 'Healing on you is 10% stronger.')})
+
+# Cerberus — трёхглавый пёс, Elder: быстрые атаки, сопротивление дальнему урону, иммунитет к огню
+put_race('cerberus', 'minecraft:nether_brick', 65, 2, 'Cerberus',
+         'Церберы: раса трёхглавых псов — +15 % скорости атаки, +15 % сопротивления дальнему урону, иммунитет к огню.',
+         'Cerberus: a race of three-headed hounds — +15% attack speed, +15% resistance to ranged damage, fire immunity.',
+         {'status': act('attribute', modifiers=[
+             {"attribute": "generic.attack_speed", "operation": "multiply_total", "value": 0.15, "name": "Cerberus"},
+             {"attribute": "puffish_attributes:ranged_resistance", "operation": "multiply_base", "value": 0.15, "name": "Cerberus"}]),
+          'hellhound': act('fire_immunity')},
+         {'status': ('Three Heads', '+15 % скорости атаки и +15 % сопротивления дальнему урону.', '+15% attack speed and +15% resistance to ranged damage.'),
+          'hellhound': ('Hellhound', 'Вы не получаете урона от огня и лавы.', 'You take no fire or lava damage.')})
+
+# Nine-Tailed Vulpo — девятихвостая лисица, Elder: Arts-урон усиливает её дальние атаки, но ближний бой слабее
+put_race('nine_tailed_vulpo', 'minecraft:orange_wool', 66, 2, 'Nine-Tailed Vulpo',
+         'Девятихвостая вульпо: дальние атаки усилены Arts — +30 % урона снарядов; ближний бой — −20 %.',
+         'Nine-Tailed Vulpo: Arts empower your ranged attacks — +30% projectile damage; melee is −20%.',
+         {'status': dealt(mod(0.30, name='Nine-Tailed Vulpo'), damage_condition=PROJ),
+          'foxtail': dealt(mod(-0.20, name='Nine-Tailed Vulpo'), damage_condition={"type": A + "projectile", "inverted": True})},
+         {'status': ('Fox Arts', '+30 % урона снарядов.', '+30% projectile damage.'),
+          'foxtail': ("Fox's Limits", 'Урон в ближнем бою — −20 %.', 'Melee damage is −20%.')})
+
+# Unicorn — единорог, Elder: чистота — лечение сильнее, иммунитет к яду и иссушению; слабее в бою
+put_race('unicorn', 'minecraft:golden_carrot', 67, 2, 'Unicorn',
+         'Единорог: исцеление — лечение на вас действует на 50 % сильнее, яд и иссушение на вас не действуют; урон — −15 %.',
+         'Unicorn: a healer\'s purity — healing on you is 50% stronger and poison and wither do not affect you; damage is −15%.',
+         {'status': act('attribute', modifiers=[{"attribute": "generic.attack_damage", "operation": "multiply_total", "value": -0.15,
+                                                 "name": "Unicorn"}]),
+          'purity': act('effect_immunity', effect=['minecraft:poison', 'minecraft:wither']),
+          'mend': act('modify_healing', modifier=mod(0.50, name='Unicorn'))},
+         {'status': ('Gentle', 'Урон в ближнем бою — −15 %.', 'Your damage is −15%.'),
+          'purity': ('Purity', 'Яд и иссушение на вас не действуют.', 'Poison and wither do not affect you.'),
+          'mend': ('Blessing', 'Лечение на вас действует на 50 % сильнее.', 'Healing on you is 50% stronger.')})
+
+# в тот же выбор расы: Origins объединит этот список с расами arknights_races (replace: false)
+put('data/origins/origin_layers/origin.json', {"replace": False, "origins": [f'{NS}:{rid}' for rid in RACE_LANGS]})
+
 # ---------- слой веток (MERGE: replace=false → дополнит списки веток классов) ----------
 # по одному блоку на класс: условие «выбран класс arknights_skills» + наши подклассы этого класса
 _classes = {}
@@ -1234,6 +1327,15 @@ for _oid, _info in GUARD_LANGS.items():
         RU[f'power.{NS}.{_oid}/{_pname}.name'] = EN[f'power.{NS}.{_oid}/{_pname}.name'] = _title
         RU[f'power.{NS}.{_oid}/{_pname}.description'] = _ru
         EN[f'power.{NS}.{_oid}/{_pname}.description'] = _en
+# расы, добавленные через put_race: те же ключи origin.<ns>.<раса>.name / .description
+for _rid, _info in RACE_LANGS.items():
+    RU[f'origin.{NS}.{_rid}.name'] = EN[f'origin.{NS}.{_rid}.name'] = _info['title']
+    RU[f'origin.{NS}.{_rid}.description'] = _info['ru']
+    EN[f'origin.{NS}.{_rid}.description'] = _info['en']
+    for _pname, (_title, _ru, _en) in _info['powers'].items():
+        RU[f'power.{NS}.{_rid}/{_pname}.name'] = EN[f'power.{NS}.{_rid}/{_pname}.name'] = _title
+        RU[f'power.{NS}.{_rid}/{_pname}.description'] = _ru
+        EN[f'power.{NS}.{_rid}/{_pname}.description'] = _en
 put(f'assets/{NS}/lang/ru_ru.json', RU)
 put(f'assets/{NS}/lang/en_us.json', EN)
 

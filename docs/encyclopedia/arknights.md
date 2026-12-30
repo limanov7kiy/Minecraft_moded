@@ -171,6 +171,15 @@
 Команды как у остальных подклассов: `/origin set <игрок> origins:branch_layers mmcustom:<ветка>` — например `vanguard_agent`, `guard_centurion`, `guard_mercenary`; дерево — клавиша «Open Skill Tree».
 Состояние (29.12): загрузка данных подтверждена журналом сервера и стенда (`Data pack mmcustom loaded successfully!`, ошибок сил нет); поведение в игре игроками не проверено — «Что нового» W32, W36, W37.
 
+### Свои расы: 7 недостающих (`mm-origins-custom` 1.1.0)
+В дополнение к 51 расе мода `arknights_races` — в том же окне выбора расы (Origins объединяет списки):
+**Cerato** (+15 % урона в ближнем бою, −10 % скорости, удары отбрасывают), **Itra** (+10 % скорости, нет урона от падения, −15 % здоровья),
+**Pilosa** (+15 % здоровья, +25 % скорость добычи, −15 % скорости), **Reproba** (−10 % получаемого урона, лечение +10 %),
+**Cerberus** (+15 % скорости атаки, +15 % сопротивления дальнему урону, иммунитет к огню), **Nine-Tailed Vulpo** (+30 % урона снарядов, −20 % в ближнем бою),
+**Unicorn** (лечение +50 %, иммунитет к яду и иссушению, −15 % урона).
+Команда: `/origin set <игрок> origins:origin mmcustom:<раса>` (`cerato`, `itra`, `pilosa`, `reproba`, `cerberus`, `nine_tailed_vulpo`, `unicorn`).
+Остальные шесть классов подклассов (Defender, Sniper, Caster, Medic, Supporter, Specialist) — см. выше.
+
 ## ArknightsFurniture
 
 <!-- auto:start card:arknightsfurniture -->
