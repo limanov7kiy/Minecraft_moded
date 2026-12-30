@@ -988,7 +988,7 @@ def main():
             for axis in 'xyz':
                 bcc[field_name].setdefault('offset_' + axis, {'req': False, 'scalar': 'DOUBLE'})
     index = {'source': [p.name for p in all_jars], 'types': types, 'records': records, 'registries': registries}
-    OUT.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding='utf-8')
+    OUT.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')  # LF: файл в репозитории
     empty = sorted('%s@%s' % (t, e['reg']) for t, per in types.items() for e in per if not e['form'])
     print('типов: %d (регистраций %d), классов конфигураций: %d, классов-реестров: %d'
           % (len(types), sum(len(v) for v in types.values()), len(records), len(registers)))
