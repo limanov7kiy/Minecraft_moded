@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "55ff059b4f77da631aaa20e5aad19e2f18d013e870180e7cab7cbea1c11a3707"
+hash = "39f06350010f23b390dfde07e244e44406921bc487c43959a471f5d07aed6d54"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6234,14 +6234,6 @@ hash = "2c96275a242d9238631c1bccbb6df1342f3c08f4276dba05e93921f06354c8a5"
 [[files]]
 file = "kubejs/startup_scripts/space_rockets_list.js"
 hash = "56a5eae4fbd7007e550db9c67b4b9d41a480b57a32300c9a97e89ee3c32cb368"
-
-[[files]]
-file = "mods/.mimosa/hook-state/sess_d8b036ea-1c58-41a3-8405-20ef741c621b.json"
-hash = "d5eb1baafc93de5ed47dc65b23ed80b3f36e6789aed5a5e27e0005db468dd5ad"
-
-[[files]]
-file = "mods/.mimosa/hook-status/sess_d8b036ea-1c58-41a3-8405-20ef741c621b-f41e72a0cc.json"
-hash = "4060d23cd2d62172bc6b0e6d5c847c3ef10571d3de73b02d8efc3dda797ff8d3"
 
 [[files]]
 file = "mods/ArPhEx-6.0.4-beta-forge-1.20.1.jar"
