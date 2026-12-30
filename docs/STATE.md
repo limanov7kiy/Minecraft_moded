@@ -361,3 +361,20 @@ apoli:projectile`), `dealt`/`taken`, `dist` (bientity `apoli:distance`), `active
 **Расы (сверка):** в `arknights_races` 51 раса; по вики не хватает 7 рас персонажей — Cerato, Itra, Pilosa, Reproba, Cerberus, Nine-Tailed Vulpo,
 Unicorn (плюс неперсонажные категории: Feranmut, Beast Lord, Collapsal, Firstborn, Ageless, Chimera, Predecessor, Earthling). Что с ними делать — вопрос владельцу.
 **Стенд:** запущен 30.12 ~17:10 с jar 1.1.0; результат — ниже.
+**Расы — решение владельца (30.12, дословно): «расы которых нет желательно добавить».** Сделаны 7 рас (`mmcustom:<раса>`, `put_race`):
+Cerato, Itra, Pilosa, Reproba, Cerberus, Nine-Tailed Vulpo, Unicorn — в тот же выбор расы через
+`data/origins/origin_layers/origin.json` с `replace: false`: Origins сливает файлы одного слоя (сверено по `PartialLayer.merge`
+в байтконе Origins 1.10.0.9). Иконки рас — предметы-заглушки, как у остальных рас `arknights_races` (иконок этих рас на вики нет,
+кроме Cerberus.png). Таблица с числами — `docs/subclasses.md`.
+**Иконки подклассов — пожелание владельца (30.12): «сделать иконки подклассов как оригинальные в аркнайтс».** В Origins 1.10
+иконка расы — только предмет (`Origin.icon: ItemStack`), поэтому как в `arknights_skills`: 47 предметов `mmcustom:<id ветки>` с текстурой
+оригинальной иконки ветки (скачаны с arknights.wiki.gg, `File:<Ветка>_<Класс>.png`; центрированы на квадрате 64×64 утилитой на Java ImageIO;
+Support Ranger — иконка класса Supporter). Это первый код в моде: `MmCustomMod` регистрирует предметы (`DeferredRegister<Item>`),
+класс пересобран `scripts/build-modclass.py` (javac JDK 17, classpath — все jar библиотек стенда, class 61). Иконка ветки и категория
+дерева умений — предмет-иконка; переводы `item.mmcustom.<id>.name`; самопроверка сверяет ветки ↔ текстуры.
+**Стенд, прогоны 30.12:** 1) 17:13 — три ошибки в значениях (операция модификатора атрибута должна быть ванильной; `data modify storage` —
+путь после id; `entity.wolf_howl` нет в 1.20.1), исправлены; процесс погиб в 17:38 при перезапуске сессии. 2) 17:18 — перезапуск,
+убит для объединения с расами. 3) 18:06 — ложное срабатывание моего ожидания (процесс жив), перезапущено. 4) 18:21 (с расами) —
+поймало `unicorn/purity`: `effect_immunity` со списком под ключом `effect` («Array must have size 1») → переведено на `effects`;
+валидатор ужесточён (у пар имён одиночный ключ — строго одно значение; ключ множественного числа — список или одно значение, как
+пишет `arknights_races`; калибровка прежняя — 6 настоящих замечаний). 5) 18:57 — финальный jar (иконки + исправление), результат ниже.
