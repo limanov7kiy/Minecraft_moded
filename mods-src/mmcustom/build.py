@@ -96,7 +96,7 @@ A = 'apoli:'  # типы Apoli; типы Origins записываем как ori
 oid = 'vanguard_standard_bearer'
 UP = f'{NS}:{oid}/banner_up'
 put(f'data/{NS}/origins/{oid}.json', {
-    "icon": {"item": "minecraft:white_banner"},
+    "icon": {"item": f'{NS}:{oid}'},  # предмет-иконка с оригинальной иконкой ветки (icons/vanguard_standard_bearer.png)
     "impact": 1,
     "order": 10,
     "powers": [f'{NS}:{oid}/skill', f'{NS}:{oid}/banner_up', f'{NS}:{oid}/banner_aura', f'{NS}:{oid}/banner_guard',
@@ -136,7 +136,7 @@ put(f'data/{NS}/powers/{oid}/banner_mark.json', {
 # ---------- 2. АГЕНТ ----------
 oid = 'vanguard_agent'
 put(f'data/{NS}/origins/{oid}.json', {
-    "icon": {"item": "minecraft:rabbit_foot"},
+    "icon": {"item": f'{NS}:{oid}'},
     "impact": 1,
     "order": 11,
     "powers": [f'{NS}:{oid}/skill', f'{NS}:{oid}/agent_charge', f'{NS}:{oid}/agent_hit_charge',
@@ -178,7 +178,7 @@ put(f'data/{NS}/powers/{oid}/agent_trickle.json', {
 # ---------- 3. СТРАТЕГ (по матрице: аура игрокам «в резерве» — определение владельца от 23.12) ----------
 oid = 'vanguard_strategist'
 put(f'data/{NS}/origins/{oid}.json', {
-    "icon": {"item": "minecraft:map"},
+    "icon": {"item": f'{NS}:{oid}'},
     "impact": 1,
     "order": 12,
     "powers": [f'{NS}:{oid}/skill', f'{NS}:{oid}/strategist_aura', f'{NS}:{oid}/strategist_tradeoff']
@@ -279,7 +279,9 @@ def put_branch(oid, icon, order, title, ru, en, powers, langs, tree, klass='arks
     """Подкласс: выбор в слое, сила-дерево, силы и переводы. powers — {имя: JSON}; langs — {имя: (название, RU, EN)}
     видимых сил; granted — силы, выдаваемые по ходу игры (grant_power), в списке сил расы их нет."""
     put(f'data/{NS}/origins/{oid}.json', {
-        "icon": {"item": icon}, "impact": 1, "order": order,
+        # иконка ветки — предмет mmcustom:<id> с текстурой оригинальной иконки ветки Arknights (icons/<id>.png);
+        # Origins 1.10 умеет показывать иконку расы только предметом (так же сделано в arknights_skills)
+        "icon": {"item": f'{NS}:{oid}'}, "impact": 1, "order": order,
         "powers": [f'{NS}:{oid}/skill'] + [f'{NS}:{oid}/{name}' for name in powers if name not in granted]})
     put(f'data/{NS}/powers/{oid}/skill.json', {
         "type": "puffish_skills_origins:unlock_category", "category": f'{NS}:{oid}', "hidden": True})
@@ -287,6 +289,16 @@ def put_branch(oid, icon, order, title, ru, en, powers, langs, tree, klass='arks
         put(f'data/{NS}/powers/{oid}/{name}.json', data)
     GUARD_TREES[oid] = tree
     GUARD_LANGS[oid] = {'icon': icon, 'title': title, 'ru': ru, 'en': en, 'powers': langs, 'class': klass}
+
+
+# ---------- иконки веток: оригинальные иконки Arknights (arknights.wiki.gg, File:<Ветка>_<Класс>.png),
+# приведены к 64×64; предметы регистрирует класс MmCustomMod (src/mmcustom/MmCustomMod.java) ----------
+ICON_DIR = os.path.join(HERE, 'icons')
+BRANCH_ICON_IDS = sorted(n[:-4] for n in os.listdir(ICON_DIR) if n.endswith('.png'))
+for _bid in BRANCH_ICON_IDS:
+    with open(os.path.join(ICON_DIR, _bid + '.png'), 'rb') as _f:
+        files[f'assets/{NS}/textures/item/{_bid}.png'] = _f.read()
+    put(f'assets/{NS}/models/item/{_bid}.json', {"parent": "item/generated", "textures": {"layer0": f'{NS}:item/{_bid}'}})
 
 
 # ---------- общие конструкторы для остальных классов (Defender…Specialist) ----------
@@ -1177,7 +1189,7 @@ put_race('unicorn', 'minecraft:golden_carrot', 67, 2, 'Unicorn',
          'Unicorn: a healer\'s purity — healing on you is 50% stronger and poison and wither do not affect you; damage is −15%.',
          {'status': act('attribute', modifiers=[{"attribute": "generic.attack_damage", "operation": "multiply_total", "value": -0.15,
                                                  "name": "Unicorn"}]),
-          'purity': act('effect_immunity', effect=['minecraft:poison', 'minecraft:wither']),
+          'purity': act('effect_immunity', effects=['minecraft:poison', 'minecraft:wither']),  # «effect» — один, «effects» — список
           'mend': act('modify_healing', modifier=mod(0.50, name='Unicorn'))},
          {'status': ('Gentle', 'Урон в ближнем бою — −15 %.', 'Your damage is −15%.'),
           'purity': ('Purity', 'Яд и иссушение на вас не действуют.', 'Poison and wither do not affect you.'),
@@ -1209,11 +1221,10 @@ TREES = {
     'vanguard_agent': ('melee_damage', 'sprinting_speed_low', 'health_low'),
     'vanguard_strategist': ('healing', 'resistance', 'health_low'),
 }
-ICONS = {'vanguard_standard_bearer': 'minecraft:white_banner',
-         'vanguard_agent': 'minecraft:rabbit_foot', 'vanguard_strategist': 'minecraft:map'}
+ICONS = {oid: f'{NS}:{oid}' for oid in ('vanguard_standard_bearer', 'vanguard_agent', 'vanguard_strategist')}
 for _oid, _info in GUARD_LANGS.items():
     TREES[_oid] = GUARD_TREES[_oid]
-    ICONS[_oid] = _info['icon']
+    ICONS[_oid] = f'{NS}:{_oid}'  # иконка категории дерева — тот же предмет-иконка ветки
 cats = []
 for cat, (main, side_a, side_b) in TREES.items():
     base = f'data/{NS}/puffish_skills/categories/{cat}/'
@@ -1323,6 +1334,8 @@ for _oid, _info in GUARD_LANGS.items():
     RU[f'origin.{NS}.{_oid}.description'] = _info['ru']
     EN[f'origin.{NS}.{_oid}.description'] = _info['en']
     RU[f'profession.{NS}.{_oid}'] = EN[f'profession.{NS}.{_oid}'] = _info['title']
+    if f'assets/{NS}/textures/item/{_oid}.png' in files:  # предмет-иконка ветки: имя в JEI/инвентаре
+        RU[f'item.{NS}.{_oid}.name'] = EN[f'item.{NS}.{_oid}.name'] = _info['title']
     for _pname, (_title, _ru, _en) in _info['powers'].items():
         RU[f'power.{NS}.{_oid}/{_pname}.name'] = EN[f'power.{NS}.{_oid}/{_pname}.name'] = _title
         RU[f'power.{NS}.{_oid}/{_pname}.description'] = _ru
@@ -1369,6 +1382,12 @@ def self_check():
                 problems.append(f'{cat}: нет {part}.json')
         if not langs['ru_ru'].get(f'profession.{NS}.{cat}'):
             problems.append(f'ru_ru: нет перевода profession.{NS}.{cat}')
+    # иконки веток: у каждой ветки своя текстура и модель, и наоборот — каждая текстура относится к существующей ветке
+    branches = set(GUARD_LANGS) | {name[len(f'data/{NS}/origins/'):-len('.json')] for name in files
+                                   if name.startswith(f'data/{NS}/origins/') and name.endswith('.json')}
+    branches -= set(RACE_LANGS)  # расы — с иконками-предметами, как в arknights_races
+    for bid in sorted(branches.symmetric_difference(BRANCH_ICON_IDS)):
+        problems.append(f'иконка ветки: {bid} ' + ('без ветки' if bid in BRANCH_ICON_IDS else 'без текстуры icons/…png'))
     # функции датапака — не JSON, поэтому ловим только известные ловушки (стенд 30.12: путь к storage пишется после id,
     # а не через точку в самом id); McNBT-аргументы и имена звуков проверяет валидатор по спискам
     for name, text in files.items():

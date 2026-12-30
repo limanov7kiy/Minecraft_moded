@@ -61,10 +61,6 @@ def _atom(name):
     return bool(ATOM_SCALARS.match(name)) and name not in ('NBT', 'ITEM_STACK', 'DAMAGE_SOURCE_DESCRIPTION', 'VEC3I', 'VEC3D')
 
 
-def _single_or_list(spec):
-    return {'either': [spec, {'list': spec}]}
-
-
 def _kind(value):
     if value is None:
         return 'null'
@@ -120,6 +116,9 @@ class Validator:
     def check_value(self, where, value, spec):
         if not spec:
             self.soft += 1
+            return
+        if spec.get('_one') and isinstance(value, list):  # одиночный ключ пары («effect»): список игра не читает
+            self.errors.append(f'{where}: под этим ключом — строго одно значение (список — под ключом множественного числа)')
             return
         if 'either' in spec:
             fails = []
@@ -272,9 +271,10 @@ class Validator:
             if not key.startswith('@'):
                 allowed[key] = spec
                 continue
-            if 'alt' in spec:  # одно значение или список под двумя именами (в данных бывает и так, и так)
-                allowed[spec['single']] = {**_single_or_list(spec['alt']), 'req': False}
-                allowed[spec['plural']] = {**_single_or_list(spec['alt']), 'req': False}
+            if 'alt' in spec:  # пара имён (ListConfiguration): «effect» — строго одно значение (стенд 30.12: список из двух
+                # не читается), а «effects» принимает и список, и одно значение (так пишет arknights_races и это работает)
+                allowed[spec['single']] = {**spec['alt'], 'req': False, '_one': True}
+                allowed[spec['plural']] = {'either': [{'list': spec['alt']}, spec['alt']], 'req': False}
                 if spec.get('req'):
                     groups.append((spec['single'], spec['plural']))
                 continue
@@ -293,8 +293,8 @@ class Validator:
         for key in list(allowed):  # ListConfiguration.codec(x, «effect», «effects») в индексе — два обязательных поля
             if key.endswith('s') and key[:-1] in allowed and isinstance(allowed[key].get('list'), dict):
                 groups.append((key[:-1], key))
-                allowed[key[:-1]] = {**_single_or_list(allowed[key[:-1]]), 'req': False}
-                allowed[key] = {**_single_or_list(allowed[key]['list']), 'req': False}
+                allowed[key[:-1]] = {**allowed[key[:-1]], 'req': False, '_one': True}   # одно значение — строго одно
+                allowed[key] = {'either': [allowed[key], allowed[key]['list']], 'req': False}  # список — или одно значение
 
 
 # ---------- источники файлов ----------

@@ -44,6 +44,17 @@ Data-only мод для Origins + Pufferfish's Skills: подклассы, ко�
 (`data/mmcustom/origins/<раса>.json`, силы `mmcustom:<раса>/{status,…}`). Попадают в тот же выбор расы: `data/origins/origin_layers/origin.json`
 с `replace: false` — Origins объединяет списки слоёв из разных пакетов (сверено по `PartialLayer.merge`).
 
+## Иконки веток (оригинальные иконки Arknights)
+
+Каждая ветка — раса в Origins, а Origins 1.10 показывает иконку расы только **предметом** (как и `arknights_skills`). Поэтому:
+- `icons/<id ветки>.png` — оригинальные иконки веток с arknights.wiki.gg (`File:<Ветка>_<Класс>.png`), центрированы на квадрате 64×64
+  (до 69 px по ширине — уменьшены; Support Ranger — иконка класса Supporter, отдельной у него нет);
+- `src/mmcustom/MmCustomMod.java` регистрирует предметы `mmcustom:<id ветки>` (это единственный код мода); `build.py` кладёт текстуры
+  (`assets/mmcustom/textures/item/`), модели (`item/generated`), переводы `item.mmcustom.<id>.name` и ставит `{"item": "mmcustom:<id>"}`
+  в иконку расы и в иконку категории дерева умений; самопроверка сверяет: у каждой ветки есть текстура, у каждой текстуры — ветка.
+- Пересборка класса (после правки `MmCustomMod.java`): `python -I scripts/build-modclass.py` — javac JDK 17, classpath — все jar
+  библиотек стенда (`D:/mm-scratch/test-fn/libraries`), результат — `resources/mmcustom/MmCustomMod.class` (class 61).
+
 ## Сборка
 
 ```
