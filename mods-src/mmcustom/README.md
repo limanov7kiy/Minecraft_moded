@@ -55,6 +55,24 @@ Data-only мод для Origins + Pufferfish's Skills: подклассы, ко�
 - Пересборка класса (после правки `MmCustomMod.java`): `python -I scripts/build-modclass.py` — javac JDK 17, classpath — все jar
   библиотек стенда (`D:/mm-scratch/test-fn/libraries`), результат — `resources/mmcustom/MmCustomMod.class` (class 61).
 
+## Союзники, дрессировка волка (1.2.0)
+
+**Союзники — решение владельца 31.12:** лечение и баффы подклассов действуют только на игрока и тех, кого он отметил (как в Electroblob's
+Wizardry Redux, где это крадучись + клик жезлом). У нас — **крадучись + ПКМ пустой главной рукой по игроку**: добавить / убрать, до 6 союзников,
+список в одну сторону, сообщения в чат (`mmcustom.ally.*`). Сила `mmcustom:ally/mark` (`apoli:action_on_entity_use`, `item_condition: apoli:empty`)
+добавляется каждому подклассу в `put_branch`. Подробности — `docs/subclasses.md`, «Союзники».
+
+- Список — на счётчиках (в 1.20.1 нет макросов функций): `mm_pid` — номер игрока (`player_init`), `mm_a1…mm_a6` — слоты союзников у
+  отметившего, `ally_toggle` → `ally_add` / `ally_remove`; проверка — `ally_check` / `ally_check_self` (теги `mm_src` у исполнителя, `mm_ok` у прошедших).
+- Любая сила, действующая на других игроков, собирается конструктором `ally_action(эффекты, радиус, include_self, limit, filter)` /
+  `ally_aura(…)`. Самопроверка запрещает в JSON сил селектор `@a[distance…]` иначе как перед `ally_check`.
+- «Свои» волки: UUID игрока (`mm_u1…4`) против `Owner` волка (`mm_ow1…4`) — `wolf_owned`, `wolf_count_owner`.
+- **Призыватель:** база волка 50/8/45 с; в дереве верхняя линия — дрессировка (`SM_TRAINING`: урон, здоровье, срок ×2 и три узла «связь» для
+  своих волков). Узел выдаёт скрытую силу наградой `puffish_skills_origins:power` (`PowerReward`); колонка дерева в `TREES` может быть списком
+  определений — тогда узлы линии получают их слева направо, а сами определения берутся из `SM_NODES` (переводы — `SM_NODE_LANG`).
+  Числа — в одном месте (`SM_BASE`, `SM_TIERS`), самопроверка сверяет их с описаниями.
+- **Формовщик** — не больше `SHAPER_MAX` (3) волков одновременно.
+
 ## Сборка
 
 ```
@@ -111,3 +129,15 @@ PACKWIZ=/path/to/packwiz bash scripts/refresh.sh
 - Журнал сервера после обновления: `Data pack `mmcustom` loaded successfully!`, нет `Error loading power` / `Removed … missing powers` /
   `Failed to load function mmcustom:*`. Так были найдены ошибки batch 1 (`action_on_hit` ждал `entity_action`, ключи переводов без `.name`)
   и 1.0.3 (`set_total`, функции в JSON-кавычках). Датапак-заплатка поверх jar ошибку не скрывает: Apoli читает стек копий файла.
+- Логику списка союзников на пустом стенде проверяет **тестовая сборка jar**: `python -I tools/test_selectors.py <jar мода>` → рядом
+  `<имя>-test.jar`, где селектор игроков `@a[` в командах и в JSON сил заменён на существо-исполнителя (по умолчанию свинья) — код тот же,
+  исполнители другие. Строки с `tellraw` не заменяются (команда обращается только к игрокам). Фейковые игроки Forge для этого не годятся:
+  `@a` их не выбирает, а на полном стенде Unbound рассылает им пакеты и роняет сервер (запуск 11, 31.12). В сборку тестовый jar не кладётся.
+- Мини-стенд `D:/mm-scratch/mini-ally` (Origins, Pufferfish Attributes / Skills и мост к Origins, KubeJS, Rhino, Architectury, Caelus; старт
+  7–27 с, RCON 25599): роли игроков — свиньи с тегами `mmTestA` / `mmTestB` / `mmTestC`, тест-функции — датапак `world/datapacks/ftest2`
+  (`mark_ab`, `mark_c`, `aura`, `aura_ally_only`, `full`, `slot6`; каждый прогон — в один тик, как в силе). Команды — `rconseq.py`
+  с `RCON_PORT=25599`; результат читается селектором от консоли (`data get entity @e[tag=mmTestA,limit=1] …`): вывод команд
+  «as существо» в RCON не виден. В мире стенда уже стоит рабочая чанка (`forceload add 96 -32 111 -17`, хранится в `chunks.dat`).
+- Без клиента не проверяются: сам клик (`action_on_entity_use`), сообщения `tellraw` и выдача скрытых сил при открытии узлов дерева
+  (награда `puffish_skills_origins:power`) — их проверяют в игре по строке W41 `docs/whats-new-check.md`
+  (строка вносится в таблицу при выпуске, до выпуска лежит в `docs/STATE.md`, запись 31.12).

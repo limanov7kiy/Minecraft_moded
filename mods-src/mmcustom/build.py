@@ -25,7 +25,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
-VERSION = '1.1.0'  # 1.0.3 в сборке с 2026.12.29-1 (Vanguard, Guard); 1.1.0 — остальные шесть классов
+VERSION = '1.2.0'  # 1.0.3 — Vanguard и Guard (2026.12.29-1); 1.1.0 — остальные шесть классов и расы (2026.12.30-2); 1.2.0 — союзники, дрессировка
 OUT = os.path.join(REPO, 'pack', 'mods', 'mm-origins-custom-%s.jar' % VERSION)
 NS = 'mmcustom'
 CHECK_ONLY = '--check' in sys.argv[1:]
@@ -92,6 +92,127 @@ authors="Minecraft_moded"
 put('pack.mcmeta', {"pack": {"description": "MM Origins Custom data", "pack_format": 15}})
 A = 'apoli:'  # типы Apoli; типы Origins записываем как origins:… — игра читает оба написания
 
+
+def act(t, **kw):
+    return {"type": A + t, **kw}
+
+
+def cmd(command):
+    return act('execute_command', command=command)
+
+
+# ---------- список союзников (решение владельца 31.12: ауры лечения и баффы подклассов действуют только на сокомандников;
+# отмечают союзника кликом — крадучись, пустой рукой, как в Wizardry Redux, где это жезл + крадучись) ----------
+# В 1.20.1 нет макросов функций, поэтому список — на счётчиках. Каждый игрок при первом входе получает номер mm_pid (счётчик #next);
+# тот, кто отмечает, держит до ALLY_SLOTS слотов mm_a1…mm_a6 с номерами союзников (0 — пусто). «B — союзник A» проверяет
+# ally_check: он исполняется как B, точка исполнения — A, и A держит тег mm_src (по нему B находит слоты A). Список в одну сторону:
+# ауры A действуют на A и тех, кого отметил A. Служебные теги mm_src / mm_ok / mm_picked живут один tick — tick их снимает.
+ALLY_SLOTS = 6
+ALLY_MARK = f'{NS}:ally/mark'   # сила «отметить союзника» — есть у каждого подкласса (put_branch)
+# дрессировка волка Summon в дереве Призывателя (решение владельца 31.12): база SM_BASE, два узла на каждую характеристику —
+# до SM_TIERS[-1]; (здоровье, урон, срок жизни в секундах). Числа одни и те же в функциях, силах и описаниях
+SM_BASE, SM_TIERS = (50, 8, 45), ((60, 10, 60), (70, 12, 75))
+SHAPER_MAX = 3                  # волков Summon Формовщика одновременно (иначе в ферме мобов их десятки)
+
+
+def ally_action(effects, radius, include_self=True, limit=None, filter=''):
+    """Действие (apoli:and) для силы, воздействующей на игроков в радиусе — так все ауры и баффы подклассов идут только
+    по союзникам. Было: одна команда «execute as @a[distance=..R] run …». Теперь: метка mm_src на исполнителе → ally_check ставит
+    mm_ok союзникам в радиусе (при include_self — и самому исполнителю) → effects (строка или список команд «… @s …») исполняются
+    как каждый отмеченный → метки сняты. filter — добавка внутрь скобок селектора отмеченных (scores={…}, predicate=…)."""
+    sel = '@a[tag=mm_ok' + filter + (f',sort=nearest,limit={limit}' if limit else '') + ']'
+    near = f'@a[distance=..{radius}]' if include_self else f'@a[distance=0.01..{radius}]'   # 0.01 — исключить самого исполнителя
+    cmds = ['tag @s add mm_src', f'execute as {near} run function mmcustom:ally_check{"_self" if include_self else ""}']
+    cmds += [f'execute as {sel} run {e}' for e in ([effects] if isinstance(effects, str) else effects)]
+    cmds += [f'execute as @a[tag=mm_ok{filter}] run tag @s remove mm_ok', 'tag @s remove mm_src']
+    return act('and', actions=[cmd(c) for c in cmds])
+
+
+def ally_aura(effects, interval, radius, include_self=True, limit=None, filter='', **extra):
+    """Аура по союзникам: action_over_time + ally_action (limit / filter — см. ally_action; extra — например condition)."""
+    return act('action_over_time', interval=interval,
+               entity_action=ally_action(effects, radius, include_self, limit, filter), **extra)
+
+
+# сила «отметить союзника»: крадучись кликнуть пустой главной рукой по игроку — переключить (добавить/убрать). Условия — только
+# по игрокам и только крадучись; item_condition — пустая рука (apoli:empty). Цель на время переключения помечается тегом
+# mm_picked: ally_toggle исполняется как кликнувший и находит её точно, а не «ближайшего»
+put(f'data/{NS}/powers/ally/mark.json', {
+    "type": A + "action_on_entity_use",
+    "hands": ["main_hand"],
+    "item_condition": {"type": A + "empty"},
+    "bientity_condition": {"type": A + "and", "conditions": [
+        {"type": A + "actor_condition", "condition": {"type": A + "sneaking"}},
+        {"type": A + "target_condition", "condition": {"type": A + "entity_type", "entity_type": "minecraft:player"}},
+    ]},
+    "bientity_action": {"type": A + "and", "actions": [
+        {"type": A + "target_action", "action": cmd("tag @s add mm_picked")},
+        {"type": A + "actor_action", "action": cmd("function mmcustom:ally_toggle")},
+        {"type": A + "target_action", "action": cmd("tag @s remove mm_picked")},
+    ]},
+})
+
+# цели: «резерв» (тики без нанесённого урона), союзники, служебные для списков и связи с волками, дрессировка — и константы узлов
+_OBJ = (['mm_dmg', 'mm_last', 'mm_res', 'mm_sum', 'mm_pid', 'mm_tmp', 'mm_flg', 'mm_cnt']
+        + [f'mm_a{i}' for i in range(1, ALLY_SLOTS + 1)]          # слоты союзников у отметившего: номера mm_pid
+        + [f'mm_u{i}' for i in range(1, 5)] + [f'mm_ow{i}' for i in range(1, 5)]   # UUID игрока и Owner волка — по 4 int
+        + ['mm_sd', 'mm_sh', 'mm_st'])                             # дрессировка Summon: урон, здоровье, срок (секунды)
+put_text(f'data/{NS}/functions/load.mcfunction', '\n'.join(
+    [f'execute unless data storage mmcustom:state {o} run scoreboard objectives add {o} '
+     + ('custom:damage_dealt' if o == 'mm_dmg' else 'dummy') for o in _OBJ]
+    + [f'execute unless data storage mmcustom:state {o} run data modify storage mmcustom:state {o} set value 1b' for o in _OBJ]
+    # узел дрессировки поднимает счётчик игрока до константы (операция «<» — то есть до максимума по взятым узлам)
+    + [f'scoreboard players set #c{v} {o} {v}' for hp, dm, sec in SM_TIERS for o, v in (('mm_sh', hp), ('mm_sd', dm), ('mm_st', sec))]
+) + '\n')
+put_text(f'data/{NS}/functions/tick.mcfunction', '\n'.join([
+    'execute as @a[tag=!mm_pid] run function mmcustom:player_init',
+    'execute as @a run function mmcustom:reserve_tick',
+    'execute as @e[tag=mm_summon] run function mmcustom:summon_tick',
+    # служебные теги живут один tick: снимаем, даже если какая-то сила оборвалась посреди последовательности
+    'execute as @a[tag=mm_ok] run tag @s remove mm_ok',
+    'execute as @a[tag=mm_src] run tag @s remove mm_src',
+    'execute as @a[tag=mm_picked] run tag @s remove mm_picked',
+    'execute as @e[tag=mm_owned] run tag @s remove mm_owned',
+]) + '\n')
+put_text(f'data/{NS}/functions/player_init.mcfunction', '\n'.join([
+    '# новый игрок: свой номер (с него начинаются слоты союзников — 0 значит «пусто») и UUID четырьмя числами',
+    'scoreboard players add #next mm_pid 1',
+    'scoreboard players operation @s mm_pid = #next mm_pid',
+    *[f'execute store result score @s mm_u{i} run data get entity @s UUID[{i - 1}]' for i in range(1, 5)],
+    'tag @s add mm_pid',
+]) + '\n')
+_CHECK = [f'execute if score @s mm_pid = @a[tag=mm_src,limit=1] mm_a{i} run tag @s add mm_ok' for i in range(1, ALLY_SLOTS + 1)]
+put_text(f'data/{NS}/functions/ally_check.mcfunction', '\n'.join(
+    ['# союзник того, кто держит mm_src: мой номер стоит в одном из его слотов', *_CHECK]) + '\n')
+put_text(f'data/{NS}/functions/ally_check_self.mcfunction', '\n'.join(
+    ['# то же, но и сам держатель mm_src проходит проверку (ауры «по себе и союзникам»)',
+     'execute if entity @s[tag=mm_src] run tag @s add mm_ok', *_CHECK]) + '\n')
+_SLOT = lambda i: f'mm_a{i}'   # noqa: E731
+put_text(f'data/{NS}/functions/ally_toggle.mcfunction', '\n'.join(
+    ['# кликнувший (исполнитель) переключает союзника — игрока с тегом mm_picked',
+     'scoreboard players operation @s mm_tmp = @a[tag=mm_picked,limit=1] mm_pid',
+     'scoreboard players set @s mm_flg 0']
+    + [f'execute if score @s {_SLOT(i)} = @s mm_tmp run scoreboard players set @s mm_flg 1' for i in range(1, ALLY_SLOTS + 1)]
+    + ['execute if score @s mm_flg matches 1 run function mmcustom:ally_remove',
+       'execute if score @s mm_flg matches 0 run function mmcustom:ally_add']) + '\n')
+put_text(f'data/{NS}/functions/ally_remove.mcfunction', '\n'.join(
+    [f'execute if score @s {_SLOT(i)} = @s mm_tmp run scoreboard players set @s {_SLOT(i)} 0' for i in range(1, ALLY_SLOTS + 1)]
+    + ['tellraw @s {"translate":"mmcustom.ally.removed","with":[{"selector":"@a[tag=mm_picked,limit=1]"}]}',
+       'tellraw @a[tag=mm_picked,limit=1] {"translate":"mmcustom.ally.removed_by","with":[{"selector":"@s"}]}']) + '\n')
+put_text(f'data/{NS}/functions/ally_add.mcfunction', '\n'.join(
+    ['# в первый свободный слот (0); mm_flg = 1 — записали', 'scoreboard players set @s mm_flg 0']
+    + [l for i in range(1, ALLY_SLOTS + 1) for l in (
+        f'execute if score @s mm_flg matches 0 unless score @s {_SLOT(i)} matches 1.. run scoreboard players operation @s {_SLOT(i)} = @s mm_tmp',
+        f'execute if score @s mm_flg matches 0 if score @s {_SLOT(i)} = @s mm_tmp run scoreboard players set @s mm_flg 1')]
+    + ['execute if score @s mm_flg matches 1 run tellraw @s {"translate":"mmcustom.ally.added","with":[{"selector":"@a[tag=mm_picked,limit=1]"}]}',
+       'execute if score @s mm_flg matches 1 run tellraw @a[tag=mm_picked,limit=1] {"translate":"mmcustom.ally.added_by","with":[{"selector":"@s"}]}',
+       'execute if score @s mm_flg matches 0 run tellraw @s {"translate":"mmcustom.ally.full"}']) + '\n')
+# волк «принадлежит» тому, кто держит mm_src: Owner волка (4 числа) совпадает с UUID (mm_u1…4) этого игрока
+_WOLF_OWNER = ([f'scoreboard players set @s mm_ow{i} 0' for i in range(1, 5)]
+               + [f'execute store result score @s mm_ow{i} run data get entity @s Owner[{i - 1}]' for i in range(1, 5)])
+_WOLF_TEST = ' if score @s mm_ow{i} = @a[tag=mm_src,limit=1] mm_u{i}'
+_WOLF_IS_OWN = 'execute' + ''.join(_WOLF_TEST.format(i=i) for i in range(1, 5))
+
 # ---------- 1. ЗНАМЕНОСЕЦ (по матрице: режим-переключатель «знамя вверх») ----------
 oid = 'vanguard_standard_bearer'
 UP = f'{NS}:{oid}/banner_up'
@@ -99,7 +220,7 @@ put(f'data/{NS}/origins/{oid}.json', {
     "icon": {"item": f'{NS}:{oid}'},  # предмет-иконка с оригинальной иконкой ветки (icons/vanguard_standard_bearer.png)
     "impact": 1,
     "order": 10,
-    "powers": [f'{NS}:{oid}/skill', f'{NS}:{oid}/banner_up', f'{NS}:{oid}/banner_aura', f'{NS}:{oid}/banner_guard',
+    "powers": [f'{NS}:{oid}/skill', ALLY_MARK, f'{NS}:{oid}/banner_up', f'{NS}:{oid}/banner_aura', f'{NS}:{oid}/banner_guard',
                f'{NS}:{oid}/banner_peace', f'{NS}:{oid}/banner_mark']
 })
 # сила, открывающая дерево подкласса (как arkbranches:<ветка>/skill в эталоне)
@@ -112,9 +233,7 @@ put(f'data/{NS}/powers/{oid}/banner_up.json', {
 })
 # уровень прав для команд — из конфига Apoli на сервере (executeCommand.permissionLevel), в JSON его нет
 put(f'data/{NS}/powers/{oid}/banner_aura.json', {
-    "type": "origins:action_over_time", "interval": 60,
-    "entity_action": {"type": "origins:execute_command", "command":
-        "execute as @a[distance=..8] run effect give @s minecraft:regeneration 6 0 true"},
+    **ally_aura('effect give @s minecraft:regeneration 6 0 true', 60, 8),     # по союзникам в 8 блоках
     "condition": {"type": A + "power_active", "power": UP}
 })
 put(f'data/{NS}/powers/{oid}/banner_guard.json', {
@@ -139,7 +258,7 @@ put(f'data/{NS}/origins/{oid}.json', {
     "icon": {"item": f'{NS}:{oid}'},
     "impact": 1,
     "order": 11,
-    "powers": [f'{NS}:{oid}/skill', f'{NS}:{oid}/agent_charge', f'{NS}:{oid}/agent_hit_charge',
+    "powers": [f'{NS}:{oid}/skill', ALLY_MARK, f'{NS}:{oid}/agent_charge', f'{NS}:{oid}/agent_hit_charge',
                f'{NS}:{oid}/agent_dash', f'{NS}:{oid}/agent_trickle']
 })
 put(f'data/{NS}/powers/{oid}/skill.json', {
@@ -181,39 +300,22 @@ put(f'data/{NS}/origins/{oid}.json', {
     "icon": {"item": f'{NS}:{oid}'},
     "impact": 1,
     "order": 12,
-    "powers": [f'{NS}:{oid}/skill', f'{NS}:{oid}/strategist_aura', f'{NS}:{oid}/strategist_tradeoff']
+    "powers": [f'{NS}:{oid}/skill', ALLY_MARK, f'{NS}:{oid}/strategist_aura', f'{NS}:{oid}/strategist_tradeoff']
 })
 put(f'data/{NS}/powers/{oid}/skill.json', {
     "type": "puffish_skills_origins:unlock_category", "category": f'{NS}:{oid}', "hidden": True
 })
-# «в резерве» = не наносил урона 30 с и дольше (счётчик mm_res ведут функции датапака, см. ниже)
-put(f'data/{NS}/powers/{oid}/strategist_aura.json', {
-    "type": "origins:action_over_time", "interval": 80,
-    "entity_action": {"type": "origins:execute_command", "command":
-        "execute as @a[distance=..12,scores={mm_res=600..}] run effect give @s minecraft:strength 8 0 true"}
-})
+# «в резерве» = не наносил урона 30 с и дольше (счётчик mm_res ведёт reserve_tick); усиливают только союзники
+put(f'data/{NS}/powers/{oid}/strategist_aura.json',
+    ally_aura('effect give @s minecraft:strength 8 0 true', 80, 12, filter=',scores={mm_res=600..}'))
 put(f'data/{NS}/powers/{oid}/strategist_tradeoff.json', {
     "type": "origins:attribute",
     "modifiers": [{"attribute": "generic.attack_damage", "operation": "multiply_base", "value": -0.1}]
 })
 
 # ---------- «резерв»: счётчик тиков с последнего нанесённого урона у каждого игрока ----------
-# mm_dmg — ванильная статистика урона (обновляется сама), mm_last — её прошлое значение, mm_res — тики без урона,
-# mm_sum — возраст союзного призыва (Summon) в тиках. У каждой цели свой флаг в storage: так новая цель создаётся и в существующем мире.
-put_text(f'data/{NS}/functions/load.mcfunction', '\n'.join([
-    'execute unless data storage mmcustom:state mm_dmg run scoreboard objectives add mm_dmg custom:damage_dealt',
-    'execute unless data storage mmcustom:state mm_dmg run data modify storage mmcustom:state mm_dmg set value 1b',
-    'execute unless data storage mmcustom:state mm_last run scoreboard objectives add mm_last dummy',
-    'execute unless data storage mmcustom:state mm_last run data modify storage mmcustom:state mm_last set value 1b',
-    'execute unless data storage mmcustom:state mm_res run scoreboard objectives add mm_res dummy',
-    'execute unless data storage mmcustom:state mm_res run data modify storage mmcustom:state mm_res set value 1b',
-    'execute unless data storage mmcustom:state mm_sum run scoreboard objectives add mm_sum dummy',
-    'execute unless data storage mmcustom:state mm_sum run data modify storage mmcustom:state mm_sum set value 1b',
-]) + '\n')
-put_text(f'data/{NS}/functions/tick.mcfunction', '\n'.join([
-    'execute as @a run function mmcustom:reserve_tick',
-    'execute as @e[tag=mm_summon] run function mmcustom:summon_tick',
-]) + '\n')
+# mm_dmg — ванильная статистика урона (обновляется сама), mm_last — её прошлое значение, mm_res — тики без урона.
+# Сами цели и тик — в начале файла (там же список союзников); у каждой цели свой флаг в storage: так новая цель создаётся и в существующем мире.
 put_text(f'data/{NS}/functions/reserve_tick.mcfunction', '\n'.join([
     'scoreboard players add @s mm_res 1',
     'execute unless score @s mm_dmg = @s mm_dmg run return 0',
@@ -235,10 +337,6 @@ put(f'data/{NS}/predicate/weapon_mainhand.json', {
 # area_of_effect — bientity_action + bientity_condition, модификатор — {operation, value[, resource]}.
 GUARD_TREES, GUARD_LANGS, GUARD_POWERS = {}, {}, {}
 BAR = 'origins:textures/gui/community/spiderkolo/resource_bar_02.png'
-
-
-def act(t, **kw):
-    return {"type": A + t, **kw}
 
 
 def effect(eff, duration, amp=0):
@@ -282,7 +380,8 @@ def put_branch(oid, icon, order, title, ru, en, powers, langs, tree, klass='arks
         # иконка ветки — предмет mmcustom:<id> с текстурой оригинальной иконки ветки Arknights (icons/<id>.png);
         # Origins 1.10 умеет показывать иконку расы только предметом (так же сделано в arknights_skills)
         "icon": {"item": f'{NS}:{oid}'}, "impact": 1, "order": order,
-        "powers": [f'{NS}:{oid}/skill'] + [f'{NS}:{oid}/{name}' for name in powers if name not in granted]})
+        # у каждого подкласса — сила «отметить союзника» (ally/mark): ауры и баффы подклассов действуют только по союзникам
+        "powers": [f'{NS}:{oid}/skill', ALLY_MARK] + [f'{NS}:{oid}/{name}' for name in powers if name not in granted]})
     put(f'data/{NS}/powers/{oid}/skill.json', {
         "type": "puffish_skills_origins:unlock_category", "category": f'{NS}:{oid}', "hidden": True})
     for name, data in powers.items():
@@ -326,11 +425,8 @@ def attrs(*modifiers):
                                        for a, o, v, n in modifiers])
 
 
-def cmd(command):
-    return act('execute_command', command=command)
-
-
 def aura(command, interval, **extra):
+    """Аура на себя (одна команда). Для действий по союзникам — ally_aura: только они, а не любые игроки рядом."""
     return act('action_over_time', interval=interval, entity_action=cmd(command), **extra)
 
 
@@ -368,9 +464,9 @@ def resource(oid, name, mx, start, bar=None, **extra):
 
 
 def mend(radius, limit=None):
-    """Команда-лечение союзников рядом (без себя: диапазон distance от 0.1)."""
-    sel = f'@a[distance=0.1..{radius},sort=nearest' + (f',limit={limit}' if limit else '') + ']'
-    return f'execute at @s run effect give {sel} minecraft:instant_health 1 0 true'
+    """Мгновенное лечение союзников рядом (без себя): ближайшие limit союзников в радиусе. Это действие, а не строка команды —
+    с 1.2.0 лечат только союзников (ally_action)."""
+    return ally_action('effect give @s minecraft:instant_health 1 0 true', radius, include_self=False, limit=limit)
 
 
 # 4.1 Центурион — каждый удар ранит соседей вокруг (урон по площади), цена: −10 % скорости атаки
@@ -422,9 +518,8 @@ put_branch(oid, 'minecraft:writable_book', 22, 'Instructor',
                                        key={"key": "key.origins.primary_active"},
                                        entity_action=act('raycast', distance=5.0, block=True, entity=True,
                                                          hit_action=damage(6))),
-               'instructor_aura': act('action_over_time', interval=80, entity_action=act('execute_command', command=(
-                   'execute as @a[distance=..8,predicate=mmcustom:weapon_mainhand] '
-                   'run effect give @s minecraft:strength 8 0 true'))),
+               'instructor_aura': ally_aura('effect give @s minecraft:strength 8 0 true', 80, 8,
+                                           filter=',predicate=mmcustom:weapon_mainhand'),
                'instructor_price': attribute_mod('generic.attack_damage', 'multiply_total', -0.1, 'Instructor price'),
            },
            {'instructor_reach': ("Instructor's Reach",
@@ -590,7 +685,7 @@ oid = 'defender_guardian'
 put_branch(oid, 'minecraft:shield', 30, 'Guardian',
            'Хранитель защиты: союзники в 6 блоках каждые 4 секунды получают Регенерацию I на 4 секунды. Цена: −10 % к максимуму здоровья.',
            'Defender Guardian: allies within 6 blocks gain Regeneration I for 4 seconds every 4 seconds. Cost: −10% max health.',
-           {'guardian_aura': aura('execute as @a[distance=..6] run effect give @s minecraft:regeneration 8 0 true', 80),
+           {'guardian_aura': ally_aura('effect give @s minecraft:regeneration 8 0 true', 80, 6),
             'guardian_build': attrs(('generic.max_health', MUL, -0.10, 'Guardian build'))},
            {'guardian_aura': ("Guardian's Aura", 'Союзники в 6 блоках каждые 4 секунды получают Регенерацию I на 4 секунды.',
                               'Allies within 6 blocks gain Regeneration I for 4 seconds every 4 seconds.'),
@@ -610,19 +705,24 @@ put_branch(oid, 'minecraft:netherite_chestplate', 31, 'Juggernaut',
                                       'Healing does not work on you: not potions, auras or regeneration.')},
            ('health_low', 'melee_damage', 'melee_resistance'), D)
 
-# 5.3 Duelist — усиление только в ближнем бою: получив удар врукопашную, получает бафф на 10 с
+# 5.3 Duelist — усиление только в ближнем бою: получив удар врукопашную, получает бафф на 10 с;
+# цена −10 % к максимуму здоровья — решение владельца 31.12 (до этого сила была без цены)
 oid = 'defender_duelist'
 put_branch(oid, 'minecraft:diamond_sword', 32, 'Duelist',
-           'Дуэлист: получив удар в ближнем бою, вы отвечаете — Сила I и Сопротивление I на 10 секунд (не чаще чем раз в 10 с). +10 % скорости атаки.',
-           'Defender Duelist: taking a melee hit triggers a riposte — Strength I and Resistance I for 10 seconds (at most every 10 s). +10% attack speed.',
+           'Дуэлист: получив удар в ближнем бою, вы отвечаете — Сила I и Сопротивление I на 10 секунд (не чаще чем раз в 10 с). '
+           '+10 % скорости атаки. Цена: −10 % к максимуму здоровья.',
+           'Defender Duelist: taking a melee hit triggers a riposte — Strength I and Resistance I for 10 seconds (at most every 10 s). '
+           '+10% attack speed. Cost: −10% max health.',
            {'duelist_riposte': act('self_action_when_hit', cooldown=200,
                                   damage_condition={"type": A + "projectile", "inverted": True},
                                   entity_action=act('and', actions=[act('apply_effect', effect=effect('minecraft:strength', 200)),
                                                                     act('apply_effect', effect=effect('minecraft:resistance', 200))])),
-            'duelist_finesse': attrs(('generic.attack_speed', MUL, 0.10, 'Duelist finesse'))},
+            'duelist_finesse': attrs(('generic.attack_speed', MUL, 0.10, 'Duelist finesse')),
+            'duelist_build': attrs(('generic.max_health', MUL, -0.10, 'Duelist build'))},
            {'duelist_riposte': ('Riposte', 'Удар в ближнем бою по вам даёт Силу I и Сопротивление I на 10 секунд — не чаще чем раз в 10 секунд.',
                                 'A melee hit on you grants Strength I and Resistance I for 10 seconds, at most every 10 seconds.'),
-            'duelist_finesse': ("Duelist's Finesse", '+10 % скорости атаки.', '+10% attack speed.')},
+            'duelist_finesse': ("Duelist's Finesse", '+10 % скорости атаки.', '+10% attack speed.'),
+            'duelist_build': ("Duelist's Frame", 'Лёгкое сложение: −10 % к максимуму здоровья.', 'A lighter frame: −10% max health.')},
            ('melee_damage', 'sprinting_speed_low', 'health_low'), D)
 
 # 5.4 Primal Protector — стихии на ударе (как Primal Guard) + уклон в защиту: −10 % получаемого урона
@@ -805,18 +905,21 @@ put_branch(oid, 'minecraft:amethyst_shard', 45, 'Mystic Caster',
            ('melee_damage', 'healing', 'health_low'), C)
 
 # 7.7 Shaper Caster — «призыв на месте гибели врага» (ответ владельца 23.12): союзный волк «Summon»,
-# живёт 30 с / пока не убьют, логика собаки; вызывается функцией датапака (см. ниже)
+# живёт 30 с / пока не убьют, логика собаки; вызывается функцией датапака (см. ниже). Одновременно — не больше
+# SHAPER_MAX волков (31.12: без предела в ферме мобов их десятки)
 oid = 'caster_shaper'
 put_branch(oid, 'minecraft:zombie_head', 46, 'Shaper Caster',
            'Формовщик: враг, убитый вашим ударом или снарядом, «перерождается» союзным волком Summon (40 здоровья, урон 8), '
-           'который 30 секунд сражается на вашей стороне.',
+           f'который 30 секунд сражается на вашей стороне. Одновременно — не больше {SHAPER_MAX} волков.',
            'Caster Shaper: an enemy slain by your hit or projectile is "reshaped" into an allied wolf named Summon (40 health, 8 damage) '
-           'that fights on your side for 30 seconds.',
+           f'that fights on your side for 30 seconds. At most {SHAPER_MAX} wolves at a time.',
            {'shaper_summon': {
                "type": A + "self_action_on_kill", "target_condition": NOT_PLAYER_E,
                "entity_action": cmd('function mmcustom:shaper_summon')}},
-           {'shaper_summon': ('Reshape', 'Враг, убитый вами, перерождается союзным волком Summon на 30 секунд: 40 здоровья, урон 8, ходит за вами.',
-                              'An enemy you slay is reshaped into an allied wolf named Summon for 30 seconds: 40 health, 8 damage, follows you.')},
+           {'shaper_summon': ('Reshape', f'Враг, убитый вами, перерождается союзным волком Summon на 30 секунд: 40 здоровья, урон 8, ходит за вами. '
+                                         f'Одновременно — не больше {SHAPER_MAX} волков.',
+                              f'An enemy you slay is reshaped into an allied wolf named Summon for 30 seconds: 40 health, 8 damage, follows you. '
+                              f'At most {SHAPER_MAX} wolves at a time.')},
            ('melee_damage', 'healing', 'health_low'), C)
 put_text(f'data/{NS}/functions/summon_tick.mcfunction', '\n'.join([
     'scoreboard players add @s mm_sum 1',
@@ -828,7 +931,7 @@ put_text(f'data/{NS}/functions/summon_tick.mcfunction', '\n'.join([
 # Wolf.setTame(true) → максимум здоровья 20 (и текущее = 20), урон 4 — всё заданное в summon (Health, Attributes)
 # перетирается (поймано на стенде 30.12: у призыва было 20/4 вместо 40/8). Поэтому владелец и характеристики задаёт
 # отдельная функция от имени самого волка: attribute после владельца (команда не перечитывает NBT), здоровье — мгновенным
-# лечением (4 << усилитель: 3 → +32, хватает для 40; 4 → +64 для 60). Берётся ближайший волк БЕЗ владельца — чужой призыв
+# лечением (4 << усилитель: 3 → +32, хватает для 40; 4 → +64 для 50–70). Берётся ближайший волк БЕЗ владельца — чужой призыв
 # не перекладывается. Отрицательный старт счётчика mm_sum удлиняет жизнь (смерть на 600-м тике: 0 → 30 с, -600 → 60 с).
 SELECT_UNOWNED_SUMMON = ('execute as @e[tag=mm_summon,distance=..3,nbt=!{{Owner:[I;0,0,0,0]}},sort=nearest,limit=1] '
                          'run function mmcustom:{fn}')
@@ -841,11 +944,20 @@ SUMMON_STATS = '\n'.join([
     'scoreboard players set @s mm_sum {start_tick}',
 ]) + '\n'
 put_text(f'data/{NS}/functions/shaper_summon.mcfunction', '\n'.join([
-    '# выполняется от имени Формовщика в точке гибели врага',
+    '# выполняется от имени Формовщика в точке гибели врага; сначала считает своих волков Summon рядом',
+    'tag @s add mm_src',
+    'scoreboard players set @s mm_cnt 0',
+    'execute as @e[type=minecraft:wolf,tag=mm_summon,distance=..128] run function mmcustom:wolf_count_owner',
+    'tag @s remove mm_src',
+    f'execute if score @s mm_cnt matches {SHAPER_MAX}.. run return 0',
     'summon minecraft:wolf ~ ~ ~ {CustomName:\'"Summon"\',CustomNameVisible:1b,Sitting:0b,PersistenceRequired:1b,Tags:["mm_summon"]}',
     SELECT_UNOWNED_SUMMON.format(fn='shaper_wolf'),
 ]) + '\n')
 put_text(f'data/{NS}/functions/shaper_wolf.mcfunction', SUMMON_STATS.format(maxhp=40, dmg=8, amp=3, start_tick=0))
+# «этот волк — того, кто держит mm_src»: Owner волка (4 числа) против UUID игрока; wolf_count_owner считает их в mm_cnt игрока
+put_text(f'data/{NS}/functions/wolf_owned.mcfunction', '\n'.join(_WOLF_OWNER + [_WOLF_IS_OWN + ' run tag @s add mm_owned']) + '\n')
+put_text(f'data/{NS}/functions/wolf_count_owner.mcfunction', '\n'.join(
+    _WOLF_OWNER + [_WOLF_IS_OWN + ' run scoreboard players add @a[tag=mm_src,limit=1] mm_cnt 1']) + '\n')
 put(f'data/{NS}/tags/entity_types/flying.json', {"replace": False, "values": [
     'minecraft:bee', 'minecraft:parrot', 'minecraft:bat', 'minecraft:blaze', 'minecraft:ghast', 'minecraft:phantom',
     'minecraft:vex', 'minecraft:allay', 'minecraft:ender_dragon', 'minecraft:wither']})
@@ -858,7 +970,7 @@ oid = 'medic_multi_target'
 put_branch(oid, 'minecraft:honey_bottle', 47, 'Multi-target Medic',
            'Групповой медик: все союзники в 5 блоках каждые 3 секунды получают Регенерацию I на 3 секунды. Цена: −10 % урона.',
            'Medic Multi-target: all allies within 5 blocks gain Regeneration I for 3 seconds every 3 seconds. Cost: −10% attack damage.',
-           {'multi_target_aura': aura('execute as @a[distance=..5] run effect give @s minecraft:regeneration 6 0 true', 60),
+           {'multi_target_aura': ally_aura('effect give @s minecraft:regeneration 6 0 true', 60, 5),
             'multi_target_mark': attrs(('generic.attack_damage', MUL, -0.10, 'Medic'))},
            {'multi_target_aura': ('Group Therapy', 'Все союзники в 5 блоках каждые 3 секунды получают Регенерацию I на 3 секунды.',
                                   'All allies within 5 blocks gain Regeneration I for 3 seconds every 3 seconds.'),
@@ -870,8 +982,7 @@ oid = 'medic_therapist'
 put_branch(oid, 'minecraft:milk_bucket', 48, 'Therapist',
            'Терапевт: каждые 4 секунды снимает с себя и союзников в 6 блоках негативные эффекты (яд, иссушение, замедление, слабость, слепоту, тошноту, голод, тьму, левитацию). Цена: −10 % урона.',
            'Medic Therapist: every 4 seconds removes negative effects (poison, wither, slowness, weakness, blindness, nausea, hunger, darkness, levitation) from you and allies within 6 blocks. Cost: −10% attack damage.',
-           {'therapist_cleanse': act('action_over_time', interval=80, entity_action=act('and', actions=[
-               cmd(f'execute as @a[distance=..6] run effect clear @s minecraft:{e}') for e in NEGATIVE])),
+           {'therapist_cleanse': ally_aura([f'effect clear @s minecraft:{e}' for e in NEGATIVE], 80, 6),
             'therapist_mark': attrs(('generic.attack_damage', MUL, -0.10, 'Medic'))},
            {'therapist_cleanse': ('Cleansing', 'Каждые 4 секунды снимает негативные эффекты с вас и союзников в 6 блоках.',
                                   'Every 4 seconds removes negative effects from you and allies within 6 blocks.'),
@@ -883,9 +994,8 @@ oid = 'medic_wandering'
 put_branch(oid, 'minecraft:experience_bottle', 49, 'Wandering Medic',
            'Странствующий медик: каждые 4 секунды снимает яд, голод и слабость с союзников в 6 блоках, каждые 5 секунд даёт им Регенерацию I на 3 секунды. Цена: −10 % урона.',
            'Medic Wandering: every 4 seconds removes poison, hunger and weakness from allies within 6 blocks; every 5 seconds grants them Regeneration I for 3 seconds. Cost: −10% attack damage.',
-           {'wandering_cleanse': act('action_over_time', interval=80, entity_action=act('and', actions=[
-               cmd(f'execute as @a[distance=..6] run effect clear @s minecraft:{e}') for e in ('poison', 'hunger', 'weakness')])),
-            'wandering_mend': aura('execute as @a[distance=..6] run effect give @s minecraft:regeneration 6 0 true', 100),
+           {'wandering_cleanse': ally_aura([f'effect clear @s minecraft:{e}' for e in ('poison', 'hunger', 'weakness')], 80, 6),
+            'wandering_mend': ally_aura('effect give @s minecraft:regeneration 6 0 true', 100, 6),
             'wandering_mark': attrs(('generic.attack_damage', MUL, -0.10, 'Medic'))},
            {'wandering_cleanse': ('Field Dressing', 'Каждые 4 секунды снимает яд, голод и слабость с союзников в 6 блоках.',
                                   'Every 4 seconds removes poison, hunger and weakness from allies within 6 blocks.'),
@@ -897,10 +1007,10 @@ put_branch(oid, 'minecraft:experience_bottle', 49, 'Wandering Medic',
 # 8.4 Incantation Medic — атакует и лечит ближайшего союзника на часть урона
 oid = 'medic_incantation'
 put_branch(oid, 'minecraft:glistering_melon_slice', 50, 'Incantation Medic',
-           'Инкантационный медик: снаряд несёт 2 магического урона, а каждое попадание лечит ближайшего союзника в 8 блоках на 1 сердце.',
+           'Инкантационный медик: снаряд несёт 2 магического урона, а каждое попадание лечит ближайшего союзника в 8 блоках на половину сердца.',
            'Medic Incantation: projectiles carry 2 extra magic damage, and every hit heals the nearest ally within 8 blocks for half a heart.',
            {'incantation_arts': proj_hit(targeted(damage(2, MAGIC))),
-            'incantation_mend': proj_hit(act('actor_action', action=cmd(mend(8, 1))))},
+            'incantation_mend': proj_hit(act('actor_action', action=mend(8, 1)))},
            {'incantation_arts': ('Incantation', 'Попадание снарядом наносит +2 магического урона.', 'A projectile hit deals 2 extra magic damage.'),
             'incantation_mend': ('Mending Word', 'Попадание лечит ближайшего союзника в 8 блоках (не вас) на половину сердца.',
                                  'A hit heals the nearest ally within 8 blocks (not you) for half a heart.')},
@@ -911,7 +1021,7 @@ oid = 'medic_chain'
 put_branch(oid, 'minecraft:ghast_tear', 51, 'Chain Medic',
            'Цепной медик: каждые 4 секунды лечит до трёх ближайших союзников в 8 блоках на половину сердца каждого. Цена: −10 % урона.',
            'Medic Chain: every 4 seconds heals up to the three nearest allies within 8 blocks for half a heart each. Cost: −10% attack damage.',
-           {'chain_mend': aura(mend(8, 3), 80),
+           {'chain_mend': ally_aura('effect give @s minecraft:instant_health 1 0 true', 80, 8, include_self=False, limit=3),
             'chain_mark': attrs(('generic.attack_damage', MUL, -0.10, 'Medic'))},
            {'chain_mend': ('Chain Mend', 'Каждые 4 секунды лечит до трёх ближайших союзников в 8 блоках на половину сердца.',
                            'Every 4 seconds heals up to the three nearest allies within 8 blocks for half a heart.'),
@@ -939,11 +1049,22 @@ put_branch(oid, 'minecraft:feather', 52, 'Watchman',
 
 # ================= 9. SUPPORTER (5 +_support-ranger) — klass arkskills:supporter =================
 P = 'arkskills:supporter'
-# 9.1 Summoner (ответ владельца 23.12) — верный призыв по клавише + аура усиления всех союзных призывов рядом
+# 9.1 Summoner (ответ владельца 23.12) — верный призыв по клавише + аура усиления союзных призывов рядом.
+# 31.12 (решение владельца) — развитие волка в дереве прокачки: верхняя линия из 9 узлов стала «дрессировкой» (SM_TRAINING):
+# урон, здоровье и срок жизни волка растут в два шага (SM_BASE → SM_TIERS), ещё три узла — «связь»: собственные приручённые
+# волки в 16 блоках получают Силу I, Сопротивление I, Скорость I. Узел дерева выдаёт скрытую силу Origins наградой
+# puffish_skills_origins:power (PowerReward: addPower при открытии узла, removePower при закрытии)
 oid = 'supporter_summoner'
+SM_HP, SM_DMG, SM_SEC = SM_BASE
+SM_MAX = SM_TIERS[-1]
+SM_TRAINING = ('sm_dmg1', 'sm_hp1', 'sm_time1', 'sm_dmg2', 'sm_hp2', 'sm_time2', 'bond_str', 'bond_res', 'bond_spe')
 put_branch(oid, 'minecraft:bone', 53, 'Summoner',
-           'Призыватель: клавиша вызывает верного волка Summon (60 здоровья, урон 10, 60 секунд; перезарядка 1 мин). Пока он рядом, он получает Силу I и Сопротивление I.',
-           'Supporter Summoner: the key calls a loyal wolf named Summon (60 health, 10 damage, 60 seconds; 1 min cooldown). While it is near, it gains Strength I and Resistance I.',
+           f'Призыватель: клавиша вызывает верного волка Summon ({SM_HP} здоровья, урон {SM_DMG}, {SM_SEC} секунд; перезарядка 1 мин). '
+           'Пока он рядом, он получает Силу I и Сопротивление I. В дереве прокачки — дрессировка '
+           f'(до {SM_MAX[0]} здоровья, урона {SM_MAX[1]} и {SM_MAX[2]} секунд) и связь с собственными приручёнными волками.',
+           f'Supporter Summoner: the key calls a loyal wolf named Summon ({SM_HP} health, {SM_DMG} damage, {SM_SEC} seconds; 1 min cooldown). '
+           'While it is near, it gains Strength I and Resistance I. The skill tree trains it '
+           f'(up to {SM_MAX[0]} health, {SM_MAX[1]} damage and {SM_MAX[2]} seconds) and bonds with your own tamed wolves.',
            {'summoner_call': act('active_self', cooldown=1200, hud_render={"should_render": False}, key=KEY,
                                  entity_action=act('and', actions=[
                                      cmd('function mmcustom:summoner_call'),
@@ -951,17 +1072,75 @@ put_branch(oid, 'minecraft:bone', 53, 'Summoner',
             'summoner_aura': act('action_over_time', interval=80, entity_action=act('and', actions=[
                 cmd('execute as @e[tag=mm_summon,distance=..10] run effect give @s minecraft:strength 8 0 true'),
                 cmd('execute as @e[tag=mm_summon,distance=..10] run effect give @s minecraft:resistance 8 0 true')]))},
-           {'summoner_call': ('Call Summon', 'Клавиша: верный волк Summon — 60 здоровья, урон 10, 60 секунд. Перезарядка 1 минута.',
-                              'Key: a loyal wolf named Summon — 60 health, 10 damage, 60 seconds. Cooldown 1 minute.'),
+           {'summoner_call': ('Call Summon', f'Клавиша: верный волк Summon — {SM_HP} здоровья, урон {SM_DMG}, {SM_SEC} секунд. '
+                                           'Перезарядка 1 минута. Узлы дрессировки в дереве усиливают волка.',
+                              f'Key: a loyal wolf named Summon — {SM_HP} health, {SM_DMG} damage, {SM_SEC} seconds. Cooldown 1 minute. '
+                              'Training nodes in the skill tree strengthen the wolf.'),
             'summoner_aura': ("Summoner's Bond", 'Ваши призывы в 10 блоках получают Силу I и Сопротивление I.', 'Your summons within 10 blocks gain Strength I and Resistance I.')},
-           ('healing', 'health_low', 'resistance'), P)
+           ('healing', SM_TRAINING, 'resistance'), P)
 put_text(f'data/{NS}/functions/summoner_call.mcfunction', '\n'.join([
-    '# выполняется от имени Призывателя',
+    '# выполняется от имени Призывателя; mm_src — чтобы summoner_wolf взял хозяином именно его',
+    'tag @s add mm_src',
     'summon minecraft:wolf ^ ^ ^1 {CustomName:\'"Summon"\',CustomNameVisible:1b,Sitting:0b,PersistenceRequired:1b,Tags:["mm_summon"]}',
     SELECT_UNOWNED_SUMMON.format(fn='summoner_wolf'),
+    'tag @s remove mm_src',
 ]) + '\n')
-put_text(f'data/{NS}/functions/summoner_wolf.mcfunction',
-         SUMMON_STATS.format(maxhp=60, dmg=10, amp=4, start_tick=-600))  # -600: умрёт на 1200-м тике (60 с), а не на 600-м
+# волк Summon: база SM_BASE, затем дрессировка — по счётчикам хозяина mm_sd / mm_sh / mm_st (их ведут скрытые силы узлов дерева).
+# Summon умирает на 600-м тике счётчика mm_sum: срок жизни = (600 − старт) / 20 секунд
+put_text(f'data/{NS}/functions/summoner_wolf.mcfunction', '\n'.join([
+    '# выполняется от имени только что вызванного волка Summon (точка исполнения — его хозяин, тот держит mm_src)',
+    'data modify entity @s Owner set from entity @a[tag=mm_src,limit=1] UUID',
+    f'attribute @s minecraft:generic.max_health base set {SM_HP}',
+    f'attribute @s minecraft:generic.attack_damage base set {SM_DMG}',
+    f'scoreboard players set @s mm_sum {600 - 20 * SM_SEC}',
+    *[f'execute if score @a[tag=mm_src,limit=1] mm_sh matches {hp} run attribute @s minecraft:generic.max_health base set {hp}'
+      for hp, _, _ in SM_TIERS],
+    *[f'execute if score @a[tag=mm_src,limit=1] mm_sd matches {dm} run attribute @s minecraft:generic.attack_damage base set {dm}'
+      for _, dm, _ in SM_TIERS],
+    *[f'execute if score @a[tag=mm_src,limit=1] mm_st matches {sec} run scoreboard players set @s mm_sum {600 - 20 * sec}'
+      for _, _, sec in SM_TIERS],
+    'effect give @s minecraft:instant_health 1 4 true',
+]) + '\n')
+# узлы дерева: скрытые силы. Дрессировка — каждые 20 тиков поднимает счётчик игрока до константы узла (операция «<», то есть
+# до максимума по взятым узлам: порядок сил в тике произвольный, поэтому не «=»); «связь» — аура по своим волкам
+_TR = f'data/{NS}/powers/summoner_tr/'
+for _i, (_dm, _hp, _sec) in enumerate(SM_TIERS, 1):
+    for _name, _obj, _val in ((f'sm_dmg{_i}', 'mm_sd', _dm), (f'sm_hp{_i}', 'mm_sh', _hp), (f'sm_time{_i}', 'mm_st', _sec)):
+        put(_TR + _name + '.json', {**act('action_over_time', interval=20, entity_action=cmd(
+            f'execute if score @s {_obj} < #c{_val} {_obj} run scoreboard players operation @s {_obj} = #c{_val} {_obj}')), 'hidden': True})
+SM_BOND = {'bond_str': 'strength', 'bond_res': 'resistance', 'bond_spe': 'speed'}
+for _name, _eff in SM_BOND.items():
+    put(_TR + _name + '.json', {**act('action_over_time', interval=80, entity_action=cmd(f'function mmcustom:{_name}')), 'hidden': True})
+put_text(f'data/{NS}/functions/summoner_bond.mcfunction', '\n'.join([
+    '# помечает mm_owned волков, приручённых исполнителем (он держит mm_src), в 16 блоках; призывы Summon не в счёт — их усиливает своя аура',
+    'tag @s add mm_src',
+    'execute as @e[type=minecraft:wolf,tag=!mm_summon,distance=..16] run function mmcustom:wolf_owned',
+    'tag @s remove mm_src',
+]) + '\n')
+for _name, _eff in SM_BOND.items():
+    put_text(f'data/{NS}/functions/{_name}.mcfunction', '\n'.join([
+        f'# узел «связь»: {_eff} своим волкам рядом (7 с — с запасом на интервал ауры 4 с; эффект уходит вскоре после того, как волк отошёл)',
+        'function mmcustom:summoner_bond',
+        f'execute as @e[type=minecraft:wolf,tag=mm_owned,distance=..16] run effect give @s minecraft:{_eff} 7 0 true',
+        'execute as @e[tag=mm_owned] run tag @s remove mm_owned',
+    ]) + '\n')
+# узлы дерева: награда — скрытая сила; названия английские, пояснения русские (переводы — в общем блоке ниже)
+SM_NODES = {k: {"title": {"translate": f'skill.{NS}.{k}'}, "icon": {"type": "effect", "data": {"effect": eff}},
+                "rewards": [{"type": "puffish_skills_origins:power", "data": {"power": f'{NS}:summoner_tr/{k}'}}]}
+            for k, eff in (('sm_dmg1', 'strength'), ('sm_hp1', 'health_boost'), ('sm_time1', 'regeneration'),
+                           ('sm_dmg2', 'strength'), ('sm_hp2', 'health_boost'), ('sm_time2', 'regeneration'),
+                           ('bond_str', 'strength'), ('bond_res', 'resistance'), ('bond_spe', 'speed'))}
+SM_NODE_LANG = {
+    'sm_dmg1': ("Fang Training I", f"Волк Summon: урон {SM_DMG} → {SM_TIERS[0][1]}", f"Summon wolf: damage {SM_DMG} → {SM_TIERS[0][1]}"),
+    'sm_hp1': ("Guard Training I", f"Волк Summon: здоровье {SM_HP} → {SM_TIERS[0][0]}", f"Summon wolf: health {SM_HP} → {SM_TIERS[0][0]}"),
+    'sm_time1': ("Staying Power I", f"Волк Summon: срок жизни {SM_SEC} → {SM_TIERS[0][2]} с", f"Summon wolf: lifetime {SM_SEC} → {SM_TIERS[0][2]} s"),
+    'sm_dmg2': ("Fang Training II", f"Волк Summon: урон {SM_TIERS[0][1]} → {SM_TIERS[1][1]}", f"Summon wolf: damage {SM_TIERS[0][1]} → {SM_TIERS[1][1]}"),
+    'sm_hp2': ("Guard Training II", f"Волк Summon: здоровье {SM_TIERS[0][0]} → {SM_TIERS[1][0]}", f"Summon wolf: health {SM_TIERS[0][0]} → {SM_TIERS[1][0]}"),
+    'sm_time2': ("Staying Power II", f"Волк Summon: срок жизни {SM_TIERS[0][2]} → {SM_TIERS[1][2]} с", f"Summon wolf: lifetime {SM_TIERS[0][2]} → {SM_TIERS[1][2]} s"),
+    'bond_str': ("Wolf Bond: Strength", "Ваши приручённые волки в 16 блоках получают Силу I", "Your tamed wolves within 16 blocks gain Strength I"),
+    'bond_res': ("Wolf Bond: Resistance", "Ваши приручённые волки в 16 блоках получают Сопротивление I", "Your tamed wolves within 16 blocks gain Resistance I"),
+    'bond_spe': ("Wolf Bond: Speed", "Ваши приручённые волки в 16 блоках получают Скорость I", "Your tamed wolves within 16 blocks gain Speed I"),
+}
 
 # 9.2 Hexer — ослабление врагов вокруг цели
 oid = 'supporter_hexer'
@@ -982,7 +1161,7 @@ put_branch(oid, 'minecraft:golden_apple', 55, 'Abjurer',
            'Абджурер: клавиша включает лечебный режим — союзники в 6 блоках каждые 3 секунды получают Регенерацию I на 3 секунды, но вы не наносите урона. Повторное нажатие выключает режим.',
            'Supporter Abjurer: the key toggles healing mode — allies within 6 blocks gain Regeneration I for 3 seconds every 3 seconds, but you deal no damage. Press again to switch it off.',
            {'abjurer_mode': toggle(oid, 'abjurer_mode', key=KEY["key"]),
-            'abjurer_mend': aura('execute as @a[distance=..6] run effect give @s minecraft:regeneration 6 0 true', 60, **{"condition": active(MODE)}),
+            'abjurer_mend': ally_aura('effect give @s minecraft:regeneration 6 0 true', 60, 6, **{"condition": active(MODE)}),
             'abjurer_peace': dealt(mod(-1.0, name='Abjurer'), **{"condition": active(MODE)})},
            {'abjurer_mode': ('Healing Mode', 'Клавиша: лечебный режим включён или выключен.', 'Key: healing mode on or off.'),
             'abjurer_mend': ("Abjurer's Ward", 'В лечебном режиме союзники в 6 блоках получают Регенерацию I на 3 секунды каждые 3 секунды.',
@@ -997,7 +1176,7 @@ put_branch(oid, 'minecraft:gold_ingot', 56, 'Artificer',
            'Supporter Artificer: the key marks the nearest ally within 8 blocks — for 15 seconds they carry a reserve of golden hearts (absorption). Cooldown 20 s.',
            {'artificer_mark': act('active_self', cooldown=400, hud_render={"should_render": False}, key=KEY,
                                   entity_action=act('and', actions=[
-                                      cmd('execute at @s run effect give @a[distance=0.1..8,sort=nearest,limit=1] minecraft:absorption 300 2 true'),
+                                      ally_action('effect give @s minecraft:absorption 300 2 true', 8, include_self=False, limit=1),
                                       act('play_sound', sound='minecraft:block.amethyst_block.chime', volume=0.8, pitch=1.6)]))},
            {'artificer_mark': ("Artificer's Mark", 'Клавиша: ближайший союзник в 8 блоках 15 секунд имеет запас золотых сердец. Перезарядка 20 секунд.',
                                'Key: the nearest ally within 8 blocks carries golden hearts for 15 seconds. Cooldown 20 seconds.')},
@@ -1020,7 +1199,7 @@ put_branch(oid, 'minecraft:bow', 58, 'Support Ranger',
            'Поддерживающий рейнджер: снаряды наносят +20 % урона; союзники в 6 блоках каждые 5 секунд получают Регенерацию I на 3 секунды.',
            'Support Ranger: projectiles deal +20% damage; allies within 6 blocks gain Regeneration I for 3 seconds every 5 seconds.',
            {'ranger_shot': dealt(mod(0.20, name='Support Ranger'), damage_condition=PROJ),
-            'ranger_aura': aura('execute as @a[distance=..6] run effect give @s minecraft:regeneration 6 0 true', 100)},
+            'ranger_aura': ally_aura('effect give @s minecraft:regeneration 6 0 true', 100, 6)},
            {'ranger_shot': ("Ranger's Shot", 'Снаряды наносят +20 % урона.', 'Projectiles deal +20% damage.'),
             'ranger_aura': ("Ranger's Comfort", 'Союзники в 6 блоках каждые 5 секунд получают Регенерацию I на 3 секунды.',
                             'Allies within 6 blocks gain Regeneration I for 3 seconds every 5 seconds.')},
@@ -1052,8 +1231,8 @@ put_branch(oid, 'minecraft:book', 60, 'Geek',
            'Ботаник: −15 % к максимуму здоровья, но каждый ваш удар даёт союзникам в 6 блоках Силу I на 3 секунды.',
            'Specialist Geek: −15% max health, but each of your hits grants allies within 6 blocks Strength I for 3 seconds.',
            {'geek_frail': attrs(('generic.max_health', MUL, -0.15, 'Geek')),
-            'geek_inspire': on_hit(act('actor_action', action=cmd(
-                'execute at @s run effect give @a[distance=0.1..6] minecraft:strength 6 0 true')))},
+            'geek_inspire': on_hit(act('actor_action', action=ally_action(
+                'effect give @s minecraft:strength 6 0 true', 6, include_self=False)))},
            {'geek_frail': ("Geek's Frame", 'Сидячая учёба: −15 % к максимуму здоровья.', 'All that studying: −15% max health.'),
             'geek_inspire': ("Geek's Insight", 'Каждый ваш удар даёт союзникам в 6 блоках Силу I на 3 секунды.',
                              'Each of your hits grants allies within 6 blocks Strength I for 3 seconds.')},
@@ -1182,15 +1361,18 @@ put_race('reproba', 'minecraft:coal', 64, 1, 'Reproba',
          {'status': ('Hardened', 'Вы получаете на 10 % меньше урона.', 'You take 10% less damage.'),
           'endure': ('Endurance', 'Лечение на вас действует на 10 % сильнее.', 'Healing on you is 10% stronger.')})
 
-# Cerberus — трёхглавый пёс, Elder: быстрые атаки, сопротивление дальнему урону, иммунитет к огню
+# Cerberus — трёхглавый пёс, Elder: быстрые атаки, сопротивление дальнему урону, иммунитет к огню;
+# цена −10 % к максимуму здоровья — решение владельца 31.12 (до этого у расы были только плюсы)
 put_race('cerberus', 'minecraft:nether_brick', 65, 2, 'Cerberus',
-         'Церберы: раса трёхглавых псов — +15 % скорости атаки, +15 % сопротивления дальнему урону, иммунитет к огню.',
-         'Cerberus: a race of three-headed hounds — +15% attack speed, +15% resistance to ranged damage, fire immunity.',
+         'Церберы: раса трёхглавых псов — +15 % скорости атаки, +15 % сопротивления дальнему урону, иммунитет к огню. Цена: −10 % к максимуму здоровья.',
+         'Cerberus: a race of three-headed hounds — +15% attack speed, +15% resistance to ranged damage, fire immunity. Cost: −10% max health.',
          {'status': act('attribute', modifiers=[
              {"attribute": "generic.attack_speed", "operation": "multiply_total", "value": 0.15, "name": "Cerberus"},
-             {"attribute": "puffish_attributes:ranged_resistance", "operation": "multiply_base", "value": 0.15, "name": "Cerberus"}]),
+             {"attribute": "puffish_attributes:ranged_resistance", "operation": "multiply_base", "value": 0.15, "name": "Cerberus"},
+             {"attribute": "generic.max_health", "operation": "multiply_total", "value": -0.10, "name": "Cerberus"}]),
           'hellhound': act('fire_immunity')},
-         {'status': ('Three Heads', '+15 % скорости атаки и +15 % сопротивления дальнему урону.', '+15% attack speed and +15% resistance to ranged damage.'),
+         {'status': ('Three Heads', '+15 % скорости атаки и +15 % сопротивления дальнему урону; цена — −10 % к максимуму здоровья.',
+                     '+15% attack speed and +15% resistance to ranged damage; the price is −10% max health.'),
           'hellhound': ('Hellhound', 'Вы не получаете урона от огня и лавы.', 'You take no fire or lava damage.')})
 
 # Nine-Tailed Vulpo — девятихвостая лисица, Elder: Arts-урон усиливает её дальние атаки, но ближний бой слабее
@@ -1247,19 +1429,29 @@ for _oid, _info in GUARD_LANGS.items():
 cats = []
 for cat, (main, side_a, side_b) in TREES.items():
     base = f'data/{NS}/puffish_skills/categories/{cat}/'
-    # в эталоне главная линия — melee_damage, боковые — sprinting_speed и health_low
+    # в эталоне главная линия — melee_damage, боковые — sprinting_speed и health_low. Колонка может быть списком
+    # определений (SM_TRAINING у Призывателя): тогда узлы этой линии получают их слева направо — своя линия прокачки
     remap = {'melee_damage': main, 'sprinting_speed': side_a, 'health_low': side_b}
+    own = {}
+    for ref, col in remap.items():
+        if isinstance(col, (list, tuple)):
+            line = sorted((k for k, v in tpl['skills'].items() if v['definition'] == ref), key=lambda k: tpl['skills'][k]['x'])
+            assert len(line) == len(col), f'{cat}: линия {ref} — {len(line)} узлов, определений {len(col)}'
+            own.update(zip(line, col))
     put(base + 'category.json', {
         "title": {"translate": f"profession.{NS}.{cat}"},
         "icon": {"type": "item", "data": {"item": ICONS[cat]}},
         "background": "textures/gui/advancements/backgrounds/stone.png",
         "unlocked_by_default": False
     })
-    put(base + 'skills.json', {k: {**v, "definition": remap[v["definition"]]} for k, v in tpl['skills'].items()})
+    put(base + 'skills.json', {k: {**v, "definition": own[k] if k in own else remap[v["definition"]]}
+                               for k, v in tpl['skills'].items()})
     put(base + 'connections.json', tpl['connections'])
     used = {}
-    for name in (main, side_a, side_b):
-        used[name] = json.loads(json.dumps(defs_ref[name]))
+    for col in (main, side_a, side_b):
+        for name in (col if isinstance(col, (list, tuple)) else (col,)):
+            src = SM_NODES if name in SM_NODES else defs_ref
+            used[name] = json.loads(json.dumps(src[name]))
     # в эталоне у sprinting_speed_low подпись «+5%», а награда +3% — подписываем по награде
     if 'sprinting_speed_low' in used:
         used['sprinting_speed_low']['title'] = {"translate": "skill.sprinting_speed_low"}
@@ -1368,6 +1560,36 @@ for _rid, _info in RACE_LANGS.items():
         RU[f'power.{NS}.{_rid}/{_pname}.name'] = EN[f'power.{NS}.{_rid}/{_pname}.name'] = _title
         RU[f'power.{NS}.{_rid}/{_pname}.description'] = _ru
         EN[f'power.{NS}.{_rid}/{_pname}.description'] = _en
+# общее: сила «отметить союзника» (есть у каждого подкласса), сообщения списка (tellraw с translate), узлы дрессировки
+# Призывателя и его скрытые силы
+_ALLY = f'power.{NS}.ally/mark'   # ключ перевода силы с путём из двух частей: power.<ns>.ally/mark.name
+RU.update({
+    _ALLY + '.name': 'Mark Ally',
+    _ALLY + '.description': f'Крадучись, кликните пустой рукой по игроку — он попадёт в список союзников (до {ALLY_SLOTS}). '
+                            'Повторный клик убирает из списка. Лечение и баффы ваших сил действуют только на вас и ваших союзников.',
+    'mmcustom.ally.added': '%s добавлен в список союзников',
+    'mmcustom.ally.removed': '%s убран из списка союзников',
+    'mmcustom.ally.added_by': '%s внёс вас в список своих союзников',
+    'mmcustom.ally.removed_by': '%s убрал вас из списка своих союзников',
+    'mmcustom.ally.full': f'Список союзников полон ({ALLY_SLOTS}) — сначала уберите кого-нибудь',
+})
+EN.update({
+    _ALLY + '.name': 'Mark Ally',
+    _ALLY + '.description': f'Sneak and right-click a player with an empty hand to add them to your ally list (up to {ALLY_SLOTS}). '
+                             'Click again to remove. Healing and buffs from your powers affect only you and your allies.',
+    'mmcustom.ally.added': '%s added to your ally list',
+    'mmcustom.ally.removed': '%s removed from your ally list',
+    'mmcustom.ally.added_by': '%s added you to their ally list',
+    'mmcustom.ally.removed_by': '%s removed you from their ally list',
+    'mmcustom.ally.full': f'Your ally list is full ({ALLY_SLOTS}) — remove someone first',
+})
+for _k, (_title, _ru, _en) in SM_NODE_LANG.items():
+    RU[f'skill.{NS}.{_k}'] = f'{_title}: {_ru}'
+    EN[f'skill.{NS}.{_k}'] = f'{_title}: {_en}'
+    _pk = f'power.{NS}.summoner_tr/{_k}'
+    RU[_pk + '.name'] = EN[_pk + '.name'] = _title
+    RU[_pk + '.description'] = f'Узел дрессировки: {_ru}.'
+    EN[_pk + '.description'] = f'Training node: {_en}.'
 put(f'assets/{NS}/lang/ru_ru.json', RU)
 put(f'assets/{NS}/lang/en_us.json', EN)
 
@@ -1401,6 +1623,15 @@ def self_check():
                 problems.append(f'{cat}: нет {part}.json')
         if not langs['ru_ru'].get(f'profession.{NS}.{cat}'):
             problems.append(f'ru_ru: нет перевода profession.{NS}.{cat}')
+        # у каждого узла есть определение (своя линия прокачки — как SM_TRAINING у Призывателя — должна быть целиком в definitions.json)
+        _skills = json.loads(files[f'data/{NS}/puffish_skills/categories/{cat}/skills.json'])
+        _defs = json.loads(files[f'data/{NS}/puffish_skills/categories/{cat}/definitions.json'])
+        for _nid, _v in _skills.items():
+            if _v['definition'] not in _defs:
+                problems.append(f'{cat}: узел {_nid} — определение {_v["definition"]} нет в definitions.json')
+            for lang, _d in langs.items():
+                if not _d.get(f'skill.{NS}.{_v["definition"]}', _defs.get(_v["definition"], {}).get("title")):
+                    problems.append(f'{lang}: нет перевода skill.{NS}.{_v["definition"]}')
     # иконки веток: у каждой ветки своя текстура и модель, и наоборот — каждая текстура относится к существующей ветке
     branches = set(GUARD_LANGS) | {name[len(f'data/{NS}/origins/'):-len('.json')] for name in files
                                    if name.startswith(f'data/{NS}/origins/') and name.endswith('.json')}
@@ -1428,6 +1659,25 @@ def self_check():
                 for wanted in (f'{maxhp} {hp_word}', dmg_word, f'{life} {life_word}'):
                     if wanted not in desc:
                         problems.append(f'{fn}: в описании {lang_code} {key} нет «{wanted}» — расходится с функцией {fn}_wolf')
+    # союзники (31.12): ни одна сила не действует на «всех игроков рядом» — селектор @a[distance…] в силах допустим только
+    # перед ally_check (тогда действие идёт лишь по отмеченным союзникам)
+    for name, text in files.items():
+        if not (name.startswith(f'data/{NS}/powers/') and name.endswith('.json')):
+            continue
+        for m in re.finditer(r'@a\[distance=[^\]]*\](.{0,60})', text):
+            if 'run function mmcustom:ally_check' not in m.group(1):
+                problems.append(f'{name}: {m.group(0)[:48]}… — прямое обращение к игрокам рядом; нужно ally_action / ally_aura')
+    # предел Формовщика и максимум дрессировки — в описаниях
+    _ru, _en = langs['ru_ru'], langs['en_us']
+    for _wanted in (f'не больше {SHAPER_MAX} волков',):
+        for _key in (f'origin.{NS}.caster_shaper.description', f'power.{NS}.caster_shaper/shaper_summon.description'):
+            if _wanted not in _ru.get(_key, ''):
+                problems.append(f'в описании {_key} нет «{_wanted}»')
+    if f'At most {SHAPER_MAX} wolves' not in _en.get(f'origin.{NS}.caster_shaper.description', ''):
+        problems.append('в en_us описании Формовщика нет предела волков')
+    for _wanted in (f'{SM_MAX[0]} здоровья', f'урона {SM_MAX[1]}', f'{SM_MAX[2]} секунд'):
+        if _wanted not in _ru.get(f'origin.{NS}.supporter_summoner.description', ''):
+            problems.append(f'в описании Призывателя нет «{_wanted}» — максимума дрессировки')
     if problems:
         raise SystemExit('самопроверка не прошла:\n  ' + '\n  '.join(problems))
     # JSON сил — по индексу реальных кодеков (tools/codec_index.json): неизвестный тип, незнакомое или отсутствующее
