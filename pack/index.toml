@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "e17ef3998d716a5ad4078edc2e0b68100434b46e28919ef30be0df2750171b5f"
+hash = "55ff059b4f77da631aaa20e5aad19e2f18d013e870180e7cab7cbea1c11a3707"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6236,6 +6236,14 @@ file = "kubejs/startup_scripts/space_rockets_list.js"
 hash = "56a5eae4fbd7007e550db9c67b4b9d41a480b57a32300c9a97e89ee3c32cb368"
 
 [[files]]
+file = "mods/.mimosa/hook-state/sess_d8b036ea-1c58-41a3-8405-20ef741c621b.json"
+hash = "d5eb1baafc93de5ed47dc65b23ed80b3f36e6789aed5a5e27e0005db468dd5ad"
+
+[[files]]
+file = "mods/.mimosa/hook-status/sess_d8b036ea-1c58-41a3-8405-20ef741c621b-f41e72a0cc.json"
+hash = "4060d23cd2d62172bc6b0e6d5c847c3ef10571d3de73b02d8efc3dda797ff8d3"
+
+[[files]]
 file = "mods/ArPhEx-6.0.4-beta-forge-1.20.1.jar"
 hash = "7fb5bdaa114e8283f66eceba52e35bb40317345689f26795a4a2707a388b26a3"
 
@@ -7284,12 +7292,12 @@ hash = "f45f1b57f27105a1429c5bff712449509aefacfdbfe83da8597f3f4170e307f6"
 metafile = true
 
 [[files]]
-file = "mods/mm-compat-0.5.25.jar"
-hash = "c38dd8e4b0eee2f3b0691121985e835b9d0fd6d9bcb85e99ea669871b50273a7"
+file = "mods/mm-compat-0.5.26.jar"
+hash = "662a3b22b5bd8ad252c2931656cb56c92031c4f3c4470a475149ba0f3682c80a"
 
 [[files]]
-file = "mods/mm-origins-custom-1.0.3.jar"
-hash = "ed6b862c3a3028ab9d7a1db6bf8fcc89dcb56ae292543711b29881f58fa35dfa"
+file = "mods/mm-origins-custom-1.1.0.jar"
+hash = "00e430d6d6de27e7ef4a14d9096b3c6da7af617b0fb3d94bcf77b9aeb9b6335e"
 
 [[files]]
 file = "mods/mm-perf-0.3.9-client.jar"

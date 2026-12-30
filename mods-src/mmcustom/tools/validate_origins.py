@@ -38,8 +38,9 @@ ENUM_VALUES = {
     'enumValue:Shape': {'cube', 'chebyshev', 'euclidean', 'manhattan', 'sphere', 'star'},
     'MODIFIER_OPERATION': {'addition', 'multiply_base', 'multiply_total'},  # ванильные имена — только у модификаторов АТРИБУТОВ
 }
-# звуки, которых нет в 1.20.1 (поймано на стенде 30.12) — отдельного реестра у нас нет, проверяем по списку
-BAD_SOUNDS = {'minecraft:entity.wolf_howl'}
+# звуки, которых нет в 1.20.1 (поймано на стенде 30.12): запасная проверка на случай индекса без списка SoundEvents;
+# имена звуков пишутся через точку (entity.wolf.howl), с подчёркиванием их нет
+BAD_SOUNDS = {'minecraft:entity.wolf_howl', 'minecraft:entity.wolf_growl'}
 ATOM_SCALARS = re.compile(r'^(POSITIVE_)?(NON_NEGATIVE_)?(INT|FLOAT|DOUBLE)$|^(BOOL|BOOLEAN|STRING|IDENTIFIER|PowerReference|'
                           r'Attribute|RESOURCE_OPERATION|COMPARISON|SIDE|ENCHANTMENT|ENTITY_TYPE|DIMENSION|ENTITY_GROUP|'
                           r'SOUND_EVENT|registryKey|Fluid|BLOCK|ITEM|MODIFIER_OPERATION)$')
@@ -80,6 +81,7 @@ class Index:
         with open(path, encoding='utf-8') as f:
             data = json.load(f)
         self.types, self.records = data['types'], data['records']
+        self.sounds = set(data.get('sounds') or ())
 
     def type_form(self, tid, registry):
         """Форма типа «ns:path» в данном реестре → (форма, замечание). Форма: словарь полей, {} (полей нет),
@@ -200,8 +202,10 @@ class Validator:
         self.check_object(where, value, MODIFIER_KEYS)
 
     def check_scalar(self, where, value, name):
-        if name == 'SOUND_EVENT' and value in BAD_SOUNDS:
-            self.errors.append(f'{where}: звука «{value}» нет в 1.20.1')
+        if name == 'SOUND_EVENT':
+            # звуки модов не проверить; ванильные — по списку SoundEvents из индекса (--sounds), без него — только чёрный список
+            if value in BAD_SOUNDS or (self.index.sounds and value.startswith('minecraft:') and value[10:] not in self.index.sounds):
+                self.errors.append(f'{where}: звука «{value}» нет в 1.20.1 (сверено по SoundEvents)')
             return
         if name in ENUM_VALUES:  # перечисление: только известные имена (иначе сила не загрузится целиком)
             if value not in ENUM_VALUES[name]:

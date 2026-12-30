@@ -818,16 +818,34 @@ put_branch(oid, 'minecraft:zombie_head', 46, 'Shaper Caster',
            {'shaper_summon': ('Reshape', 'Враг, убитый вами, перерождается союзным волком Summon на 30 секунд: 40 здоровья, урон 8, ходит за вами.',
                               'An enemy you slay is reshaped into an allied wolf named Summon for 30 seconds: 40 health, 8 damage, follows you.')},
            ('melee_damage', 'healing', 'health_low'), C)
-put_text(f'data/{NS}/functions/shaper_summon.mcfunction', '\n'.join([
-    '# выполняется от имени Формовщика в точке гибели врага',
-    'summon minecraft:wolf ~ ~ ~ {CustomName:\'"Summon"\',CustomNameVisible:1b,Sits:0b,PersistenceRequired:1b,Tags:["mm_summon"],'
-    'Health:40f,Attributes:[{Name:"generic.max_health",Base:40},{Name:"generic.attack_damage",Base:8}]}',
-    'data modify entity @e[tag=mm_summon,distance=..3,sort=nearest,limit=1] Owner set from entity @s UUID',
-]) + '\n')
 put_text(f'data/{NS}/functions/summon_tick.mcfunction', '\n'.join([
     'scoreboard players add @s mm_sum 1',
     'execute if score @s mm_sum matches 600.. run kill @s',
 ]) + '\n')
+
+# ---------- призыви-волки «Summon» (Формовщик, Призыватель) ----------
+# Ванилла при назначении владельца делает волка приручённым и перечитывает его NBT: TamableAnimal.readAdditionalSaveData →
+# Wolf.setTame(true) → максимум здоровья 20 (и текущее = 20), урон 4 — всё заданное в summon (Health, Attributes)
+# перетирается (поймано на стенде 30.12: у призыва было 20/4 вместо 40/8). Поэтому владелец и характеристики задаёт
+# отдельная функция от имени самого волка: attribute после владельца (команда не перечитывает NBT), здоровье — мгновенным
+# лечением (4 << усилитель: 3 → +32, хватает для 40; 4 → +64 для 60). Берётся ближайший волк БЕЗ владельца — чужой призыв
+# не перекладывается. Отрицательный старт счётчика mm_sum удлиняет жизнь (смерть на 600-м тике: 0 → 30 с, -600 → 60 с).
+SELECT_UNOWNED_SUMMON = ('execute as @e[tag=mm_summon,distance=..3,nbt=!{{Owner:[I;0,0,0,0]}},sort=nearest,limit=1] '
+                         'run function mmcustom:{fn}')
+SUMMON_STATS = '\n'.join([
+    '# выполняется от имени только что вызванного волка Summon (точка исполнения — его хозяин)',
+    'data modify entity @s Owner set from entity @e[type=minecraft:player,distance=..3,sort=nearest,limit=1] UUID',
+    'attribute @s minecraft:generic.max_health base set {maxhp}',
+    'attribute @s minecraft:generic.attack_damage base set {dmg}',
+    'effect give @s minecraft:instant_health 1 {amp} true',
+    'scoreboard players set @s mm_sum {start_tick}',
+]) + '\n'
+put_text(f'data/{NS}/functions/shaper_summon.mcfunction', '\n'.join([
+    '# выполняется от имени Формовщика в точке гибели врага',
+    'summon minecraft:wolf ~ ~ ~ {CustomName:\'"Summon"\',CustomNameVisible:1b,Sitting:0b,PersistenceRequired:1b,Tags:["mm_summon"]}',
+    SELECT_UNOWNED_SUMMON.format(fn='shaper_wolf'),
+]) + '\n')
+put_text(f'data/{NS}/functions/shaper_wolf.mcfunction', SUMMON_STATS.format(maxhp=40, dmg=8, amp=3, start_tick=0))
 put(f'data/{NS}/tags/entity_types/flying.json', {"replace": False, "values": [
     'minecraft:bee', 'minecraft:parrot', 'minecraft:bat', 'minecraft:blaze', 'minecraft:ghast', 'minecraft:phantom',
     'minecraft:vex', 'minecraft:allay', 'minecraft:ender_dragon', 'minecraft:wither']})
@@ -929,7 +947,7 @@ put_branch(oid, 'minecraft:bone', 53, 'Summoner',
            {'summoner_call': act('active_self', cooldown=1200, hud_render={"should_render": False}, key=KEY,
                                  entity_action=act('and', actions=[
                                      cmd('function mmcustom:summoner_call'),
-                                     act('play_sound', sound='minecraft:entity.wolf_growl', volume=0.8, pitch=1.2)])),  # wolf_howl в 1.20.1 нет
+                                     act('play_sound', sound='minecraft:entity.wolf.howl', volume=0.8, pitch=1.2)])),  # имена звуков — через точку: entity.wolf.howl ( wolf_howl и wolf_growl сила не грузится — стенд 30.12)
             'summoner_aura': act('action_over_time', interval=80, entity_action=act('and', actions=[
                 cmd('execute as @e[tag=mm_summon,distance=..10] run effect give @s minecraft:strength 8 0 true'),
                 cmd('execute as @e[tag=mm_summon,distance=..10] run effect give @s minecraft:resistance 8 0 true')]))},
@@ -939,10 +957,11 @@ put_branch(oid, 'minecraft:bone', 53, 'Summoner',
            ('healing', 'health_low', 'resistance'), P)
 put_text(f'data/{NS}/functions/summoner_call.mcfunction', '\n'.join([
     '# выполняется от имени Призывателя',
-    'summon minecraft:wolf ^ ^ ^1 {CustomName:\'"Summon"\',CustomNameVisible:1b,Sits:0b,PersistenceRequired:1b,Tags:["mm_summon"],'
-    'Health:60f,Attributes:[{Name:"generic.max_health",Base:60},{Name:"generic.attack_damage",Base:10}]}',
-    'data modify entity @e[tag=mm_summon,distance=..3,sort=nearest,limit=1] Owner set from entity @s UUID',
+    'summon minecraft:wolf ^ ^ ^1 {CustomName:\'"Summon"\',CustomNameVisible:1b,Sitting:0b,PersistenceRequired:1b,Tags:["mm_summon"]}',
+    SELECT_UNOWNED_SUMMON.format(fn='summoner_wolf'),
 ]) + '\n')
+put_text(f'data/{NS}/functions/summoner_wolf.mcfunction',
+         SUMMON_STATS.format(maxhp=60, dmg=10, amp=4, start_tick=-600))  # -600: умрёт на 1200-м тике (60 с), а не на 600-м
 
 # 9.2 Hexer — ослабление врагов вокруг цели
 oid = 'supporter_hexer'
@@ -1396,6 +1415,19 @@ def self_check():
         for n, line in enumerate(text.split('\n'), 1):
             if re.search(r'storage\s+[\w.-]+:[\w./-]*\.', line):
                 problems.append(f'{name}:{n}: путь к storage — после id (data modify storage mmcustom:state key …)')
+    # призыви: числа в описаниях = числа в функциях (стенд 30.12: в описании было 40 здоровья / 60 с, по факту 20 / 30 с)
+    for fn, oid, pid in (('shaper', 'caster_shaper', 'shaper_summon'), ('summoner', 'supporter_summoner', 'summoner_call')):
+        text = files[f'data/{NS}/functions/{fn}_wolf.mcfunction']
+        maxhp = int(re.search(r'max_health base set (\d+)', text)[1])
+        dmg = int(re.search(r'attack_damage base set (\d+)', text)[1])
+        life = (600 - int(re.search(r'mm_sum (-?\d+)', text)[1])) // 20
+        for lang_code, hp_word, dmg_word, life_word in (('ru_ru', 'здоровья', f'урон {dmg}', 'секунд'), ('en_us', 'health', f'{dmg} damage', 'seconds')):
+            lang = json.loads(files[f'assets/{NS}/lang/{lang_code}.json'])
+            for key in (f'origin.mmcustom.{oid}.description', f'power.mmcustom.{oid}/{pid}.description'):
+                desc = lang.get(key, '')
+                for wanted in (f'{maxhp} {hp_word}', dmg_word, f'{life} {life_word}'):
+                    if wanted not in desc:
+                        problems.append(f'{fn}: в описании {lang_code} {key} нет «{wanted}» — расходится с функцией {fn}_wolf')
     if problems:
         raise SystemExit('самопроверка не прошла:\n  ' + '\n  '.join(problems))
     # JSON сил — по индексу реальных кодеков (tools/codec_index.json): неизвестный тип, незнакомое или отсутствующее

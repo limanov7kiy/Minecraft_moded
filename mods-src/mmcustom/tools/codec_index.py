@@ -13,6 +13,8 @@
 Запуск: в рабочую папку WORK положить jar-ы (origins-forge-…-all.jar, puffish_skills_origins-….jar и т. п.),
 вложенные (apoli, calio) из META-INF/jarjar извлекутся сами; нужен JDK 17+ (javap в PATH или в ~/.gradle/jdks).
   python -I codec_index.py
+  python -I codec_index.py --sounds <jar сервера Minecraft>   → добавить в индекс звуки ванили (SoundEvents)
+
 """
 import glob
 import json
@@ -28,6 +30,7 @@ WORK = Path('D:/mm-scratch/codec')
 OUT = HERE / 'codec_index.json'
 TRACE = False
 SAFE_ARG = re.compile(r'^[A-Za-z0-9_/$.:+;\\ -]+$')
+SOUND_ID = re.compile(r'^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$')
 
 CODEC_DESCRIPTORS = (
     'Lcom/mojang/serialization/Codec;', 'Lcom/mojang/serialization/MapCodec;',
@@ -988,6 +991,14 @@ def main():
             for axis in 'xyz':
                 bcc[field_name].setdefault('offset_' + axis, {'req': False, 'scalar': 'DOUBLE'})
     index = {'source': [p.name for p in all_jars], 'types': types, 'records': records, 'registries': registries}
+    if OUT.exists():  # звуки ванили (--sounds) в индекс добавляются отдельно — при пересборке не теряем
+        try:
+            old = json.loads(OUT.read_text(encoding='utf-8'))
+            for key in ('sounds', 'sounds_source'):
+                if old.get(key):
+                    index[key] = old[key]
+        except (ValueError, OSError):
+            pass
     OUT.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')  # LF: файл в репозитории
     empty = sorted('%s@%s' % (t, e['reg']) for t, per in types.items() for e in per if not e['form'])
     print('типов: %d (регистраций %d), классов конфигураций: %d, классов-реестров: %d'
@@ -999,9 +1010,48 @@ def main():
         print('  ' + ', '.join(nokeys[:90]))
 
 
+def vanilla_sounds(jar_path):
+    """Имена звуков, зарегистрированных ванилью, — строковые константы класса SoundEvents (его же читает игра при /reload:
+    звук, которого там нет, Apoli не загрузит — «will only be partially loaded», поймано на стенде 30.12: entity.wolf_growl).
+    Пул констант читается прямо из .class, без javap: тег 1 — Utf8."""
+    import struct
+    with zipfile.ZipFile(jar_path) as z:
+        data = z.read('net/minecraft/sounds/SoundEvents.class')
+    count = struct.unpack_from('>H', data, 8)[0]
+    i, slot, found = 10, 1, set()
+    while slot < count:
+        tag = data[i]
+        if tag == 1:
+            size = struct.unpack_from('>H', data, i + 1)[0]
+            text = data[i + 3:i + 3 + size].decode('utf-8', 'replace')
+            if SOUND_ID.match(text):
+                found.add(text)
+            i += 3 + size
+        else:
+            i += {3: 5, 4: 5, 5: 9, 6: 9, 7: 3, 8: 3, 9: 5, 10: 5, 11: 5, 12: 5, 14: 5, 15: 4, 16: 3, 17: 5, 18: 5, 19: 3, 20: 3}[tag]
+        slot += 2 if tag in (5, 6) else 1
+    return found
+
+
+def add_sounds(jar_path):
+    """--sounds <jar сервера Minecraft>: добавить в готовый индекс список звуков ванили (для validate_origins.py)."""
+    sounds = vanilla_sounds(jar_path)
+    if not sounds:
+        raise SystemExit('в %s нет net/minecraft/sounds/SoundEvents.class' % jar_path)
+    index = json.loads(OUT.read_text(encoding='utf-8'))
+    index['sounds'] = sorted(sounds)
+    index['sounds_source'] = Path(jar_path).name
+    OUT.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
+    print('звуков ванили: %d (из %s); примеры: %s' % (len(sounds), index['sounds_source'],
+          ', '.join(s for s in sorted(sounds) if s.startswith('entity.wolf.'))))
+
+
 if __name__ == '__main__':
     import sys
-    if len(sys.argv) > 1:  # аргументов нет — только пересборка индекса; описание по --help
+    if len(sys.argv) == 3 and sys.argv[1] == '--sounds' and SAFE_ARG.match(sys.argv[2]):
+        add_sounds(sys.argv[2])
+    elif len(sys.argv) > 1:  # аргументов нет — только пересборка индекса; описание по --help
         print(__doc__)
         sys.exit(0 if '--help' in sys.argv else 2)
-    main()
+    else:
+        main()

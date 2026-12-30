@@ -81,8 +81,12 @@
     блокирующая догрузка чанков на главном потоке у Serene Seasons Plus, Falling Tree и Weather2 — тик до 54 с при входе в новое место;
     Lost Cities `City.isCityCenter` без new Random на каждый вызов — генерация +47–56 %, поток 67;
     падение сервера «Chunk not there when requested» от мегаструктур Torches Become Sunlight у края загруженной области, поток 76;
-    гонка Aether в `commonSetup` (регистрация в ванильный реестр вне главного потока → «Mod loading error»), поток 76).
+    гонка Aether в `commonSetup` (регистрация в ванильный реестр вне главного потока → «Mod loading error»), поток 76;
+    обрезка шаблонов-фич MCreator (The Shade, ConRad's Scary Spiders) за границей зоны записи генерации 3×3 — тысячи
+    «Detected setBlock in a far chunk» и недостроенные тоннели/гнёзда, `McreatorTemplateFitMixin` + `TemplateFit`, 30.12).
     Ad Astra в зависимостях — по Modrinth version id Forge-сборки (номер версии у Forge и Fabric одинаковый).
+    Сборка: `JAVA_HOME=<JDK 17> ./gradlew build` (в PATH Java 8 — без JAVA_HOME плагин не применяется), jar — `build/libs/mm-compat-<версия>.jar`;
+    версия — `mod_version` в `gradle.properties`; исходники Minecraft с маппингами для сверки имён — `build/moddev/artifacts/forge-*-sources.jar`.
   - `mods-src/mm-autoupdate` — серверный мод автообновления сборки с GitHub (side=server, свой `.pw.toml` с url на raw GitHub,
     jar в `.packwizignore`): источник — ветка `claude/autoupdate-stable` (двигает координатор fast-forward на проверенные сборки), окно `update_window` с 0.5.0 по умолчанию пусто (обновление при каждом перезапуске); на старте сервера (mode=on_start, по умолчанию; после обновления выход с кодом 0) или при остановке (on_stop) запускает packwiz-installer-bootstrap; с 0.5.0 пустой сервер при новой сборке сам перезапускается (idle_restart, в любое время, выход 0); `docs/hosting.md`, «Автообновление сервера с git».
     Версии/sha256 packwiz-installer зашиты в `Updater.java` — их же читает `export-pack.sh`.
