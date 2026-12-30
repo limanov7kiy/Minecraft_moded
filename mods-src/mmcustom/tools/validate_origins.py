@@ -30,12 +30,16 @@ MODIFIER_KEYS = {  # ModifierData + ключ диспетчеризации; att
 INT_SCALARS = re.compile(r'^(POSITIVE_)?(NON_NEGATIVE_)?INT$')
 FLOAT_SCALARS = re.compile(r'^(POSITIVE_)?(NON_NEGATIVE_)?(FLOAT|DOUBLE)$')
 OBJECT_SCALARS = {'NBT', 'ITEM_STACK', 'DAMAGE_SOURCE_DESCRIPTION'}  # скаляры, значением которых бывает JSON-объект
+SINGLE_OR_LIST = {'ENTITY_TYPE', 'ENCHANTMENT', 'STATUS_EFFECT', 'ITEM', 'BLOCK', 'Fluid', 'EQUIPMENT_SLOT'}
 # перечисления (значения из байткода Apoli: ResourceOperation, Comparison, Shape) — имя не из списка игра не читает
 ENUM_VALUES = {
     'RESOURCE_OPERATION': {'add', 'set'},
     'COMPARISON': {'==', '<', '>', '<=', '>=', '!='},
     'enumValue:Shape': {'cube', 'chebyshev', 'euclidean', 'manhattan', 'sphere', 'star'},
+    'MODIFIER_OPERATION': {'addition', 'multiply_base', 'multiply_total'},  # ванильные имена — только у модификаторов АТРИБУТОВ
 }
+# звуки, которых нет в 1.20.1 (поймано на стенде 30.12) — отдельного реестра у нас нет, проверяем по списку
+BAD_SOUNDS = {'minecraft:entity.wolf_howl'}
 ATOM_SCALARS = re.compile(r'^(POSITIVE_)?(NON_NEGATIVE_)?(INT|FLOAT|DOUBLE)$|^(BOOL|BOOLEAN|STRING|IDENTIFIER|PowerReference|'
                           r'Attribute|RESOURCE_OPERATION|COMPARISON|SIDE|ENCHANTMENT|ENTITY_TYPE|DIMENSION|ENTITY_GROUP|'
                           r'SOUND_EVENT|registryKey|Fluid|BLOCK|ITEM|MODIFIER_OPERATION)$')
@@ -197,9 +201,16 @@ class Validator:
         self.check_object(where, value, MODIFIER_KEYS)
 
     def check_scalar(self, where, value, name):
+        if name == 'SOUND_EVENT' and value in BAD_SOUNDS:
+            self.errors.append(f'{where}: звука «{value}» нет в 1.20.1')
+            return
         if name in ENUM_VALUES:  # перечисление: только известные имена (иначе сила не загрузится целиком)
             if value not in ENUM_VALUES[name]:
                 self.errors.append(f'{where}: «{value}» не входит в {name} ({", ".join(sorted(ENUM_VALUES[name]))})')
+            return
+        if name in SINGLE_OR_LIST and isinstance(value, list):  # Calio: идентификатор или список идентификаторов
+            for i, item in enumerate(value):
+                self.check_scalar(f'{where}[{i}]', item, name)
             return
         if name in OBJECT_SCALARS or not _atom(name):
             return  # объектные и незнакомые скаляры не проверяем

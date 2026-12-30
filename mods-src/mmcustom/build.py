@@ -19,12 +19,13 @@ action_on_hit ждёт bientity_action, а не entity_action)."""
 import importlib.util
 import json
 import os
+import re
 import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
-VERSION = '1.0.3'  # 1.0.2 в сборке с 2026.12.15-1; следующая порция (Guard) выйдет с этой версией
+VERSION = '1.1.0'  # 1.0.3 в сборке с 2026.12.29-1 (Vanguard, Guard); 1.1.0 — остальные шесть классов
 OUT = os.path.join(REPO, 'pack', 'mods', 'mm-origins-custom-%s.jar' % VERSION)
 NS = 'mmcustom'
 CHECK_ONLY = '--check' in sys.argv[1:]
@@ -55,7 +56,7 @@ license="MIT"
 modId="mmcustom"
 version="%s"
 displayName="MM Origins Custom"
-description="MM Origins Custom: собственные подклассы Arknights (Vanguard, Guard). Только данные."
+description="MM Origins Custom: собственные подклассы Arknights (все восемь классов). Только данные."
 authors="Minecraft_moded"
 [[dependencies.mmcustom]]
     modId="forge"
@@ -197,14 +198,22 @@ put(f'data/{NS}/powers/{oid}/strategist_tradeoff.json', {
 })
 
 # ---------- «резерв»: счётчик тиков с последнего нанесённого урона у каждого игрока ----------
-# mm_dmg — ванильная статистика урона (обновляется сама), mm_last — её прошлое значение, mm_res — тики без урона.
+# mm_dmg — ванильная статистика урона (обновляется сама), mm_last — её прошлое значение, mm_res — тики без урона,
+# mm_sum — возраст союзного призыва (Summon) в тиках. У каждой цели свой флаг в storage: так новая цель создаётся и в существующем мире.
 put_text(f'data/{NS}/functions/load.mcfunction', '\n'.join([
-    'execute unless data storage mmcustom:state init run scoreboard objectives add mm_dmg custom:damage_dealt',
-    'execute unless data storage mmcustom:state init run scoreboard objectives add mm_last dummy',
-    'execute unless data storage mmcustom:state init run scoreboard objectives add mm_res dummy',
-    'data merge storage mmcustom:state {init:1b}',
+    'execute unless data storage mmcustom:state mm_dmg run scoreboard objectives add mm_dmg custom:damage_dealt',
+    'execute unless data storage mmcustom:state mm_dmg run data modify storage mmcustom:state mm_dmg set value 1b',
+    'execute unless data storage mmcustom:state mm_last run scoreboard objectives add mm_last dummy',
+    'execute unless data storage mmcustom:state mm_last run data modify storage mmcustom:state mm_last set value 1b',
+    'execute unless data storage mmcustom:state mm_res run scoreboard objectives add mm_res dummy',
+    'execute unless data storage mmcustom:state mm_res run data modify storage mmcustom:state mm_res set value 1b',
+    'execute unless data storage mmcustom:state mm_sum run scoreboard objectives add mm_sum dummy',
+    'execute unless data storage mmcustom:state mm_sum run data modify storage mmcustom:state mm_sum set value 1b',
 ]) + '\n')
-put_text(f'data/{NS}/functions/tick.mcfunction', 'execute as @a run function mmcustom:reserve_tick\n')
+put_text(f'data/{NS}/functions/tick.mcfunction', '\n'.join([
+    'execute as @a run function mmcustom:reserve_tick',
+    'execute as @e[tag=mm_summon] run function mmcustom:summon_tick',
+]) + '\n')
 put_text(f'data/{NS}/functions/reserve_tick.mcfunction', '\n'.join([
     'scoreboard players add @s mm_res 1',
     'execute unless score @s mm_dmg = @s mm_dmg run return 0',
@@ -278,6 +287,78 @@ def put_branch(oid, icon, order, title, ru, en, powers, langs, tree, klass='arks
         put(f'data/{NS}/powers/{oid}/{name}.json', data)
     GUARD_TREES[oid] = tree
     GUARD_LANGS[oid] = {'icon': icon, 'title': title, 'ru': ru, 'en': en, 'powers': langs, 'class': klass}
+
+
+# ---------- общие конструкторы для остальных классов (Defender…Specialist) ----------
+KEY = {"key": "key.origins.primary_active"}                      # клавиша активной силы Origins (по умолчанию G)
+PROJ = {"type": A + "projectile"}                                 # урон от снаряда: стрела, болт, пуля
+FLYING = {"type": "apoli:or", "conditions": [                    # летающие: тег типов + полёт на элитрах
+    {"type": A + "in_tag", "tag": f'{NS}:flying'}, {"type": A + "fall_flying"}]}
+NOT_PLAYER_E = {"type": A + "entity_type", "entity_type": "minecraft:player", "inverted": True}   # условие сущности
+MUL = A + 'multiply_total_multiplicative'
+
+
+def mod(value, operation=MUL, resource=None, name=None):
+    """Модификатор {operation, value[, resource]}: с resource значение умножается на запас ресурса (Liberator, Hunter, Mystic)."""
+    m = {"operation": operation, "value": value}
+    m.update({"resource": resource} if resource else {})
+    m.update({"name": name} if name else {})
+    return m
+
+
+def attrs(*modifiers):
+    """Сила apoli:attribute. Операция — ванильная (addition / multiply_base / multiply_total): стенд 30.12 показал, что
+    apoli:*_multiplicative здесь не читается (в отличие от модификаторов урона/лечения)."""
+    vanilla = {MUL: 'multiply_total', A + 'multiply_base_multiplicative': 'multiply_base'}
+    return act('attribute', modifiers=[{"attribute": a, "operation": vanilla.get(o, o), "value": v, "name": n}
+                                       for a, o, v, n in modifiers])
+
+
+def cmd(command):
+    return act('execute_command', command=command)
+
+
+def aura(command, interval, **extra):
+    return act('action_over_time', interval=interval, entity_action=cmd(command), **extra)
+
+
+def proj_hit(bientity_action, **extra):
+    return act('action_on_hit', damage_condition=PROJ, bientity_action=bientity_action, **extra)
+
+
+def dealt(modifier, **extra):
+    return act('modify_damage_dealt', modifier=modifier, **extra)
+
+
+def taken(modifier, **extra):
+    return act('modify_damage_taken', modifier=modifier, **extra)
+
+
+def dist(cmp, value):
+    return {"type": A + "distance", "comparison": cmp, "compare_to": value}
+
+
+def active(pid, inverted=False):
+    c = {"type": A + "power_active", "power": pid}
+    c.update({"inverted": True} if inverted else {})
+    return c
+
+
+def toggle(oid, name, key=None):
+    return act('toggle', **({"key": key} if key else {}))
+
+
+def resource(oid, name, mx, start, bar=None, **extra):
+    kw = {"min": 0, "max": mx, "start_value": start, **extra}
+    if bar is not None:
+        kw["hud_render"] = {"should_render": True, "bar_index": bar, "sprite_location": BAR}
+    return act('resource', **kw)
+
+
+def mend(radius, limit=None):
+    """Команда-лечение союзников рядом (без себя: диапазон distance от 0.1)."""
+    sel = f'@a[distance=0.1..{radius},sort=nearest' + (f',limit={limit}' if limit else '') + ']'
+    return f'execute at @s run effect give {sel} minecraft:instant_health 1 0 true'
 
 
 # 4.1 Центурион — каждый удар ранит соседей вокруг (урон по площади), цена: −10 % скорости атаки
@@ -490,6 +571,528 @@ put_branch(oid, 'minecraft:emerald', 28, 'Mercenary',
                                    '(the lightning bar) drains twice as fast when sprinting and recovers twice as slowly. Cooldown 30 seconds.')},
            ('melee_damage', 'sprinting_speed_low', 'health_low'), granted=('contract_buff',))
 
+# ================= 5. DEFENDER (4) — klass arkskills:defender =================
+D = 'arkskills:defender'
+# 5.1 Guardian — аура лечения союзникам рядом; тоньше Protector (−10 % здоровья)
+oid = 'defender_guardian'
+put_branch(oid, 'minecraft:shield', 30, 'Guardian',
+           'Хранитель защиты: союзники в 6 блоках каждые 4 секунды получают Регенерацию I на 4 секунды. Цена: −10 % к максимуму здоровья.',
+           'Defender Guardian: allies within 6 blocks gain Regeneration I for 4 seconds every 4 seconds. Cost: −10% max health.',
+           {'guardian_aura': aura('execute as @a[distance=..6] run effect give @s minecraft:regeneration 8 0 true', 80),
+            'guardian_build': attrs(('generic.max_health', MUL, -0.10, 'Guardian build'))},
+           {'guardian_aura': ("Guardian's Aura", 'Союзники в 6 блоках каждые 4 секунды получают Регенерацию I на 4 секунды.',
+                              'Allies within 6 blocks gain Regeneration I for 4 seconds every 4 seconds.'),
+            'guardian_build': ("Guardian's Build", 'Лёгкое сложение: −10 % к максимуму здоровья.', 'A lighter frame: −10% max health.')},
+           ('melee_resistance', 'healing', 'health_low'), D)
+
+# 5.2 Juggernaut — танк с высоким уроном, который нельзя лечить (никакое лечение не работает)
+oid = 'defender_juggernaut'
+put_branch(oid, 'minecraft:netherite_chestplate', 31, 'Juggernaut',
+           'Джаггернаут: +30 % к максимуму здоровья и +20 % урона, но вас нельзя лечить — никакое лечение не действует.',
+           'Defender Juggernaut: +30% max health and +20% attack damage, but you cannot be healed — no healing works on you.',
+           {'juggernaut_body': attrs(('generic.max_health', MUL, 0.30, 'Juggernaut body'),
+                                     ('generic.attack_damage', MUL, 0.20, 'Juggernaut body')),
+            'juggernaut_unhealable': act('modify_healing', modifier=mod(-1.0, name='Juggernaut'))},
+           {'juggernaut_body': ("Juggernaut's Body", '+30 % к максимуму здоровья и +20 % урона.', '+30% max health and +20% attack damage.'),
+            'juggernaut_unhealable': ("Juggernaut's Curse", 'Лечение на вас не действует: ни зелья, ни ауры, ни регенерация.',
+                                      'Healing does not work on you: not potions, auras or regeneration.')},
+           ('health_low', 'melee_damage', 'melee_resistance'), D)
+
+# 5.3 Duelist — усиление только в ближнем бою: получив удар врукопашную, получает бафф на 10 с
+oid = 'defender_duelist'
+put_branch(oid, 'minecraft:diamond_sword', 32, 'Duelist',
+           'Дуэлист: получив удар в ближнем бою, вы отвечаете — Сила I и Сопротивление I на 10 секунд (не чаще чем раз в 10 с). +10 % скорости атаки.',
+           'Defender Duelist: taking a melee hit triggers a riposte — Strength I and Resistance I for 10 seconds (at most every 10 s). +10% attack speed.',
+           {'duelist_riposte': act('self_action_when_hit', cooldown=200,
+                                  damage_condition={"type": A + "projectile", "inverted": True},
+                                  entity_action=act('and', actions=[act('apply_effect', effect=effect('minecraft:strength', 200)),
+                                                                    act('apply_effect', effect=effect('minecraft:resistance', 200))])),
+            'duelist_finesse': attrs(('generic.attack_speed', MUL, 0.10, 'Duelist finesse'))},
+           {'duelist_riposte': ('Riposte', 'Удар в ближнем бою по вам даёт Силу I и Сопротивление I на 10 секунд — не чаще чем раз в 10 секунд.',
+                                'A melee hit on you grants Strength I and Resistance I for 10 seconds, at most every 10 seconds.'),
+            'duelist_finesse': ("Duelist's Finesse", '+10 % скорости атаки.', '+10% attack speed.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'), D)
+
+# 5.4 Primal Protector — стихии на ударе (как Primal Guard) + уклон в защиту: −10 % получаемого урона
+oid = 'defender_primal_protector'
+put_branch(oid, 'minecraft:magma_cream', 33, 'Primal Protector',
+           'Первозданный защитник: каждый удар с шансом 10 % поджигает цель (4 с) и с шансом 10 % замораживает (Замедление II на 5 с). Вы получаете на 10 % меньше урона.',
+           'Primal Protector: each hit has a 10% chance to ignite the target (4 s) and a 10% chance to freeze it (Slowness II for 5 s). You take 10% less damage.',
+           {'primal_protector_elements': on_hit(targeted(act('and', actions=[
+               act('chance', chance=0.1, action=act('set_on_fire', duration=80)),
+               act('chance', chance=0.1, action=act('apply_effect', effect=effect('minecraft:slowness', 100, 1)))]))),
+            'primal_protector_hide': taken(mod(-0.10, name='Primal Protector hide'))},
+           {'primal_protector_elements': ('Primal Elements', 'Удар: 10 % шанс поджечь цель на 4 с, 10 % шанс заморозить (Замедление II на 5 с).',
+                                          'Hit: 10% chance to ignite the target for 4 s, 10% chance to freeze (Slowness II for 5 s).'),
+            'primal_protector_hide': ("Primal Protector's Hide", 'Вы получаете на 10 % меньше урона.', 'You take 10% less damage.')},
+           ('melee_resistance', 'resistance', 'health_low'), D)
+
+# ================= 6. SNIPER (6) — klass arkskills:sniper; все силы завязаны на попадание снарядом =================
+S = 'arkskills:sniper'
+# 6.1 Heavyshooter — бонус урона вплотную, штраф издалека
+oid = 'sniper_heavyshooter'
+put_branch(oid, 'minecraft:crossbow', 34, 'Heavyshooter',
+           'Тяжёлый стрелок: снаряды наносят +40 % урона целям ближе 6 блоков и −20 % целям дальше 16 блоков.',
+           'Sniper Heavyshooter: projectiles deal +40% damage to targets within 6 blocks and −20% to targets beyond 16 blocks.',
+           {'heavyshooter_pointblank': dealt(mod(0.40, name='Heavyshooter'), damage_condition=PROJ, bientity_condition=dist('<=', 6)),
+            'heavyshooter_penalty': dealt(mod(-0.20, name='Heavyshooter'), damage_condition=PROJ, bientity_condition=dist('>', 16))},
+           {'heavyshooter_pointblank': ('Point Blank', 'Снаряды наносят +40 % урона целям ближе 6 блоков.', 'Projectiles deal +40% damage to targets within 6 blocks.'),
+            'heavyshooter_penalty': ("Heavyshooter's Penalty", 'Снаряды наносят −20 % урона целям дальше 16 блоков.', 'Projectiles deal −20% damage to targets beyond 16 blocks.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'), S)
+
+# 6.2 Spreadshooter — урон по площади вокруг цели при попадании
+oid = 'sniper_spreadshooter'
+put_branch(oid, 'minecraft:gunpowder', 35, 'Spreadshooter',
+           'Дробовик: каждое попадание снарядом ранит всех врагов в 3 блоках вокруг цели на 2 урона.',
+           'Sniper Spreadshooter: every projectile hit wounds all enemies within 3 blocks of the target for 2 damage.',
+           {'spreadshooter_burst': proj_hit(targeted(aoe(3.0, damage(2))))},
+           {'spreadshooter_burst': ('Spread Burst', 'Попадание снарядом ранит всех врагов в 3 блоках вокруг цели на 2 урона.',
+                                    'A projectile hit wounds every enemy within 3 blocks of the target for 2 damage.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'), S)
+
+# 6.3 Flinger — второй экземпляр урона при попадании
+oid = 'sniper_flinger'
+put_branch(oid, 'minecraft:snowball', 36, 'Flinger',
+           'Метатель: каждый снаряд бьёт дважды — при попадании наносит ещё 3 урона.',
+           'Sniper Flinger: every projectile strikes twice — a hit deals 3 extra damage.',
+           {'flinger_double': proj_hit(targeted(damage(3)))},
+           {'flinger_double': ('Double Hit', 'При попадании снаряд наносит ещё 3 урона.', 'A projectile hit deals 3 extra damage.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'), S)
+
+# 6.4 Hunter — ресурс-патроны: +15 % урона за патрон, попадание тратит патрон, медленная перезарядка
+oid = 'sniper_hunter'
+AMMO = f'{NS}:{oid}/hunter_ammo'
+put_branch(oid, 'minecraft:arrow', 37, 'Hunter',
+           'Охотник: магазин на 8 патронов, каждый даёт +15 % урона снарядов (до +120 %). Попадание тратит патрон, перезарядка — 1 патрон в 6 секунд.',
+           'Sniper Hunter: a magazine of 8 rounds, each giving +15% projectile damage (up to +120%). A hit spends a round; reload is 1 round per 6 seconds.',
+           {'hunter_ammo': resource(oid, 'hunter_ammo', 8, 8, bar=5),
+            'hunter_trickle': act('action_over_time', interval=120, entity_action=resource_change(oid, 'hunter_ammo', 1)),
+            'hunter_spend': proj_hit(act('actor_action', action=resource_change(oid, 'hunter_ammo', -1))),
+            'hunter_power': dealt(mod(0.15, resource=AMMO, name='Hunter'), damage_condition=PROJ)},
+           {'hunter_ammo': ('Hunter Rounds', 'Магазин: 0–8 патронов. Показан полоской на экране.', 'Magazine: 0–8 rounds. Shown as a bar on screen.'),
+            'hunter_trickle': ('Reload', 'Перезарядка: +1 патрон каждые 6 секунд.', 'Reload: +1 round every 6 seconds.'),
+            'hunter_spend': ('Round Spent', 'Попадание снарядом тратит 1 патрон.', 'A projectile hit spends 1 round.'),
+            'hunter_power': ("Hunter's Aim", 'Каждый патрон в магазине даёт +15 % урона снарядов.', 'Each round in the magazine gives +15% projectile damage.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'), S)
+
+# 6.5 Loopshooter — чем ближе цель, тем сильнее весь дальний урон (ответ владельца от 23.12)
+oid = 'sniper_loopshooter'
+put_branch(oid, 'minecraft:echo_shard', 38, 'Loopshooter',
+           'Бумеранг: чем ближе цель, тем сильнее ваш дальний урон — +50 % ближе 8 блоков, +20 % до 16 блоков, −20 % дальше.',
+           'Sniper Loopshooter: the closer the target, the harder your ranged hits — +50% within 8 blocks, +20% up to 16 blocks, −20% beyond.',
+           {'loopshooter_near': dealt(mod(0.50, name='Loopshooter'), damage_condition=PROJ, bientity_condition=dist('<=', 8)),
+            'loopshooter_mid': dealt(mod(0.20, name='Loopshooter'), damage_condition=PROJ,
+                                     bientity_condition={"type": A + "and", "conditions": [dist('>', 8), dist('<=', 16)]}),
+            'loopshooter_far': dealt(mod(-0.20, name='Loopshooter'), damage_condition=PROJ, bientity_condition=dist('>', 16))},
+           {'loopshooter_near': ('Close Return', 'Снаряды наносят +50 % урона целям ближе 8 блоков.', 'Projectiles deal +50% damage to targets within 8 blocks.'),
+            'loopshooter_mid': ('Mid Return', 'Снаряды наносят +20 % урона целям от 8 до 16 блоков.', 'Projectiles deal +20% damage to targets 8–16 blocks away.'),
+            'loopshooter_far': ("Loopshooter's Drop", 'Снаряды наносят −20 % урона целям дальше 16 блоков.', 'Projectiles deal −20% damage to targets beyond 16 blocks.')},
+           ('sprinting_speed_low', 'ranged_resistance', 'health_low'), S)
+
+# 6.6 Skybreaker — бонус по летающим, штраф по наземным; «пикирование» (клавиша): медленное падение и ударная волна на посадке
+oid = 'sniper_skybreaker'
+put_branch(oid, 'minecraft:elytra', 39, 'Skybreaker',
+           'Неборез: снаряды наносят +60 % урона летающим и −40 % наземным целям. Клавиша — «пикирование» (перезарядка 10 с): медленное падение на 5 с, '
+           'при посадке — волна: 6 урона в 4 блоках.',
+           'Sniper Skybreaker: projectiles deal +60% damage to flying targets and −40% to grounded ones. The key starts a dive (10 s cooldown): slow falling for 5 s, '
+           'and landing sends a shockwave — 6 damage in 4 blocks.',
+           {'skybreaker_vs_air': dealt(mod(0.60, name='Skybreaker'), damage_condition=PROJ, target_condition=FLYING),
+            'skybreaker_vs_ground': dealt(mod(-0.40, name='Skybreaker'), damage_condition=PROJ, target_condition=dict(FLYING, inverted=True)),
+            'skybreaker_dive': act('active_self', cooldown=200, hud_render={"should_render": False}, key=KEY,
+                                   entity_action=act('apply_effect', effect=effect('minecraft:slow_falling', 100))),
+            'skybreaker_impact': act('action_on_land', entity_action=aoe(4.0, act('and', actions=[
+                damage(6), act('add_velocity', x=0.0, y=0.4, z=0.0)])),
+                                     **{"condition": {"type": A + "status_effect", "effect": "minecraft:slow_falling"}})},
+           {'skybreaker_vs_air': ('Skyhunter', 'Снаряды наносят +60 % урона летающим целям.', 'Projectiles deal +60% damage to flying targets.'),
+            'skybreaker_vs_ground': ("Skybreaker's Limit", 'Снаряды наносят −40 % урона наземным целям.', 'Projectiles deal −40% damage to grounded targets.'),
+            'skybreaker_dive': ('Dive', 'Клавиша: медленное падение на 5 секунд. Перезарядка 10 секунд.', 'Key: slow falling for 5 seconds. Cooldown 10 seconds.'),
+            'skybreaker_impact': ('Impact', 'Посадка во время пикирования: волна — 6 урона в 4 блоках и подброс врагов.',
+                                  'Landing during a dive: a shockwave — 6 damage in 4 blocks and enemies tossed up.')},
+           ('ranged_resistance', 'resistance', 'health_low'), S)
+
+# ================= 7. CASTER (7) — klass arkskills:caster; «магический» урон — minecraft:magic =================
+C = 'arkskills:caster'
+MAGIC = 'minecraft:magic'
+# 7.1 Splash Caster — урон по площади вокруг цели
+oid = 'caster_splash'
+put_branch(oid, 'minecraft:splash_potion', 40, 'Splash Caster',
+           'Маг всплеска: попадание снарядом наносит 3 магического урона всем врагам в 3 блоках вокруг цели.',
+           'Caster Splash: a projectile hit deals 3 magic damage to all enemies within 3 blocks of the target.',
+           {'splash_burst': proj_hit(targeted(aoe(3.0, damage(3, MAGIC))))},
+           {'splash_burst': ('Splash Burst', 'Попадание снарядом: 3 магического урона всем врагам в 3 блоках вокруг цели.',
+                             'A projectile hit: 3 magic damage to all enemies within 3 blocks of the target.')},
+           ('melee_damage', 'ranged_resistance', 'health_low'), C)
+
+# 7.2 Blast Caster — широкая волна с отбросом
+oid = 'caster_blast'
+put_branch(oid, 'minecraft:tnt', 41, 'Blast Caster',
+           'Взрывной маг: попадание снарядом посылает волну — 2 магического урона и отброс всем врагам в 4,5 блоках вокруг цели.',
+           'Caster Blast: a projectile hit sends a blast wave — 2 magic damage and knockback to all enemies within 4.5 blocks of the target.',
+           {'blast_wave': proj_hit(targeted(aoe(4.5, act('and', actions=[damage(2, MAGIC), act('add_velocity', x=0.3, y=0.3, z=0.3)]))))},
+           {'blast_wave': ('Blast Wave', 'Попадание снарядом: волна — 2 магического урона и отброс врагам в 4,5 блоках вокруг цели.',
+                           'A projectile hit: a wave — 2 magic damage and knockback to enemies within 4.5 blocks of the target.')},
+           ('melee_damage', 'ranged_resistance', 'health_low'), C)
+
+# 7.3 Chain Caster — «цепь»: вокруг цели враги получают урон и замедление
+oid = 'caster_chain'
+put_branch(oid, 'minecraft:lightning_rod', 42, 'Chain Caster',
+           'Цепной маг: попадание перепрыгивает дальше — враги в 4 блоках вокруг цели получают 1 магический урон и Замедление I на 3 с.',
+           'Caster Chain: the hit jumps on — enemies within 4 blocks of the target take 1 magic damage and Slowness I for 3 s.',
+           {'chain_jump': proj_hit(targeted(aoe(4.0, act('and', actions=[
+               act('apply_effect', effect=effect('minecraft:slowness', 60)), damage(1, MAGIC)]))))},
+           {'chain_jump': ('Chain Jump', 'Попадание снарядом: враги в 4 блоках вокруг цели получают 1 магический урон и Замедление I на 3 с.',
+                           'A projectile hit: enemies within 4 blocks of the target take 1 magic damage and Slowness I for 3 s.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'), C)
+
+# 7.4 Mech-Accord Caster — ресурс «серия»: каждый удар по цели +1 (до 5), урон растёт по серии, распад без попаданий
+oid = 'caster_mech_accord'
+STREAK = f'{NS}:{oid}/accord_streak'
+put_branch(oid, 'minecraft:spyglass', 43, 'Mech-Accord Caster',
+           'Маг мех-аккорда: дрон копит серию — каждое попадание +1 (до 5), серия даёт +8 % урона за единицу (до +40 %) и распадается по 1 раз в 3 с без попаданий.',
+           'Caster Mech-Accord: the drone builds a streak — each hit +1 (up to 5); the streak gives +8% damage per point (up to +40%) and decays by 1 every 3 s without hits.',
+           {'accord_streak': resource(oid, 'accord_streak', 5, 0, bar=5),
+            'accord_build': proj_hit(act('actor_action', action=resource_change(oid, 'accord_streak', 1))),
+            'accord_decay': act('action_over_time', interval=60, entity_action=resource_change(oid, 'accord_streak', -1)),
+            'accord_power': dealt(mod(0.08, resource=STREAK, name='Mech-Accord'), damage_condition=PROJ)},
+           {'accord_streak': ('Accord Streak', 'Серия: 0–5. Показана полоской на экране.', 'Streak: 0–5. Shown as a bar on screen.'),
+            'accord_build': ('Drone Focus', 'Каждое попадание снарядом: +1 к серии.', 'Each projectile hit: +1 to the streak.'),
+            'accord_decay': ('Streak Decay', 'Без попаданий серия теряет 1 раз в 3 секунды.', 'Without hits the streak loses 1 every 3 seconds.'),
+            'accord_power': ("Drone's Cadence", 'Каждая единица серии даёт +8 % урона снарядов (до +40 %).',
+                             'Each point of the streak gives +8% projectile damage (up to +40%).')},
+           ('melee_damage', 'ranged_resistance', 'health_low'), C)
+
+# 7.5 Phalanx Caster — режим щита (клавиша): высокий резерв урона, свой урон выключен
+oid = 'caster_phalanx'
+MODE = f'{NS}:{oid}/phalanx_mode'
+put_branch(oid, 'minecraft:shield', 44, 'Phalanx Caster',
+           'Маг фаланги: клавиша включает режим щита — вы получаете на 30 % меньше урона, но не наносите урона. Повторное нажатие выключает режим.',
+           'Caster Phalanx: the key toggles shield mode — you take 30% less damage but deal none. Press again to switch it off.',
+           {'phalanx_mode': toggle(oid, 'phalanx_mode', key=KEY["key"]),
+            'phalanx_guard': taken(mod(-0.30, name='Phalanx'), **{"condition": active(MODE)}),
+            'phalanx_peace': dealt(mod(-1.0, name='Phalanx'), **{"condition": active(MODE)})},
+           {'phalanx_mode': ('Phalanx Mode', 'Клавиша: режим щита включён или выключен.', 'Key: shield mode on or off.'),
+            'phalanx_guard': ('Phalanx Guard', 'В режиме щита вы получаете на 30 % меньше урона.', 'In shield mode you take 30% less damage.'),
+            'phalanx_peace': ('Phalanx Peace', 'В режиме щита вы не наносите урона.', 'In shield mode you deal no damage.')},
+           ('ranged_resistance', 'resistance', 'health_low'), C)
+
+# 7.6 Mystic Caster — копит до 3 зарядов, атака тратит все: урон × заряды
+oid = 'caster_mystic'
+CHARGES = f'{NS}:{oid}/mystic_charges'
+put_branch(oid, 'minecraft:amethyst_shard', 45, 'Mystic Caster',
+           'Мистик: копится до 3 зарядов (1 раз в 5 с); каждый заряд даёт +50 % урона снарядов (до +150 %). Попадание тратит все заряды разом.',
+           'Caster Mystic: builds up to 3 charges (1 every 5 s); each gives +50% projectile damage (up to +150%). A hit spends all charges at once.',
+           {'mystic_charges': resource(oid, 'mystic_charges', 3, 3, bar=6),
+            'mystic_build': act('action_over_time', interval=100, entity_action=resource_change(oid, 'mystic_charges', 1)),
+            'mystic_release': proj_hit(act('actor_action', action=resource_change(oid, 'mystic_charges', 0, 'set'))),
+            'mystic_power': dealt(mod(0.5, resource=CHARGES, name='Mystic'), damage_condition=PROJ)},
+           {'mystic_charges': ('Mystic Charges', 'Заряды: 0–3. Показаны полоской на экране.', 'Charges: 0–3. Shown as a bar on screen.'),
+            'mystic_build': ('Charge Build-up', '+1 заряд каждые 5 секунд.', '+1 charge every 5 seconds.'),
+            'mystic_release': ('Volley', 'Попадание снарядом тратит все заряды разом (сам выстрел уже с бонусом).',
+                               'A projectile hit spends all charges at once (the shot itself already has the bonus).'),
+            'mystic_power': ("Mystic's Volley", 'Каждый заряд даёт +50 % урона снарядов (до +150 %).', 'Each charge gives +50% projectile damage (up to +150%).')},
+           ('melee_damage', 'healing', 'health_low'), C)
+
+# 7.7 Shaper Caster — «призыв на месте гибели врага» (ответ владельца 23.12): союзный волк «Summon»,
+# живёт 30 с / пока не убьют, логика собаки; вызывается функцией датапака (см. ниже)
+oid = 'caster_shaper'
+put_branch(oid, 'minecraft:zombie_head', 46, 'Shaper Caster',
+           'Формовщик: враг, убитый вашим ударом или снарядом, «перерождается» союзным волком Summon (40 здоровья, урон 8), '
+           'который 30 секунд сражается на вашей стороне.',
+           'Caster Shaper: an enemy slain by your hit or projectile is "reshaped" into an allied wolf named Summon (40 health, 8 damage) '
+           'that fights on your side for 30 seconds.',
+           {'shaper_summon': {
+               "type": A + "self_action_on_kill", "target_condition": NOT_PLAYER_E,
+               "entity_action": cmd('function mmcustom:shaper_summon')}},
+           {'shaper_summon': ('Reshape', 'Враг, убитый вами, перерождается союзным волком Summon на 30 секунд: 40 здоровья, урон 8, ходит за вами.',
+                              'An enemy you slay is reshaped into an allied wolf named Summon for 30 seconds: 40 health, 8 damage, follows you.')},
+           ('melee_damage', 'healing', 'health_low'), C)
+put_text(f'data/{NS}/functions/shaper_summon.mcfunction', '\n'.join([
+    '# выполняется от имени Формовщика в точке гибели врага',
+    'summon minecraft:wolf ~ ~ ~ {CustomName:\'"Summon"\',CustomNameVisible:1b,Sits:0b,PersistenceRequired:1b,Tags:["mm_summon"],'
+    'Health:40f,Attributes:[{Name:"generic.max_health",Base:40},{Name:"generic.attack_damage",Base:8}]}',
+    'data modify entity @e[tag=mm_summon,distance=..3,sort=nearest,limit=1] Owner set from entity @s UUID',
+]) + '\n')
+put_text(f'data/{NS}/functions/summon_tick.mcfunction', '\n'.join([
+    'scoreboard players add @s mm_sum 1',
+    'execute if score @s mm_sum matches 600.. run kill @s',
+]) + '\n')
+put(f'data/{NS}/tags/entity_types/flying.json', {"replace": False, "values": [
+    'minecraft:bee', 'minecraft:parrot', 'minecraft:bat', 'minecraft:blaze', 'minecraft:ghast', 'minecraft:phantom',
+    'minecraft:vex', 'minecraft:allay', 'minecraft:ender_dragon', 'minecraft:wither']})
+
+# ================= 8. MEDIC (6) — klass arkskills:medic; лечение — команды effect у союзников рядом =================
+M = 'arkskills:medic'
+NEGATIVE = ['poison', 'wither', 'slowness', 'weakness', 'blindness', 'nausea', 'hunger', 'darkness', 'levitation', 'bad_omen']
+# 8.1 Multi-target Medic — лечит нескольких сразу в малом радиусе
+oid = 'medic_multi_target'
+put_branch(oid, 'minecraft:honey_bottle', 47, 'Multi-target Medic',
+           'Групповой медик: все союзники в 5 блоках каждые 3 секунды получают Регенерацию I на 3 секунды. Цена: −10 % урона.',
+           'Medic Multi-target: all allies within 5 blocks gain Regeneration I for 3 seconds every 3 seconds. Cost: −10% attack damage.',
+           {'multi_target_aura': aura('execute as @a[distance=..5] run effect give @s minecraft:regeneration 6 0 true', 60),
+            'multi_target_mark': attrs(('generic.attack_damage', MUL, -0.10, 'Medic'))},
+           {'multi_target_aura': ('Group Therapy', 'Все союзники в 5 блоках каждые 3 секунды получают Регенерацию I на 3 секунды.',
+                                  'All allies within 5 blocks gain Regeneration I for 3 seconds every 3 seconds.'),
+            'multi_target_mark': ("Medic's Hands", 'Вы лекарь, не боец: −10 % урона.', 'A healer, not a fighter: −10% attack damage.')},
+           ('healing', 'health_low', 'resistance'), M)
+
+# 8.2 Therapist — снимает негативные эффекты с себя и союзников рядом
+oid = 'medic_therapist'
+put_branch(oid, 'minecraft:milk_bucket', 48, 'Therapist',
+           'Терапевт: каждые 4 секунды снимает с себя и союзников в 6 блоках негативные эффекты (яд, иссушение, замедление, слабость, слепоту, тошноту, голод, тьму, левитацию). Цена: −10 % урона.',
+           'Medic Therapist: every 4 seconds removes negative effects (poison, wither, slowness, weakness, blindness, nausea, hunger, darkness, levitation) from you and allies within 6 blocks. Cost: −10% attack damage.',
+           {'therapist_cleanse': act('action_over_time', interval=80, entity_action=act('and', actions=[
+               cmd(f'execute as @a[distance=..6] run effect clear @s minecraft:{e}') for e in NEGATIVE])),
+            'therapist_mark': attrs(('generic.attack_damage', MUL, -0.10, 'Medic'))},
+           {'therapist_cleanse': ('Cleansing', 'Каждые 4 секунды снимает негативные эффекты с вас и союзников в 6 блоках.',
+                                  'Every 4 seconds removes negative effects from you and allies within 6 blocks.'),
+            'therapist_mark': ("Medic's Hands", 'Вы лекарь, не боец: −10 % урона.', 'A healer, not a fighter: −10% attack damage.')},
+           ('healing', 'health_low', 'resistance'), M)
+
+# 8.3 Wandering Medic — снимает яд и истощение, регенерация союзникам рядом
+oid = 'medic_wandering'
+put_branch(oid, 'minecraft:experience_bottle', 49, 'Wandering Medic',
+           'Странствующий медик: каждые 4 секунды снимает яд, голод и слабость с союзников в 6 блоках, каждые 5 секунд даёт им Регенерацию I на 3 секунды. Цена: −10 % урона.',
+           'Medic Wandering: every 4 seconds removes poison, hunger and weakness from allies within 6 blocks; every 5 seconds grants them Regeneration I for 3 seconds. Cost: −10% attack damage.',
+           {'wandering_cleanse': act('action_over_time', interval=80, entity_action=act('and', actions=[
+               cmd(f'execute as @a[distance=..6] run effect clear @s minecraft:{e}') for e in ('poison', 'hunger', 'weakness')])),
+            'wandering_mend': aura('execute as @a[distance=..6] run effect give @s minecraft:regeneration 6 0 true', 100),
+            'wandering_mark': attrs(('generic.attack_damage', MUL, -0.10, 'Medic'))},
+           {'wandering_cleanse': ('Field Dressing', 'Каждые 4 секунды снимает яд, голод и слабость с союзников в 6 блоках.',
+                                  'Every 4 seconds removes poison, hunger and weakness from allies within 6 blocks.'),
+            'wandering_mend': ('Wandering Mend', 'Каждые 5 секунд союзники в 6 блоках получают Регенерацию I на 3 секунды.',
+                               'Every 5 seconds allies within 6 blocks gain Regeneration I for 3 seconds.'),
+            'wandering_mark': ("Medic's Hands", 'Вы лекарь, не боец: −10 % урона.', 'A healer, not a fighter: −10% attack damage.')},
+           ('healing', 'sprinting_speed_low', 'health_low'), M)
+
+# 8.4 Incantation Medic — атакует и лечит ближайшего союзника на часть урона
+oid = 'medic_incantation'
+put_branch(oid, 'minecraft:glistering_melon_slice', 50, 'Incantation Medic',
+           'Инкантационный медик: снаряд несёт 2 магического урона, а каждое попадание лечит ближайшего союзника в 8 блоках на 1 сердце.',
+           'Medic Incantation: projectiles carry 2 extra magic damage, and every hit heals the nearest ally within 8 blocks for half a heart.',
+           {'incantation_arts': proj_hit(targeted(damage(2, MAGIC))),
+            'incantation_mend': proj_hit(act('actor_action', action=cmd(mend(8, 1))))},
+           {'incantation_arts': ('Incantation', 'Попадание снарядом наносит +2 магического урона.', 'A projectile hit deals 2 extra magic damage.'),
+            'incantation_mend': ('Mending Word', 'Попадание лечит ближайшего союзника в 8 блоках (не вас) на половину сердца.',
+                                 'A hit heals the nearest ally within 8 blocks (not you) for half a heart.')},
+           ('healing', 'melee_damage', 'health_low'), M)
+
+# 8.5 Chain Medic — лечение прыгает на трёх ближайших союзников
+oid = 'medic_chain'
+put_branch(oid, 'minecraft:ghast_tear', 51, 'Chain Medic',
+           'Цепной медик: каждые 4 секунды лечит до трёх ближайших союзников в 8 блоках на половину сердца каждого. Цена: −10 % урона.',
+           'Medic Chain: every 4 seconds heals up to the three nearest allies within 8 blocks for half a heart each. Cost: −10% attack damage.',
+           {'chain_mend': aura(mend(8, 3), 80),
+            'chain_mark': attrs(('generic.attack_damage', MUL, -0.10, 'Medic'))},
+           {'chain_mend': ('Chain Mend', 'Каждые 4 секунды лечит до трёх ближайших союзников в 8 блоках на половину сердца.',
+                           'Every 4 seconds heals up to the three nearest allies within 8 blocks for half a heart.'),
+            'chain_mark': ("Medic's Hands", 'Вы лекарь, не боец: −10 % урона.', 'A healer, not a fighter: −10% attack damage.')},
+           ('healing', 'sprinting_speed_low', 'health_low'), M)
+
+# 8.6 Watchman — «взлёт» (ответ владельца 23.12): временная левитация/полёт + «уклонение» (Сопротивление) в это время
+oid = 'medic_watchman'
+put_branch(oid, 'minecraft:feather', 52, 'Watchman',
+           'Часовой: клавиша — «взлёт» (перезарядка 15 с): левитация на 3 секунды, затем медленное падение и Сопротивление II на 10 секунд — '
+           'в это время вас трудно задеть.',
+           'Medic Watchman: the key is "take-off" (15 s cooldown): levitation for 3 seconds, then slow falling and Resistance II for 10 seconds — '
+           'you are hard to hit during this time.',
+           {'watchman_takeoff': act('active_self', cooldown=300, hud_render={"should_render": False}, key=KEY,
+                                    entity_action=act('and', actions=[
+                                        act('apply_effect', effect=effect('minecraft:levitation', 60, 1)),
+                                        act('apply_effect', effect=effect('minecraft:slow_falling', 200)),
+                                        act('apply_effect', effect=effect('minecraft:resistance', 200, 1))])),
+            'watchman_evade': taken(mod(-0.40, name='Watchman'),
+                                    **{"condition": {"type": A + "status_effect", "effect": "minecraft:slow_falling"}})},
+           {'watchman_takeoff': ('Take-off', 'Клавиша: левитация на 3 секунды, затем медленное падение и Сопротивление II на 10 секунд. Перезарядка 15 секунд.',
+                                 'Key: levitation for 3 seconds, then slow falling and Resistance II for 10 seconds. Cooldown 15 seconds.'),
+            'watchman_evade': ("Watchman's Evasion", 'Пока идёт «взлёт», вы получаете на 40 % меньше урона.', 'While airborne you take 40% less damage.')},
+           ('healing', 'resistance', 'health_low'), M)
+
+# ================= 9. SUPPORTER (5 +_support-ranger) — klass arkskills:supporter =================
+P = 'arkskills:supporter'
+# 9.1 Summoner (ответ владельца 23.12) — верный призыв по клавише + аура усиления всех союзных призывов рядом
+oid = 'supporter_summoner'
+put_branch(oid, 'minecraft:bone', 53, 'Summoner',
+           'Призыватель: клавиша вызывает верного волка Summon (60 здоровья, урон 10, 60 секунд; перезарядка 1 мин). Пока он рядом, он получает Силу I и Сопротивление I.',
+           'Supporter Summoner: the key calls a loyal wolf named Summon (60 health, 10 damage, 60 seconds; 1 min cooldown). While it is near, it gains Strength I and Resistance I.',
+           {'summoner_call': act('active_self', cooldown=1200, hud_render={"should_render": False}, key=KEY,
+                                 entity_action=act('and', actions=[
+                                     cmd('function mmcustom:summoner_call'),
+                                     act('play_sound', sound='minecraft:entity.wolf_growl', volume=0.8, pitch=1.2)])),  # wolf_howl в 1.20.1 нет
+            'summoner_aura': act('action_over_time', interval=80, entity_action=act('and', actions=[
+                cmd('execute as @e[tag=mm_summon,distance=..10] run effect give @s minecraft:strength 8 0 true'),
+                cmd('execute as @e[tag=mm_summon,distance=..10] run effect give @s minecraft:resistance 8 0 true')]))},
+           {'summoner_call': ('Call Summon', 'Клавиша: верный волк Summon — 60 здоровья, урон 10, 60 секунд. Перезарядка 1 минута.',
+                              'Key: a loyal wolf named Summon — 60 health, 10 damage, 60 seconds. Cooldown 1 minute.'),
+            'summoner_aura': ("Summoner's Bond", 'Ваши призывы в 10 блоках получают Силу I и Сопротивление I.', 'Your summons within 10 blocks gain Strength I and Resistance I.')},
+           ('healing', 'health_low', 'resistance'), P)
+put_text(f'data/{NS}/functions/summoner_call.mcfunction', '\n'.join([
+    '# выполняется от имени Призывателя',
+    'summon minecraft:wolf ^ ^ ^1 {CustomName:\'"Summon"\',CustomNameVisible:1b,Sits:0b,PersistenceRequired:1b,Tags:["mm_summon"],'
+    'Health:60f,Attributes:[{Name:"generic.max_health",Base:60},{Name:"generic.attack_damage",Base:10}]}',
+    'data modify entity @e[tag=mm_summon,distance=..3,sort=nearest,limit=1] Owner set from entity @s UUID',
+]) + '\n')
+
+# 9.2 Hexer — ослабление врагов вокруг цели
+oid = 'supporter_hexer'
+put_branch(oid, 'minecraft:fermented_spider_eye', 54, 'Hexer',
+           'Проклинатель: попадание снарядом ослабляет всех врагов в 3 блоках вокруг цели — Слабость I и Замедление I на 4 секунды.',
+           'Supporter Hexer: a projectile hit hexes all enemies within 3 blocks of the target — Weakness I and Slowness I for 4 seconds.',
+           {'hexer_curse': proj_hit(targeted(aoe(3.0, act('and', actions=[
+               act('apply_effect', effect=effect('minecraft:weakness', 80)),
+               act('apply_effect', effect=effect('minecraft:slowness', 80))]))))},
+           {'hexer_curse': ('Hex', 'Попадание снарядом: все враги в 3 блоках вокруг цели получают Слабость I и Замедление I на 4 секунды.',
+                            'A projectile hit: all enemies within 3 blocks of the target get Weakness I and Slowness I for 4 seconds.')},
+           ('resistance', 'healing', 'health_low'), P)
+
+# 9.3 Abjurer — режим «лечебный» (клавиша): аура лечения, свой урон выключен
+oid = 'supporter_abjurer'
+MODE = f'{NS}:{oid}/abjurer_mode'
+put_branch(oid, 'minecraft:golden_apple', 55, 'Abjurer',
+           'Абджурер: клавиша включает лечебный режим — союзники в 6 блоках каждые 3 секунды получают Регенерацию I на 3 секунды, но вы не наносите урона. Повторное нажатие выключает режим.',
+           'Supporter Abjurer: the key toggles healing mode — allies within 6 blocks gain Regeneration I for 3 seconds every 3 seconds, but you deal no damage. Press again to switch it off.',
+           {'abjurer_mode': toggle(oid, 'abjurer_mode', key=KEY["key"]),
+            'abjurer_mend': aura('execute as @a[distance=..6] run effect give @s minecraft:regeneration 6 0 true', 60, **{"condition": active(MODE)}),
+            'abjurer_peace': dealt(mod(-1.0, name='Abjurer'), **{"condition": active(MODE)})},
+           {'abjurer_mode': ('Healing Mode', 'Клавиша: лечебный режим включён или выключен.', 'Key: healing mode on or off.'),
+            'abjurer_mend': ("Abjurer's Ward", 'В лечебном режиме союзники в 6 блоках получают Регенерацию I на 3 секунды каждые 3 секунды.',
+                             'In healing mode allies within 6 blocks gain Regeneration I for 3 seconds every 3 seconds.'),
+            'abjurer_peace': ('Abjurer\'s Peace', 'В лечебном режиме вы не наносите урона.', 'In healing mode you deal no damage.')},
+           ('healing', 'health_low', 'resistance'), P)
+
+# 9.4 Artificer (ответ владельца 23.12) — метка на ближайшего союзника: запас золотых сердец
+oid = 'supporter_artificer'
+put_branch(oid, 'minecraft:gold_ingot', 56, 'Artificer',
+           'Артифер: клавиша помечает ближайшего союзника в 8 блоках — 15 секунд у него запас золотых сердец (поглощение урона). Перезарядка 20 с.',
+           'Supporter Artificer: the key marks the nearest ally within 8 blocks — for 15 seconds they carry a reserve of golden hearts (absorption). Cooldown 20 s.',
+           {'artificer_mark': act('active_self', cooldown=400, hud_render={"should_render": False}, key=KEY,
+                                  entity_action=act('and', actions=[
+                                      cmd('execute at @s run effect give @a[distance=0.1..8,sort=nearest,limit=1] minecraft:absorption 300 2 true'),
+                                      act('play_sound', sound='minecraft:block.amethyst_block.chime', volume=0.8, pitch=1.6)]))},
+           {'artificer_mark': ("Artificer's Mark", 'Клавиша: ближайший союзник в 8 блоках 15 секунд имеет запас золотых сердец. Перезарядка 20 секунд.',
+                               'Key: the nearest ally within 8 blocks carries golden hearts for 15 seconds. Cooldown 20 seconds.')},
+           ('healing', 'ranged_resistance', 'health_low'), P)
+
+# 9.5 Ritualist — удары накладывают стихийный периодический урон
+oid = 'supporter_ritualist'
+put_branch(oid, 'minecraft:blaze_rod', 57, 'Ritualist',
+           'Ритуалист: попадание снарядом накладывает на цель яд на 5 секунд и иссушение на 3 секунды.',
+           'Supporter Ritualist: a projectile hit afflicts the target with poison for 5 seconds and wither for 3 seconds.',
+           {'ritualist_hex': proj_hit(targeted(act('and', actions=[
+               act('apply_effect', effect=effect('minecraft:poison', 100)),
+               act('apply_effect', effect=effect('minecraft:wither', 60))])))},
+           {'ritualist_hex': ('Elemental Rite', 'Попадание снарядом: яд на 5 секунд и иссушение на 3 секунды.', 'A projectile hit: poison for 5 seconds and wither for 3 seconds.')},
+           ('melee_damage', 'healing', 'health_low'), P)
+
+# 9.6 «Поддерж. рейнджер» — не ветка вики; вариант владельца (23.12): бонус лука/арбалета + аура лёгкого лечения
+oid = 'supporter_ranger'
+put_branch(oid, 'minecraft:bow', 58, 'Support Ranger',
+           'Поддерживающий рейнджер: снаряды наносят +20 % урона; союзники в 6 блоках каждые 5 секунд получают Регенерацию I на 3 секунды.',
+           'Support Ranger: projectiles deal +20% damage; allies within 6 blocks gain Regeneration I for 3 seconds every 5 seconds.',
+           {'ranger_shot': dealt(mod(0.20, name='Support Ranger'), damage_condition=PROJ),
+            'ranger_aura': aura('execute as @a[distance=..6] run effect give @s minecraft:regeneration 6 0 true', 100)},
+           {'ranger_shot': ("Ranger's Shot", 'Снаряды наносят +20 % урона.', 'Projectiles deal +20% damage.'),
+            'ranger_aura': ("Ranger's Comfort", 'Союзники в 6 блоках каждые 5 секунд получают Регенерацию I на 3 секунды.',
+                            'Allies within 6 blocks gain Regeneration I for 3 seconds every 5 seconds.')},
+           ('healing', 'sprinting_speed_low', 'health_low'), P)
+
+# ================= 10. SPECIALIST (6) — klass arkskills:specialist =================
+X = 'arkskills:specialist'
+# 10.1 Ambusher — невидимость при неподвижности + «теневой шаг» при получении урона + удар по площади
+oid = 'specialist_ambusher'
+put_branch(oid, 'minecraft:gray_dye', 59, 'Ambusher',
+           'Засадник: пока вы не двигаетесь — вы невидимы. Получив удар, вы делаете шаг назад (не чаще чем раз в 5 с), а ваши удары ранят врагов вокруг вас.',
+           'Specialist Ambusher: while you stand still you are invisible. Taking a hit makes you shadow-step backwards (at most every 5 s), and your hits wound enemies around you.',
+           {'ambusher_veil': act('invisibility', render_armor=False, **{"condition": {"type": A + "moving", "inverted": True}}),
+            'ambusher_step': act('self_action_when_hit', cooldown=100,
+                                 entity_action=act('and', actions=[
+                                     cmd('tp @s ^ ^ ^-3'),
+                                     cmd('particle minecraft:smoke ~ ~1 ~ 0.3 0.5 0.3 0.02 30')])),
+            'ambusher_sweep': on_hit(act('actor_action', action=aoe(3.0, damage(3))))},
+           {'ambusher_veil': ("Ambusher's Veil", 'Пока вы не двигаетесь, вы невидимы.', 'While you stand still you are invisible.'),
+            'ambusher_step': ('Shadow Step', 'Получив удар, вы отпрыгиваете назад на 3 блока — не чаще чем раз в 5 секунд.',
+                              'Taking a hit makes you leap 3 blocks backwards, at most every 5 seconds.'),
+            'ambusher_sweep': ("Ambusher's Sweep", 'Каждый ваш удар ранит врагов в 3 блоках вокруг вас на 3 урона.',
+                               'Each of your hits wounds enemies within 3 blocks of you for 3 damage.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'), X)
+
+# 10.2 Geek — малый запас здоровья, атаки усиливают союзников
+oid = 'specialist_geek'
+put_branch(oid, 'minecraft:book', 60, 'Geek',
+           'Ботаник: −15 % к максимуму здоровья, но каждый ваш удар даёт союзникам в 6 блоках Силу I на 3 секунды.',
+           'Specialist Geek: −15% max health, but each of your hits grants allies within 6 blocks Strength I for 3 seconds.',
+           {'geek_frail': attrs(('generic.max_health', MUL, -0.15, 'Geek')),
+            'geek_inspire': on_hit(act('actor_action', action=cmd(
+                'execute at @s run effect give @a[distance=0.1..6] minecraft:strength 6 0 true')))},
+           {'geek_frail': ("Geek's Frame", 'Сидячая учёба: −15 % к максимуму здоровья.', 'All that studying: −15% max health.'),
+            'geek_inspire': ("Geek's Insight", 'Каждый ваш удар даёт союзникам в 6 блоках Силу I на 3 секунды.',
+                             'Each of your hits grants allies within 6 blocks Strength I for 3 seconds.')},
+           ('healing', 'melee_damage', 'health_low'), X)
+
+# 10.3 Merchant (ответ владельца 23.12) — «налог» ресурсом, силён, пока платит
+oid = 'specialist_merchant'
+COIN = f'{NS}:{oid}/merchant_coin'
+put_branch(oid, 'minecraft:gold_nugget', 61, 'Merchant',
+           'Купец: кошелёк на 30 монет (в начале 10). Пока в нём есть хоть одна монета — +30 % урона; монеты тратятся по 1 раз в 4 секунды, '
+           'а каждый удар приносит 2.',
+           'Specialist Merchant: a purse of up to 30 coins (10 to start). While it holds at least one coin you get +30% attack damage; coins drain at 1 per 4 seconds, '
+           'and each hit earns 2.',
+           {'merchant_coin': resource(oid, 'merchant_coin', 30, 10, bar=7),
+            'merchant_tax': act('action_over_time', interval=80, entity_action=resource_change(oid, 'merchant_coin', -1)),
+            'merchant_earn': on_hit(act('actor_action', action=resource_change(oid, 'merchant_coin', 2))),
+            'merchant_greed': act('conditioned_attribute',
+                                  # conditioned_attribute ждёт модификатор АТРИБУТА (с полем attribute и ванильной операцией)
+                                  modifier={"attribute": "generic.attack_damage", "operation": "multiply_total", "value": 0.30, "name": "Merchant"},
+                                  **{"condition": {"type": A + "resource", "resource": COIN, "comparison": ">=", "compare_to": 1}})},
+           {'merchant_coin': ('Merchant Purse', 'Кошелёк: 0–30 монет. Показан полоской на экране.', 'Purse: 0–30 coins. Shown as a bar on screen.'),
+            'merchant_tax': ("Merchant's Tax", 'Кошелёк пустеет на 1 монету каждые 4 секунды.', 'The purse loses 1 coin every 4 seconds.'),
+            'merchant_earn': ('Profit', 'Каждый удар по цели приносит 2 монеты.', 'Each hit on a target earns 2 coins.'),
+            'merchant_greed': ("Merchant's Greed", 'Пока в кошельке есть монеты: +30 % урона.', 'While the purse holds a coin: +30% attack damage.')},
+           ('melee_damage', 'sprinting_speed_low', 'health_low'), X)
+
+# 10.4 Trapmaster (ответ владельца 23.12) — невидимые ловушки: замедление и слабость в точке взгляда
+oid = 'specialist_trapmaster'
+put_branch(oid, 'minecraft:tripwire_hook', 62, 'Trapmaster',
+           'Ловец: клавиша ставит в точке взгляда (до 8 блоков) едва заметную ловушку на 30 секунд — враги в 2,5 блоках от неё получают Замедление II и Слабость I. Перезарядка 5 с.',
+           'Specialist Trapmaster: the key places a barely visible trap where you look (up to 8 blocks) for 30 seconds — enemies within 2.5 blocks get Slowness II and Weakness I. Cooldown 5 s.',
+           {'trapmaster_trap': act('active_self', cooldown=100, hud_render={"should_render": False}, key=KEY,
+                                   entity_action=act('raycast', distance=8.0, block=True, entity=False, block_action=cmd(
+                                       'summon minecraft:area_effect_cloud ~ ~ ~ {Radius:2.5f,Duration:600,ReapplicationDelay:40,'
+                                       'Particle:"smoke",Effects:[{id:"minecraft:slowness",amplifier:1,duration:60},'
+                                       '{id:"minecraft:weakness",amplifier:0,duration:60}]}')))},
+           {'trapmaster_trap': ('Trap', 'Клавиша: ловушка в точке взгляда на 30 секунд — Замедление II и Слабость I в 2,5 блоках. Перезарядка 5 секунд.',
+                                'Key: a trap where you look for 30 seconds — Slowness II and Weakness I within 2.5 blocks. Cooldown 5 seconds.')},
+           ('melee_damage', 'ranged_resistance', 'health_low'), X)
+
+# 10.5 Alchemist — клавиша: эффекты по площади в точке взгляда
+oid = 'specialist_alchemist'
+put_branch(oid, 'minecraft:brewing_stand', 63, 'Alchemist',
+           'Алхимик: клавиша бросает в точку взгляда (до 12 блоков) алхимическую смесь — 6 урона всем врагам в 4 блоках. Перезарядка 6 с.',
+           'Specialist Alchemist: the key throws an alchemical mix where you look (up to 12 blocks) — 6 damage to all enemies within 4 blocks. Cooldown 6 s.',
+           {'alchemist_bomb': act('active_self', cooldown=120, hud_render={"should_render": False}, key=KEY,
+                                  entity_action=act('raycast', distance=12.0, block=True, entity=True, block_action=act('and', actions=[
+                                      cmd('execute as @e[distance=..4,type=!minecraft:player] run damage @s 6 minecraft:indirect_magic'),
+                                      cmd('particle minecraft:dragon_breath ~ ~0.5 ~ 1.5 0.5 1.5 0.05 120')])))},
+           {'alchemist_bomb': ('Alchemical Bomb', 'Клавиша: смесь в точке взгляда — 6 урона врагам в 4 блоках. Перезарядка 6 секунд.',
+                               'Key: a mix where you look — 6 damage to enemies within 4 blocks. Cooldown 6 seconds.')},
+           ('healing', 'ranged_resistance', 'health_low'), X)
+
+# 10.6 Skyranger — режим медленного падения (клавиша) + бонус по летающим, штраф по наземным
+oid = 'specialist_skyranger'
+MODE = f'{NS}:{oid}/skyranger_glide'
+put_branch(oid, 'minecraft:phantom_membrane', 64, 'Skyranger',
+           'Небесный рейнджер: клавиша включает планирование — медленное падение без урона от падения. Снаряды наносят +40 % урона летающим и −20 % наземным целям.',
+           'Specialist Skyranger: the key toggles gliding — slow falling with no fall damage. Projectiles deal +40% damage to flying targets and −20% to grounded ones.',
+           {'skyranger_glide': toggle(oid, 'skyranger_glide', key=KEY["key"]),
+            'skyranger_fall': act('modify_falling', velocity=0.3, take_fall_damage=False, **{"condition": active(MODE)}),
+            'skyranger_vs_air': dealt(mod(0.40, name='Skyranger'), damage_condition=PROJ, target_condition=FLYING),
+            'skyranger_vs_ground': dealt(mod(-0.20, name='Skyranger'), damage_condition=PROJ, target_condition=dict(FLYING, inverted=True))},
+           {'skyranger_glide': ('Sky Glide', 'Клавиша: планирование включено или выключено.', 'Key: gliding on or off.'),
+            'skyranger_fall': ('Sky Glide', 'В режиме планирования вы медленно падаете и не получаете урона от падения.',
+                               'While gliding you fall slowly and take no fall damage.'),
+            'skyranger_vs_air': ('Skyhunter', 'Снаряды наносят +40 % урона летающим целям.', 'Projectiles deal +40% damage to flying targets.'),
+            'skyranger_vs_ground': ("Skyranger's Limit", 'Снаряды наносят −20 % урона наземным целям.', 'Projectiles deal −20% damage to grounded targets.')},
+           ('ranged_resistance', 'resistance', 'health_low'), X)
+
 # ---------- слой веток (MERGE: replace=false → дополнит списки веток классов) ----------
 # по одному блоку на класс: условие «выбран класс arknights_skills» + наши подклассы этого класса
 _classes = {}
@@ -664,6 +1267,14 @@ def self_check():
                 problems.append(f'{cat}: нет {part}.json')
         if not langs['ru_ru'].get(f'profession.{NS}.{cat}'):
             problems.append(f'ru_ru: нет перевода profession.{NS}.{cat}')
+    # функции датапака — не JSON, поэтому ловим только известные ловушки (стенд 30.12: путь к storage пишется после id,
+    # а не через точку в самом id); McNBT-аргументы и имена звуков проверяет валидатор по спискам
+    for name, text in files.items():
+        if not name.endswith('.mcfunction'):
+            continue
+        for n, line in enumerate(text.split('\n'), 1):
+            if re.search(r'storage\s+[\w.-]+:[\w./-]*\.', line):
+                problems.append(f'{name}:{n}: путь к storage — после id (data modify storage mmcustom:state key …)')
     if problems:
         raise SystemExit('самопроверка не прошла:\n  ' + '\n  '.join(problems))
     # JSON сил — по индексу реальных кодеков (tools/codec_index.json): неизвестный тип, незнакомое или отсутствующее

@@ -26,6 +26,20 @@ Data-only мод для Origins + Pufferfish's Skills: подклассы, ко�
 
 Полная матрица «оригинал → реализация» и решения владельца — `docs/subclasses.md`.
 
+**1.1.0 — остальные шесть классов (35 веток; силы подробно — в `docs/subclasses.md`)**
+
+| Класс | Ветки |
+|---|---|
+| Defender | Guardian (аура Регенерации, −10 % HP), Juggernaut (+30 % HP, +20 % урона, лечение не действует), Duelist (рипост: Сила + Сопротивление после ближнего удара), Primal Protector (стихии на ударе, −10 % урона) |
+| Sniper | Heavyshooter (ближе — сильнее), Spreadshooter (AoE вокруг цели), Flinger (+3 урона при попадании), Hunter (магазин 8: +15 % за патрон), Loopshooter (чем ближе, тем сильнее), Skybreaker (+60 % по летающим, «пикирование» с волной при посадке) |
+| Caster | Splash, Blast (волна с отбросом), Chain (замедление вокруг цели), Mech-Accord (серия до 5), Phalanx (режим щита), Mystic (заряды 0–3), Shaper (убитый враг перерождается волком «Summon» на 30 с) |
+| Medic | Multi-target, Therapist (снятие негативных эффектов), Wandering, Incantation (удар лечит союзника), Chain (3 ближайших), Watchman («взлёт») |
+| Supporter | Summoner (вызов волка + аура призывам), Hexer (Слабость + Замедление вокруг цели), Abjurer (лечебный режим), Artificer (золотые сердца союзнику), Ritualist (яд + иссушение), Support Ranger |
+| Specialist | Ambusher (невидимость в неподвижности, теневой шаг), Geek (−15 % HP, удары усиливают союзников), Merchant (кошелёк: пока есть монеты — +30 % урона), Trapmaster (ловушка в точке взгляда), Alchemist (взрыв в точке взгляда), Skyranger (планирование, +40 % по летающим) |
+
+Общие механики: силы стрелков и магов срабатывают на урон от снаряда (`damage_condition: apoli:projectile`); «летающие» — тег типов
+`mmcustom:flying`; призыви (тег `mm_summon`) живут 30/60 с по счётчику `mm_sum` (`summon_tick`).
+
 ## Сборка
 
 ```

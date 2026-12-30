@@ -344,3 +344,20 @@ successfully!`, `Error loading power` / `missing powers` / `Failed to load funct
 version=2026.12.29-1`; в `mods/` — `mm-origins-custom-1.0.3.jar`; панель — «Работает».
 **Урок:** после пуша прода проверять `mm-autoupdate.status` (панель → Файлы → поиск по имени; файл 91 Б) — «failed … rolled-back» в журнале
 панели ошибкой не выглядит, сервер просто «запущен» на старой сборке. При неудаче — перезапуск не раньше чем через 15 минут после попытки.
+
+## 2026-12-30 — Подклассы: остальные шесть классов (35 веток), мод 1.1.0 в исходнике
+**Решение владельца (30.12):** HBM «пока не трогай, оставим в теоретических планах на будущее, сейчас важно закончить с подклассами и расами»
+(HBM — `docs/ntm.md`, отложено; кандидат на будущее — NTM: Continuum).
+**Данные (`mods-src/mmcustom/build.py`, VERSION 1.1.0):** Defender 4 (Guardian, Juggernaut, Duelist, Primal Protector), Sniper 6 (Heavyshooter,
+Spreadshooter, Flinger, Hunter, Loopshooter, Skybreaker), Caster 7 (Splash, Blast, Chain, Mech-Accord, Phalanx, Mystic, Shaper), Medic 6
+(Multi-target, Therapist, Wandering, Incantation, Chain, Watchman), Supporter 6 (Summoner, Hexer, Abjurer, Artificer, Ritualist, Support Ranger),
+Specialist 6 (Ambusher, Geek, Merchant, Trapmaster, Alchemist, Skyranger). Общие конструкторы: `attrs`, `aura`, `proj_hit` (`damage_condition:
+apoli:projectile`), `dealt`/`taken`, `dist` (bientity `apoli:distance`), `active`, `toggle`, `resource`, `mend`. Слой веток — по записи на класс
+(`arkskills:defender` … `arkskills:specialist`). Новые функции датапака: `shaper_summon`, `summoner_call`, `summon_tick` (счётчик `mm_sum`), тег типов
+`mmcustom:flying`; у каждой цели scoreboard теперь свой флаг в storage `mmcustom:state` (иначе новая цель не создалась бы в существующем мире).
+**Проверка:** `build.py --check` — 412 типов по кодекам, ошибок нет, 459 файлов. Валидатор поймал реальную ошибку до стента: `conditioned_attribute`
+ждёт модификатор атрибута (с полем `attribute`), а не простой `{operation, value}` (Купец). Индекс: `@either`-формы теперь разбирают вложенные
+записи (ключ активной силы «объект или строка» проверяется по настоящей записи `IActivePower$Key.CODEC`); валидатор: `entity_type` принимает список.
+**Расы (сверка):** в `arknights_races` 51 раса; по вики не хватает 7 рас персонажей — Cerato, Itra, Pilosa, Reproba, Cerberus, Nine-Tailed Vulpo,
+Unicorn (плюс неперсонажные категории: Feranmut, Beast Lord, Collapsal, Firstborn, Ageless, Chimera, Predecessor, Earthling). Что с ними делать — вопрос владельцу.
+**Стенд:** запущен 30.12 ~17:10 с jar 1.1.0; результат — ниже.

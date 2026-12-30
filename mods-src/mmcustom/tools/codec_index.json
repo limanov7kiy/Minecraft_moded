@@ -6966,6 +6966,16 @@
       "scalar": "STRING"
      }
     ]
+   },
+   "CODEC": {
+    "key": {
+     "req": true,
+     "scalar": "STRING"
+    },
+    "continuous": {
+     "req": false,
+     "scalar": "BOOL"
+    }
    }
   },
   "io/github/edwinmindcraft/apoli/api/power/configuration/power/ICooldownPowerConfiguration": {

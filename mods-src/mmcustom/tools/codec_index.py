@@ -380,6 +380,9 @@ def sdata_keys(instrs):
 def nested_nodes(spec):
     """Все вложенные записи в описании поля (учитывает обёртки list / alt / either)."""
     if not isinstance(spec, dict):
+        if isinstance(spec, list):  # список форм (например «или»): проверить каждую
+            for item in spec:
+                yield from nested_nodes(item)
         return
     if 'list' in spec:
         yield from nested_nodes(spec['list'])
