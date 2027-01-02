@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "f0e90d093c3c1efb629176a9db26b5981a292d83ac52460609123b5a8358eae1"
+hash = "98dd3f3dba8b45b44b39aec967c3718e1e8fc22a3ba64a36f1ea6c8523eca34a"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6847,9 +6847,8 @@ hash = "f2d6e4f93abbd4efdad16d85653a878415a43a7f389d12c3f0a4afdb5d002745"
 metafile = true
 
 [[files]]
-file = "mods/dimensions-of-alexs-caves.pw.toml"
-hash = "8f88f1e4c9bd3d933ffb7408e5cd84f2204edcd796df74e45a98fdb4c7033581"
-metafile = true
+file = "mods/dimensions-of-alexs-caves-1.20.1-1.0.4.jar"
+hash = "e9d1a929a6d19f289aafc00e6538f9c32126042d884826bbd4ae460e86a2c6c3"
 
 [[files]]
 file = "mods/disaster-ward-1.2.1.jar"

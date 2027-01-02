@@ -415,7 +415,10 @@ mr integrated-catalcysm  # both: Integrated Cataclysm 1.0.5 — структур
 mr create-framed    # both: Create: Framed 1.7.1 — варианты витражей
 mr create_oxidized  # both (серверные рецепты): Create: Oxidized 0.1.2 — окисление медных блоков
 mr aether-bedrock-mobs  # both: Aether Bedrock Mobs — мобы из Bedrock-версии Aether
-mr dimensions-of-alexs-caves  # both: Dimensions of Alex's Caves 1.0.4 — измерения для первичных биомов Alex's Caves
+#jar dimensions-of-alexs-caves-1.20.1-1.0.4.jar  # both: Dimensions of Alex's Caves 1.0.4 (mrqx0195, MIT) — измерения для первичных биомов Alex's Caves.
+#   Оригинальный jar Modrinth dimensions-of-alexs-caves байт-в-байт, только переименован: в имени автора есть апостроф (Dimensions-of-Alex's-Caves…),
+#   установщик пишет его в манифест как Alex's, а защита от дублей mm-autoupdate (pruneDuplicates) сравнивает имя буквально — не узнавала свой
+#   файл и удаляла его на сервере после установки (02.01, выпуск 2027.01.02-1). Оригинал Modrinth dimensions-of-alexs-caves, версия 1.20.1-1.0.4, version id j1560XGp, файл Dimensions-of-Alex's-Caves-1.20.1-1.0.4.jar.
 mr vs-hose-connectors  # both: VS / Sable Hose Connectors 0.2.3 — перенос жидкостей и энергии между кораблями Valkyrien Skies
 mr waystones-teleport-pets  # both: Waystones Teleport Pets 1.2 — питомцы телепортируются вместе с игроком
 # Отложено (02.01): sophisticated-storage — нужен Sophisticated Core ≥ 1.5.54, у нас 1.5.6; create-railways-navigator — бета и тянет dragonlib (Create: Dragons Plus);
