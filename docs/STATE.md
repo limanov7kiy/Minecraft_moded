@@ -542,4 +542,125 @@ sha256 `b65b7ac8…`, старой 1.1.0 — 404. Сервер пуст. 04:07:2
 «Unknown or incomplete command», безвредно); читать — вкладка «Файлы», кнопка «Скачать mm-autoupdate.status» с перехватом `fetch`.
 (2) Локальный `origin/claude/autoupdate-stable` — застывший снимок (показал коммит 31.10), `git fetch origin <ветка>` его не обновляет;
 настоящее состояние — только `git ls-remote` (урок от 15.12).
-**Открыто:** проверка игроками W41–W45 в игре; отчёты — в обычном порядке (Таблица).
+**Открыто (выпуск 31.12):** проверка игроками W41–W45 в игре; отчёты — в обычном порядке (Таблица).
+
+## 2027-01-02 — Обзор дополнений к нашим модам и проработка Epic Fight (в сборку ничего не добавлено)
+**Просьба владельца (02.01):** «посмотри какие дополнения есть на наши моды, что можно добавить не руша баланс, в особенности дополнения
+на хекс маджик, также надо заняться проработкой эпик файт для нас, но чтобы не ломало другие моды».
+**Дополнения — метод:** Modrinth API (поиск с фильтром Forge + 1.20.1; для кандидатов — последний релиз под Forge 1.20.1, дата,
+зависимости; зависимости сверены с нашей сборкой). Наши версии: Hex Casting 0.11.4 (последняя для 1.20.1 Forge, 27.08.2026), Hexerei
+0.4.2.3, Iron's Spells 3.16.3, Cataclysm 3.31, Ars Nouveau 4.12.7, Create 6.0.8, TACZ 1.1.8-hotfix2, Mekanism 10.4.16, YSM — наш форк
+3.0-snap2 (54 МБ, в сборке, 61 модель Arknights `.ysm`). Кандидатов 132, с релизом под Forge 1.20.1 — 91; рабочие файлы —
+`D:/mm-scratch/codec/addons/` (`table.txt`, `ver_rows.json`, `cands.txt`).
+**Hex Casting (25 с релизом):**
+- без влияния на баланс: MoreIotas 0.1.2 (строки и матрицы), HexThings 0.2.0, MieHex 1.0.2.3 (собран под 0.11.4; чары через хексы — вынести в отчёт),
+  Hex Spell Wheel 1.2.3 (клиент: колесо заклинаний), HexBoard 0.1.1;
+- связки с нашими модами: Hex-Ars Linker 0.9.5.1 (мана Ars Nouveau ↔ медиа, заклинания Ars из хексов), Iotic Spellbooks 1.1.0
+  (Iron's Spells ↔ Hex);
+- на решение владельца (мощные механики): Hexal 0.3.1 (виспы — каст на расстоянии; тянет MoreIotas), Hierophantics 1.4.1 (условные
+  хексы по триггерам), HexxyPlanes 0.2.3 (личное измерение-сейф), IoticBlocks 1.0.2 (чтение/запись блоков), HexDebug 0.9.2 (нужен EMI);
+- не подходят: только Fabric/Quilt (Hexical, HexCellular, HexPose, HexCassettes, Hexodus, Hextrogen), OP (HexOverpowered), чужие
+  зависимости без Forge-сборки (Hexxyskies → complex-hex, HexWeb → hexical, HexMapping, create-hexcasting, HexConnect). На Hexerei
+  дополнений нет.
+**Прочее (в таблице; всё — Forge 1.20.1):** Create — Diesel Generators 1.3.12, New Age 1.2.0, Design n Decor 0.4.0b, Framed 1.7.1,
+Oxidized 0.1.2, Railways Navigator 0.10.2 (бета), Ultimine 1.4.0, Connected 1.2.4, Jetpack 4.4.6, Enchantment Industry 2.5.5 (нужен
+create-dragons-plus), Garnished 2.1.7c; TACZ — Guns' Lights 2.9.0 (динамический свет выстрелов), Shots Fired 0.2.5.1 (гильзы; нужен
+jsconf), Combat Sense 1.0.1 (клиент: маркеры попаданий), GD656FrontVoice (нужен gd656killicon); Iron's Spells — ISSKJS 6.5 (свои
+заклинания через KubeJS), Winds Spellbooks 1.0.0 (новая школа), Dark Doppelganger 10.1.0 (босс-двойник), Ars 'n Spells 3.3.5, Spells
+Gone Wrong 2.0.2 (нужен jinxedlib); Cataclysm — Cataclysmic Crab Spawn 1.0.0, Integrated Cataclysm 1.0.5, Cataclysm Tools 2.0.0,
+Incinerator's Try Hard 1.0.6; Aether — Bedrock Mobs 1.0.0, Gravitation 1.1.7; Alex's Caves — Dimensions 1.0.4, Torpedoes 1.0.5,
+Exemplified 2.2, Adventure 1.0.1, Caves Delight 1.1.0; Valkyrien Skies — Hose Connectors 0.2.3, Valkib 1.1.0, VMod 1.9.1;
+Sophisticated Storage 1.5.35 (+ интеграция с Create; нужны chipped, trashslot, crafting-tweaks, item-borders); Waystones — Teleport
+Pets 1.2; Jade — Modded Entities 1.3.2 (тянет doggy-talents, swem); Botania — Croptania 0.3, Just Enough Botania 0.2.1 (нужен EMI),
+Mana Display 2.0, Bindable Mana Pool 1.1.0; Mekanism — Clean Vision 1.0.5, Neutron Activator 1.3.0; Ars — Geore Nouveau (нужен geore);
+YSM — Equipment Render Patch 1.0.0 (+ ysm-mapping-api).
+**Epic Fight 20.15.5 (02.01; отдельный стенд `D:/mm-scratch/test-ef`, прод и `pack/` не тронуты):**
+- мод: Modrinth, 4,2 млн загрузок, релиз 21.12.2026, 87 версий под 1.20.1 Forge; зависимости по `mods.toml` — только Forge ≥ 47.4 и
+  Minecraft 1.20.x, сторона BOTH (клиент и сервер), ни одного обязательного мода (playerAnimator больше не нужен); встроенные связки —
+  Better Third Person, KubeJS, Curios, Iris, Geckolib, AzureLib (но «Azure Lib version 3 is not supported yet» — наш 3.1.20), PlayerAnimator,
+  Vampirism, Ice and Fire, 3D Skin Layers, First Person Model, Controlify.
+- боевые события: Epic Fight подключён к `LivingHurtEvent`/`LivingDamageEvent`/`LivingAttackEvent`/`ShieldBlockEvent`/`KnockBackEvent` —
+  те же, на которых стоят силы наших подклассов (Apoli); `AttackEntityEvent` и `CriticalHitEvent` не использует. По байткоду совместимо.
+- настройка «под нас»: категории оружия — датапак `data/<ns>/capabilities/weapons/<предмет>.json` (`{"type": "epicfight:sword",
+  "attributes": {"common": {...}}}`), можно класть в `pack/kubejs/data/`; KubeJS-плагин (`EFUtilsJS`, `CustomSkill`/
+  `CustomChargeableSkill`/`CustomPassiveSkill`); правила мира в `epicfight-common.toml` — `canSwitchPlayerMode` (игрок сам переключает
+  «ванилла/Epic Fight»), `initialMode` (0 = ванилла, 1 = Epic Fight), `allowVanillaMelee`, `globalStun`, `keepSkills`, `weightPenalty`,
+  `noMobsInBossfight` — баланс, решение владельца. Вариант «не руша баланс»: `initialMode = 0` + `canSwitchPlayerMode = true`.
+- **статическая сверка миксинов** (`D:/mm-scratch/codec/mixin_audit.py` — читает class-файлы напрямую, без javap; хук безопасности
+  не пропускал запись файла в путь из аргументов → пути фиксированные, вывод в stdout): у Epic Fight 49 классов-миксинов, 46 целей,
+  68 пар (цель, метод); общие точки с **51 модом** (130 пар), у 8 модов обе стороны меняют инструкции в одном методе; одна реально
+  рискованная точка — **`MouseHandler.turnPlayer`** (клиент): Epic Fight делает `@Redirect` вызова `LocalPlayer.turn(DD)V` (обработчик:
+  `if (!camera.turnCamera(x, y)) player.turn(x, y)`), а этот же вызов правят Unbound 0.15.4 (`@ModifyArg`, индексы 0 и 1), TACZ 1.1.8
+  (`@WrapOperation`) и наш порт Cataclysm Spellbooks 1.2.9 (`@WrapOperation`); Supplementaries и Superb Warfare там же —
+  `WrapWithCondition`/`ModifyVariable`. MixinExtras в Forge 47 сцепляет `Redirect` с `WrapOperation`, краш не обязателен, но проверяется
+  только запуском клиента (на серверном стенде не видно). Запасной путь — в mm-compat заменить этот `Redirect` совместимым инжектором.
+- **YSM:** в сборке наш форк YSM 3.0-snap2 с 61 моделью Arknights; Epic Fight анимирует стандартную модель игрока, YSM её подменяет →
+  без связки анимаций на моделях не будет. Связка — **EpicYSM 1.2.1** (Modrinth, 18.11.2026; клиент, серверу не нужен; требует Epic Fight
+  ≥ 20.10.2 и YSM 2.6.5 — сделано на 2.x; шифрованные `.ysm` поддерживаются: поза Epic Fight вписывается в скелет YSM перед отрисовкой,
+  оружие рисует Epic Fight). С нашим форком 3.0 — только проверка на клиенте; при расхождении правим форк.
+- **«Epic Fight Nightfall»** — аддон с оружием и анимациями (Yamato, HF-клинки; ~4,2 млн загрузок), только CurseForge. EpicYSM с ним умеет.
+- дополнения Epic Fight под Forge 1.20.1 (Modrinth, 97 проектов): визуал/связки — Iron's Spells Enhanced Animation 2.6.0, EFMCompat 2.0
+  (тянет weapons-of-miracles и battle-arts), Epic Fight Mod Compat 1.2.0 (31.12.2026), Sword Light Modifications 20.14.13, Epic Curios
+  Compat Extended; контент/баланс — Sword Soaring 4,8 млн, Weapons of Miracles 2,3 млн, Battle Arts, Epic Skill Tree 20.2.9, Epic ParCool
+  20.13.0, Annoying Villagers, Clash Blade, Invincible Lib.
+- **Стенд `D:/mm-scratch/test-ef` (запуски 1–2, 02.01):** запуск 1 упал на CONSTRUCT — `ConcurrentModificationException` в
+  `HashMap.computeIfAbsent` у Enhanced Celestials 2 (Core и его аддон Default Lunar Events регистрируют звуки из разных потоков
+  загрузки): гонка внутри EC2, Epic Fight лишь изменил тайминг (до этого десятки стартов без сбоев). Запуск 2 эту фазу прошёл:
+  **Done (3254,8 с)** — в обычном диапазоне (2789–3589 с); ошибок применения миксинов нет, ошибок с упоминанием epicfight нет,
+  far-chunk **0**, FATAL 0, 348 ERROR — прежний шум (+ 129 строк «Failed to load function miniboss_boss_bars:*» — чужой датапак,
+  на базовом стенде то же). Загрузились связки Geckolib, Vampirism, Ice and Fire, Curios, PlayerAnimator; KubeJS нашёл плагин epicfight.
+  В покое: overworld 1,11 мс/тик, TPS 20, куча 3,7 ГБ из 6, метапространство 782 МБ. Серверная часть чистая; всё рискованное —
+  на клиенте.
+**Открыто:** решение владельца по списку дополнений; по Epic Fight — клиентский тест (мышь/камера с Unbound, TACZ и Cataclysm Spellbooks;
+EpicYSM с форком 3.0; TACZ и магия в руках; наши подклассы в бою) и выбор режима (`initialMode`).
+
+## 2027-01-02 — Дополнения к модам: отбор, порты Hex Casting, mm-compat 0.5.27, выпуск 2027.01.02-1
+**Решение владельца (02.01, дословно):** «Ставь всё, где нету проблем и конфликтов, тестируй, проверь почему у Guns' Lights проблема,
+если возможно исправить, то ставь с исправлением». После вопроса о производительности.
+**Состав (21 файл в `pack/mods`):** Hex Casting — порты MoreIotas 0.1.2, HexThings 0.2.0, MieHex 1.0.2.3 (`*-mmport.jar`,
+`ordering=AFTER` у зависимости hexcasting), HexBoard 0.1.1, Hex Spell Wheel 1.2.3 (клиент); связки — Hex-Ars Linker
+0.9.5.1, Iotic Spellbooks 1.1.0, Ars 'n Spells 3.3.5, KubeJS Iron's Spells 6.5-3.16; TACZ — Shots Fired 0.2.5.1 (+ JasonConfig 1.1.1),
+Combat Sense 1.0.1 (клиент), TaCZ x Guns Lights 2.9.0 (клиент; сторона в packwiz поправлена вручную); прочее — Cataclysm Tools 2.0.0,
+Integrated Cataclysm 1.0.5, Create: Framed 1.7.1, Create: Oxidized 0.1.2, Aether Bedrock Mobs 1.5.0, Dimensions of Alex's Caves 1.0.4,
+VS / Sable Hose Connectors 0.2.3, Waystones Teleport Pets 1.2; mm-compat 0.5.27. Объём +57 МБ jar к 2159 МБ (+3 %).
+**Отбраковано и отложено:** Create: Design n' Decor — собран под Create 0.5.1, на Create 6 падает; Sophisticated Storage — нужен
+Sophisticated Core ≥ 1.5.54 (у нас 1.5.6); Create Railways Navigator — бета и тянет Create: Dragons Plus; **HexTweaks 5.3.3 —
+снят уже во время выпуска:** в первом обзоре описан как «мелкие полезные паттерны», а в полном описании — «grand spells» (более мощные
+варианты обычных заклинаний), выключателя в конфиге нет → баланс, решение владельца (заодно его тег ссылается на отсутствующую сущность
+`hextweaks:sbe` — ошибка в журнале). В modlist — раздел
+«Дополнения к модам».
+**Отбор — три фильтра:** (1) Modrinth API: релиз под Forge 1.20.1 и обязательные зависимости (132 кандидата, 91 с релизом);
+(2) `D:/mm-scratch/codec/addon_audit.py` — зависимости из `mods.toml` с диапазонами против версий сборки (нашло: Railways Navigator →
+dragonlib, Shots Fired → jsconf, MieHex → mielib (внутри jar), Sophisticated Storage → Core 1.5.54) и миксины кандидата против 196 модов
+сборки: ни у одного принятого нет совпадения инструкций; (3) стенды.
+**Гонка загрузки Hex Casting:** Hex Casting 0.11.4 (Forge) создаёт реестры в конструкторе (`ForgeHexInitializer.initRegistries`:
+разморозить `BuiltInRegistries.REGISTRY`, зарегистрировать `hexcasting:iota_type` и другие, заморозить). У HexThings, MieHex, MoreIotas
+зависимость объявлена `ordering = NONE` — на полном стенде их конструктор сработал раньше, первый доступ к `HexIotaTypes` упал на
+«Registry is already frozen (trying to add key ResourceKey[minecraft:root / hexcasting:iota_type])», MieHex следом — `NoClassDefFoundError
+HexIotaTypes`. На мини-стенде не воспроизводится (9–14 модов, порядок «везёт»). Исправление — порты (`jar_patch_ordering.py`):
+в `mods.toml` только `ordering = "AFTER"` у hexcasting, остальное байт-в-байт (MIT). Проверка портов — только полным стендом.
+**Guns' Lights:** причина — мод подсовывает свет пуль в ванильный `BlockLightEngine` (`LightEngineMixin` в `getEmission`) и дёргает
+`LevelLightEngine.checkBlock`; Starlight подменяет блочный свет своим движком, миксин мода попадает в неиспользуемый класс → света нет,
+краша нет. Исправление в mm-compat 0.5.27: `GunsLightsStarlightMixin` (клиент) — `@WrapOperation` на `BlockState.getLightEmission` в
+`BlockStarLightEngine.checkBlock` и `calculateLightValue`, свет из `LightPositionRegistry` мода (отражение), только на потоке клиента.
+MixinExtras добавлена в компиляцию (`mixinextras-common:0.3.6`, только compileOnly; в игре её приносят другие моды), Starlight — тоже
+compileOnly (Modrinth version id `cNa0vkNj`). `getLightEmission` — метод Forge без SRG-имени: строка инъекции не ремапится, refmap
+записи нет. Сам свет проверяется только в игре (W49).
+**Тесты.** Мини-стенд `D:/mm-scratch/mini-hex` (Hex Casting + 7 библиотек, Done за 11 с; `codec/mini-hex-run.sh`): 12 вариантов —
+каждый аддон отдельно, оригиналы против портов, все вместе, связки с Iron's Spells и Ars Nouveau — все зелёные. Полный стенд
+`D:/mm-scratch/test-add` (копия `test-fn` + 20 jar серверной стороны + mm-compat 0.5.27; жёсткие ссылки на jar): запуск 1 — CONSTRUCT,
+падение трёх модов (Design n' Decor, HexThings, MieHex — причины выше); запуск 2 — порты прошли CONSTRUCT, но «FAILED TO BIND TO PORT»:
+запустил одновременно с мини-стендом на том же порту (теперь стенд на 25566); запуск 3 (без Design n' Decor, с портами; HexTweaks ещё был
+в наборе — снят позже): **Done (3463 с)**, FATAL 0, ошибок применения миксинов нет, far-chunk 0, «Can't keep up» 1×; 352 ERROR — прежний шум
+плюс две новые безобидные: `EventSubclassTransformer: Could not find parent io/yukkuric/hexparse/…` (у Hex-Ars Linker есть классы
+необязательной интеграции с HexParse — его в сборке нет, класс не грузится) и `Couldn't parse data file cataclysm_tools:ignitium_*` ×5 —
+пустые файлы рецептов в `deeper_and_darker_to_cataclysm-1.2.0` (давно в сборке, на проде те же строки; рецепты самого Cataclysm Tools
+называются `*_recipe.json` и грузятся). В покое: overworld 0,44 мс/тик, TPS 20 (стенд с Epic Fight на том же этапе: 1,11 мс),
+RSS 7,19 ГБ (Epic Fight: 7,12 ГБ). Журнал — `D:/mm-scratch/codec/addons/runs/run3-done-3463s.log`.
+**Ловушки:** (1) `scripts/add-mods.sh` повторно добавил четыре мода, у которых слуг в modlist не совпадал с именем файла в паке
+(pollution-of-the-realms → adpother, wonderland-jar → the_wonderland, more_avaritia → moreavaritia, celestia-sky → celestia) и обновил
+ForgeEndertech через зависимость — откатил, слуги выровнял, четыре дубля и design-n-decor внесены в `must_absent` precommit;
+(2) packwiz не понимает Modrinth-сторону `client_only_server_optional` и ставит `both` — править руками;
+(3) на базовом стенде `test-fn` лежит лишний `connectivity-1.20.1-7.7.jar` (в сборке нет) — расхождение списков на один файл.
+**Выпуск 2027.01.02-1:** версия в `pack.toml` и `mm_pack_version.txt`, `refresh.sh` (1877 записей), W46–W52, compat.md («Дополнения к
+модам»), CLAUDE.md (mm-compat), precommit exit 0. ПРОД_ИТОГ.

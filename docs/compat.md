@@ -2237,3 +2237,75 @@ MCreator ставится целиком в зоне записи генерац
   с `HurtTime` стоят на месте. Для серий команд — `D:/mm-scratch/codec/rconseq.py` (одно подключение, команды через `;;`, `sleep N`):
   отдельный запуск Python на перегруженной машине идёт 5–10 с, а волк «Summon» живёт 30 с.
 **Откат:** `pack/mods/mm-compat-0.5.25.jar` вместо 0.5.26, `scripts/refresh.sh` (с ним обрезка возвращается — прегенерацию после отката не делать).
+
+## Epic Fight: исследование под 1.20.1 Forge (02.01, в сборку не добавлен)
+Отдельный стенд `D:/mm-scratch/test-ef` (копия `test-fn`: `mods` — жёсткие ссылки на jar стенда + `epic-fight-20.15.5-mc1.20.1-forge.jar`,
+RCON 25575 включён). Полная запись — `docs/STATE.md`, 02.01.
+**Зависимости (по `mods.toml`):** только Forge ≥ 47.4 и Minecraft 1.20.x, сторона BOTH — обязателен и на сервере, и у каждого клиента;
+ни одного обязательного мода. Встроенные связки: Better Third Person, KubeJS, Curios, Iris, Geckolib, AzureLib (версия 3 не поддержана:
+«Azure Lib version 3 is not supported yet»), PlayerAnimator, Vampirism, Ice and Fire, 3D Skin Layers, First Person Model, Controlify.
+**Смесь с нашими модами — статическая сверка миксинов** (`D:/mm-scratch/codec/mixin_audit.py`, отчёт `codec/ef/audit.out`): 49 классов-
+миксинов, 46 целей; общие точки с 51 модом (130 пар «класс, метод»), у 8 — обе стороны меняют инструкции в одном методе. Единственная
+рискованная точка — `MouseHandler.turnPlayer` (клиент): Epic Fight делает `@Redirect` вызова `LocalPlayer.turn(DD)V`, этот же вызов правят
+Unbound 0.15.4 (`@ModifyArg`), TACZ 1.1.8 и наш порт Cataclysm Spellbooks 1.2.9 (`@WrapOperation`). MixinExtras сцепляет `Redirect`
+и `WrapOperation`, поэтому краш не обязателен; проверяется только клиентом. Если клиент падает с «Critical injection failure» на
+`MouseHandler` — в mm-compat заменить этот `Redirect` совместимым инжектором (обработчик Epic Fight: `if (!camera.turnCamera(x, y))
+player.turn(x, y)`).
+**Гонка при загрузке:** первый запуск стенда упал на CONSTRUCT с `ConcurrentModificationException` в `ForgeRegistrationService.register`
+у Enhanced Celestials 2 (Core и Default Lunar Events регистрируют звуки параллельно). Это гонка внутри EC2 — при повторном запуске не
+повторилась; на проде не встречалась. Если после добавления любого мода сервер падает так на старте — просто перезапустить.
+**YSM:** Epic Fight анимирует стандартную модель игрока, YSM её подменяет — нужна связка EpicYSM (клиент; сделана под YSM 2.6.5,
+с нашим форком 3.0-snap2 проверять на клиенте).
+**Что проверять только на настоящем ПК:** поворот мыши/камера (Unbound, TACZ, Cataclysm Spellbooks), стрельба TACZ и каст Iron's Spells
+в руках, корабли Valkyrien Skies и сиденья Create, боевые силы подклассов Arknights (удары, рипосты), FPS на слабых видеокартах.
+
+## Дополнения к модам: Hex Casting, магия, TACZ, Create (сборка 2027.01.02-1, решение владельца 02.01)
+**Решение владельца:** «ставь всё, где нету проблем и конфликтов, тестируй, проверь почему у Guns' Lights проблема, если возможно
+исправить, то ставь с исправлением». Список и отбраковка — `docs/STATE.md` 02.01, `pack/modlist.txt` (раздел «Дополнения к модам»).
+**Метод отбора (132 кандидата):** Modrinth API — последний релиз под Forge 1.20.1 и обязательные зависимости; затем
+`D:/mm-scratch/codec/addon_audit.py` — по каждому jar: обязательные зависимости из `mods.toml` с диапазонами против версий сборки
+и сверка миксинов с 196 модами сборки, у которых есть миксины (общие «класс-цель, метод»; рискованные пары, где обе стороны меняют
+инструкции; совпадение самой инструкции). Ни у одного принятого кандидата нет совпадения инструкций с модами сборки.
+**Гонка загрузки Hex Casting (HexThings, MieHex, MoreIotas).** Hex Casting 0.11.4 (Forge) создаёт свои реестры в конструкторе мода:
+`ForgeHexInitializer.initRegistries` размораживает `BuiltInRegistries.REGISTRY`, регистрирует `hexcasting:iota_type` и другие, замораживает
+снова. У трёх аддонов зависимость от hexcasting объявлена с `ordering = NONE`: при параллельной загрузке их конструктор может сработать
+раньше конструктора Hex Casting, первый же доступ к `HexIotaTypes` пытается создать реестр при замороженном корне —
+`Registry is already frozen (trying to add key ResourceKey[minecraft:root / hexcasting:iota_type])`, дальше `NoClassDefFoundError:
+Could not initialize class HexIotaTypes`. На полном стенде это случилось с первого запуска; на мини-стенде (9–14 модов) не
+воспроизводится — там порядок «везёт». Исправление — порты `pack/mods/*-mmport.jar`: в `META-INF/mods.toml` только
+`ordering = "AFTER"` у зависимости hexcasting, остальное содержимое байт-в-байт (MIT); скрипт — `D:/mm-scratch/codec/jar_patch_ordering.py`.
+Отсюда правило: **аддоны Hex Casting проверять только полным стендом.**
+**Снят при выпуске:** HexTweaks 5.3.3 — «grand spells» (более мощные варианты обычных заклинаний) без выключателя в конфиге: баланс, решение владельца (в первом обзоре 02.01 описан неверно).
+**Отбраковано:** Create: Design n' Decor 0.4.0b — собран под Create 0.5.1, на Create 6 падает на загрузке (`NoClassDefFoundError:
+com/simibubi/create/content/kinetics/BlockStressDefaults`); Sophisticated Storage 1.5.35 — требует Sophisticated Core ≥ 1.5.54, в сборке
+1.5.6 (обновлять ядро нужно вместе с Backpacks — отдельно); Create Railways Navigator 0.10.2-beta — бета и тянет Create: Dragons Plus.
+**Guns' Lights под Starlight (mm-compat 0.5.27).** TaCZ x Guns Lights Addon 2.9.0 подсовывает свет пуль в ванильный
+`BlockLightEngine.getEmission` (свой `LightEngineMixin`) и дёргает `LevelLightEngine.checkBlock`; Starlight заменяет блочный свет
+своим движком — миксин мода попадает в неиспользуемый класс, свет не появляется, краша нет (на странице мода: «не работает со
+Starlight»). Связка: `GunsLightsStarlightMixin` (клиент) — `@WrapOperation` на `BlockState.getLightEmission` в
+`BlockStarLightEngine.checkBlock` и `calculateLightValue`, значения берёт из реестра мода (`LightPositionRegistry.getOrMinusOne`,
+отражение — без мода связка молчит), только на потоке клиента. Имена: `getLightEmission` — метод Forge без SRG-имени, поэтому строка
+инъекции не ремапится; записи в refmap у этого миксина нет — это нормально. MixinExtras в компиляцию добавлена явно
+(`io.github.llamalad7:mixinextras-common:0.3.6`): в игре библиотеку приносят другие моды (jar-in-jar, в сборке до 0.5.5), наша банка её
+не содержит. Сторона мода в packwiz поправлена вручную на `client` (Modrinth пишет `client_only_server_optional` — packwiz этого
+не понимает и ставит `both`). **Сам свет проверяется только в игре (W49).**
+**Мини-стенд `D:/mm-scratch/mini-hex`** (Hex Casting + paucal, inline, patchouli, caelus, architectury, cloth-config, kotlin; Done за 11 с;
+прогон — `D:/mm-scratch/codec/mini-hex-run.sh <имя> <аддоны>`, останавливает сервер по Done, журналы в `results/`): 12 вариантов —
+каждый аддон отдельно, оригиналы против портов, все вместе, связки с Iron's Spells и Ars Nouveau — все зелёные.
+**Полный стенд `D:/mm-scratch/test-add`** (копия `test-fn` + 20 jar дополнений + mm-compat 0.5.27): запуск 1 — падение CONSTRUCT
+(Design n' Decor, HexThings, MieHex — причины выше); запуск 2 — порты прошли CONSTRUCT, но сервер упал на «FAILED TO BIND TO PORT»:
+я запустил его одновременно с мини-стендом на том же порту 25565 (ловушка: у всех стендов порт один; полный стенд теперь на 25566);
+запуск 3 — **Done (3463 с)**, FATAL 0, ошибок применения миксинов нет, far-chunk 0. Две новые безобидные строки в журнале:
+`EventSubclassTransformer: Could not find parent io/yukkuric/hexparse/…` (классы необязательной интеграции Hex-Ars Linker с HexParse —
+его в сборке нет) и `Couldn't parse data file cataclysm_tools:ignitium_*` ×5 — пустые файлы рецептов в `deeper_and_darker_to_cataclysm`
+(давно в сборке, на проде те же строки; рецепты Cataclysm Tools называются `*_recipe.json` и грузятся).
+**Ещё одна ловушка — обратные кавычки в тексте внутри bash:** строка для `docs/STATE.md` с фрагментами в `…` внутри двойных кавычек
+bash выполнил как подстановки команд и записал в файл с дырами (поймано перечитыванием). Тексты с `…` для файлов писать только
+инструментом Edit/Write, не через `python -c "…"` в bash.
+**Ловушка `scripts/add-mods.sh`:** скрипт пропускает только те моды, у которых уже есть `mods/<слуг>.pw.toml`; в modlist были четыре
+строки со слугом, не совпадающим с именем файла в паке (`pollution-of-the-realms` → `adpother.pw.toml`, `wonderland-jar` →
+`the_wonderland.pw.toml`, `more_avaritia` → `moreavaritia.pw.toml`, `celestia-sky` → `celestia.pw.toml`), и при первом же запуске скрипта
+он добавил их вторично (дубликаты модов — на сервере и клиентах это краш) и заодно обновил ForgeEndertech через зависимость.
+Слуги в modlist выровнены по файлам в паке (теперь скрипт идемпотентен); после любого запуска скрипта сверять `git status pack/mods`
+с ожидаемым списком. На базовом стенде `test-fn` лежит лишний `connectivity-1.20.1-7.7.jar` (в сборке его нет с 14.12) — на результат
+не влияет, но список модов стенда и индекса расходится на один файл.

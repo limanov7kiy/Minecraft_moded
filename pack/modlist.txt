@@ -102,7 +102,7 @@ mr dimensional-dungeons
 #jar the-twilight-forest
 
 ## Реализм (умеренный)
-mr pollution-of-the-realms      # both: Pollution of the Realms / AdPother 8.1.53 (EnderLabs aka Fitoco, LGPL-3.0): видимые облака загрязнения (углерод/сера/пыль) от сжигания топлива, кислотные дожди, эффекты на урожай/деревья/здоровье. Конфиг «мягкого старта» — pack/config/adpother-*.toml (см. compat.md, 2026.11.13-3)
+mr adpother                         # both: Pollution of the Realms / AdPother 8.1.53 (EnderLabs aka Fitoco, LGPL-3.0): видимые облака загрязнения (углерод/сера/пыль) от сжигания топлива, кислотные дожди, эффекты на урожай/деревья/здоровье. Конфиг «мягкого старта» — pack/config/adpother-*.toml (см. compat.md, 2026.11.13-3)
 mr legendary-survival-overhaul
 mr serene-seasons
 
@@ -116,7 +116,7 @@ mr serene-seasons
 #jar LetYourFriendEating_1.1.3_1.20.1_Forge.jar      # both: Let Your Friend Eating! 1.1.3: кормление друзей с рук; требует cloth_config
 #jar holdtofeed-1.0.1-1.20.1-forge.jar               # both: Hold to Feed 1.0.1 — аддон LYFE: удерживай кнопку, чтобы покормить
 #jar Ping-Wheel-1.12.1-forge-1.20.1.jar              # both: Ping Wheel 1.12.1: метки-пинги на колесе, видны всем
-mr wonderland-jar                # both: wonderland.jar (The Wonderland) 3.0.3, ARG-хоррор: 25 уровней-измерений и 32 сущности — следят и утаскивают игрока (вход НЕ через кровать), выход — белый Pillar; GeckoLib; граница мира на the_wonderland:* снята (mm-compat 0.5.21, решение владельца 01.12); известные баги: туман с оптимизаторами (Embeddium/Oculus), фолл-дамаг при TPS-просадках
+mr the_wonderland                # both: wonderland.jar (The Wonderland) 3.0.3, ARG-хоррор: 25 уровней-измерений и 32 сущности — следят и утаскивают игрока (вход НЕ через кровать), выход — белый Pillar; GeckoLib; граница мира на the_wonderland:* снята (mm-compat 0.5.21, решение владельца 01.12); известные баги: туман с оптимизаторами (Embeddium/Oculus), фолл-дамаг при TPS-просадках
 #jar NostalgicTweaks-mc1.20.1-Forge-2.0.0-beta.922.jar # both: Nostalgic Tweaks 2.0.0-beta.922: серверный форс твиков; включена ТОЛЬКО стамина (бег 23 с, восст. 12 с, NORMAL при движении, бесконечная в мирном) + HUD-полоса; вся «ностальгия» выключена в конфигах pack/config/nostalgic_tweaks/ (решение владельца 01.12 «главное, чтобы была стамина»); требует architectury
 #jar Enhanced-Celestials-2-Core-Forge-1.20.1-1.0.3.3.jar # both: Enhanced Celestials 2 Core 1.0.3.3 (форк Corgi Taco): лунные события (кровавая луна и др.); выбор владельца 01.12 «было бы неплохо»; требует Corgilib + Data_Anchor
 #jar Enhanced-Celestials-2-Default-Lunar-Events-Forge-1.20.1-1.0.0.6.jar # both: EC2 Default Lunar Events 1.0.0.6 — набор событий луны для EC2
@@ -128,12 +128,12 @@ mr wonderland-jar                # both: wonderland.jar (The Wonderland) 3.0.3, 
 
 ## Удобство и мультиплеер
 mr polymorph
-mr more_avaritia              # both: MoreAvaritia 2.5 (KaszubDev, ARR): расширение Avaritia — «мутированные» забавные предметы/контент (по мотивам видео «ВЕЧНЫЙ мод», решение владельца 13.11)
+mr moreavaritia              # both: MoreAvaritia 2.5 (KaszubDev, ARR): расширение Avaritia — «мутированные» забавные предметы/контент (по мотивам видео «ВЕЧНЫЙ мод», решение владельца 13.11)
 mr re-avaritia                # both: Re:Avaritia 1.4.4 (Nova-Committee, MIT): гринд-эндгейм «бесконечности» — нейтрон/кристальная матрица/инфинити-материалы; балансе-скрипт убирает рецепты брони/меча бесконечности (mm_reavaritia_balancer.js)
 mr draconic-evolution         # both: Draconic Evolution 3.1.2.621 (brandon3055, выбирается владельцем 13.11 — «контент, пробивающий Avaritia»); требует BrandonsCore + CodeChicken Lib
 mr brandons-core              # both: Brandon's Core 3.2.1.302 — библиотека для Draconic Evolution
 mr codechicken-lib            # both: CodeChicken Lib 4.4.0.528 (LGPL-2.1) — библиотека для DE/BC                # both: Polymorph 0.49.11 (TheIllusiveC4, LGPL-3.0): выбор рецепта при конфликтах — два мода дают одинаковый крафт, кнопка в верстаке/печке показывает все варианты (R-жалоба владельца 13.11)
-mr celestia-sky                   # both: Celestia: Shooting Stars 1.2.4 (Supers chiang, MIT): синхронные метеорные потоки в Overworld — сервер считает траекторию, все игроки видят одну и ту же падающую звезду. Чисто атмосфера (decoration), баланс не трогает
+mr celestia                        # both: Celestia: Shooting Stars 1.2.4 (Supers chiang, MIT): синхронные метеорные потоки в Overworld — сервер считает траекторию, все игроки видят одну и ту же падающую звезду. Чисто атмосфера (decoration), баланс не трогает
 mr tweaked-controllers
 #jar the-shooting-star-demo     # both: The Shooting Star [Demo] 1.6.1 (rimuru_dev, ARR): космический мод «Stellar Remote» — предмет-пульт: наведение перекрестья призывает орбитальные удары (рейлган с орбиты и др.); требует rimulib 1.3.1; добавлен по просьбе игрока (видео-обзор SilentCraft), кейс R-024
 #jar the-shooting-star-addition # both: The Shooting Star Addition: SA Series 1.9.1 (Adamko-10, фан-аддон): 4 новых навыка для Stellar Remote — комета, Луна, звёздная вспышка на перекрестье; требует базу + rimulib 1.3.1
@@ -392,3 +392,33 @@ mr scp-foundation-requisites     # both: SCP: Foundation Requisites 3.2 (Egorich
 
 ## Vampirism (поток 75, решение владельца В78 «а по возможности»; оценка — docs/vampirism.md, находки — docs/compat.md «Vampirism»)
 mr vampirism                     # both: Vampirism 1.20.1-1.10.17 (maxanier, cheaterpaul; LGPL-3.0) целиком: фракции вампиров и охотников, вампиры и охотники по Overworld, захват деревень, 9 построек, Вампирский лес (TerraBlender). Библиотека TeamLapen внутри jar. Оборотни, Integrations и аддон Iron's — НЕ ставим (условие В78). Города Lost Cities обходят постройки (defaultconfigs/lostcities-server.toml avoidStructures). ru_ru в jar неполный — 45 строк в russian-moded/assets/vampirism
+
+## Дополнения к модам сборки (02.01, решение владельца: «ставь всё, где нет проблем и конфликтов»; обзор, отбраковка и тесты — docs/STATE.md 02.01, docs/compat.md «Дополнения к модам»)
+# Hex Casting (Forge 0.11.4) создаёт свои реестры в конструкторе мода. У трёх аддонов зависимость объявлена с ordering=NONE —
+# их конструктор может сработать раньше и падает на «Registry is already frozen». Ниже порты (-mmport.jar в pack/mods): в mods.toml
+# только ordering=AFTER у зависимости hexcasting, остальное байт-в-байт как у авторов (MIT); скрипт порта — D:/mm-scratch/codec/jar_patch_ordering.py
+#jar moreiotas-forge-1.20.1-0.1.2-mmport.jar                   # both (порт): MoreIotas 0.1.2 — Hex Casting: строки и матрицы (Talia-12, MIT); оригинал Modrinth moreiotas
+#jar hexthings-forge-0.2.0+1.20.1-mmport.jar                  # both (порт): HexThings 0.2.0 — Hex Casting: паттерны-заполнители, работа со списками (real-septicake, MIT); оригинал Modrinth hexthings
+#jar miehex-forge-1.0.2.3+0.11.4+1.20.1-SNAPSHOT-mmport.jar   # both (порт): MieHex 1.0.2.3 — Hex Casting: обработка ошибок, чары через хексы (xm1221, MIT); MieLib и MixinExtras внутри jar; оригинал Modrinth miehex
+mr hexboard         # both: HexBoard 0.1.1 — Hex Casting: доска для записи хексов в игре (yggdyy, MIT)
+mr hex-spell-wheel  # client: Hex Spell Wheel 1.2.3 — Hex Casting: колесо заклинаний, клавиша ` (drtheodor, MIT)
+mr hex-ars-linker   # both: Hex-Ars Linker 0.9.5.1 — мана Ars Nouveau ↔ медиа Hex Casting, заклинания Ars из хексов (YukkuriC, MIT)
+mr ioticspellbooks  # both: Iotic Spellbooks 1.1.0 — Iron's Spells 'n Spellbooks ↔ Hex Casting (Mephodio, GPL-3.0)
+mr ars-n-spells     # both: Ars 'n Spells 3.3.5 — мост Ars Nouveau ↔ Iron's Spells 'n Spellbooks
+mr isskjs           # both: KubeJS Iron's Spells 6.5-3.16 — свои заклинания и книги через KubeJS; без скриптов ничего не меняет
+mr shots-fired      # both: Shots Fired 0.2.5.1 — при выстреле выпадает пустая гильза (предмет); зависимость jsconf
+mr jsconf           # both: JasonConfig 1.1.1 — библиотека Shots Fired
+mr combat-sense     # client: Combat Sense 1.0.1 — маркеры попаданий и убийств, отдача камеры, указатель направления урона
+mr tacz-x-guns-lights-addon  # client: TaCZ x Guns Lights 2.9.0 — динамический свет выстрелов (вспышки, трассеры). Под Starlight работает через mm-compat 0.5.27 (GunsLightsStarlightMixin)
+mr cataclysm-tools  # both: Cataclysm Tools 2.0.0 — инструменты из ignitium и cursium (L_Ender's Cataclysm)
+mr integrated-catalcysm  # both: Integrated Cataclysm 1.0.5 — структуры Cataclysm с интеграцией Quark/Supplementaries/Create (опечатка в слуге авторская)
+mr create-framed    # both: Create: Framed 1.7.1 — варианты витражей
+mr create_oxidized  # both (серверные рецепты): Create: Oxidized 0.1.2 — окисление медных блоков
+mr aether-bedrock-mobs  # both: Aether Bedrock Mobs — мобы из Bedrock-версии Aether
+mr dimensions-of-alexs-caves  # both: Dimensions of Alex's Caves 1.0.4 — измерения для первичных биомов Alex's Caves
+mr vs-hose-connectors  # both: VS / Sable Hose Connectors 0.2.3 — перенос жидкостей и энергии между кораблями Valkyrien Skies
+mr waystones-teleport-pets  # both: Waystones Teleport Pets 1.2 — питомцы телепортируются вместе с игроком
+# Отложено (02.01): sophisticated-storage — нужен Sophisticated Core ≥ 1.5.54, у нас 1.5.6; create-railways-navigator — бета и тянет dragonlib (Create: Dragons Plus);
+# create-design-n-decor — собран под Create 0.5.1, на Create 6 падает на загрузке (NoClassDefFoundError BlockStressDefaults);
+# hextweaks 5.3.3 — «grand spells» (более мощные варианты обычных заклинаний), выключателя в конфиге нет — баланс, нужно решение владельца (в первом обзоре 02.01 описан неверно).
+# Epic Fight — отдельная проработка, в сборке нет.

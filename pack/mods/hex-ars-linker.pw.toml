@@ -1,0 +1,13 @@
+name = "Hex-Ars Linker"
+filename = "hex_ars_link-1.20.1-0.9.5.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Yntfg3XG/versions/EcAoCfLK/hex_ars_link-1.20.1-0.9.5.1.jar"
+hash-format = "sha512"
+hash = "ba0817cc545b4225daa41e9c4d9e79193b7014b21e998a4cfd4b1b4096651b190f2c05fdde33d3554c502494f0454bb55a2c6255b720f16bf34b3594ee63e17b"
+
+[update]
+[update.modrinth]
+mod-id = "Yntfg3XG"
+version = "EcAoCfLK"

@@ -7,6 +7,6 @@
              "ArknightsTickThrottleMixin", "TorchesMegaStructureLoadMixin", "TorchesMegaStructureSyncMixin", "TorchesChunkEdgePlaceMixin", "TorchesPostProcessEdgeMixin",
              "SspSnowChunkMixin", "FallingTreeLeafChunkMixin", "Weather2StormBiomeMixin", "LostCitiesCityCenterMixin",
              "AlexsCavesHazmatMixin", "ScpGasMaskMixin", "AetherSetupRaceMixin", "MinesisPlayerFilterMixin", "WaveSoundFixMixin", "McreatorTemplateFitMixin"],
-  "client": ["LycanitesFearLightMixin", "OriginFursReloadCacheMixin"],
+  "client": ["LycanitesFearLightMixin", "OriginFursReloadCacheMixin", "GunsLightsStarlightMixin"],
   "injectors": { "defaultRequire": 0 }
 }

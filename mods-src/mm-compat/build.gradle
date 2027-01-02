@@ -47,6 +47,11 @@ dependencies {
     modCompileOnly "maven.modrinth:the-lost-cities:${lostcities_version}"
     // Mekanism — capability радиационной защиты для костюма Create Nuclear (RadiationSuitShielding)
     modCompileOnly "maven.modrinth:mekanism:${mekanism_version}"
+    // Starlight — его блочный свет (миксин GunsLightsStarlightMixin: свет выстрелов TACZ), необязателен в рантайме
+    compileOnly "maven.modrinth:starlight-forge:${starlight_version}"
+    // MixinExtras — только для компиляции @WrapOperation (GunsLightsStarlightMixin); в игре библиотеку приносят
+    // другие моды сборки (jar-in-jar, в сборке до 0.5.5), нашей банке она не нужна
+    compileOnly "io.github.llamalad7:mixinextras-common:0.3.6"
 }
 
 processResources {

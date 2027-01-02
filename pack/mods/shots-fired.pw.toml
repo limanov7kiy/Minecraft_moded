@@ -1,0 +1,13 @@
+name = "Shots Fired"
+filename = "shotsfired-1.20.1-0.2.5.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/gwCtyRjo/versions/8UNKVAkG/shotsfired-1.20.1-0.2.5.1.jar"
+hash-format = "sha512"
+hash = "729ccce4fc810515f12b640887ede43caa2ddbd5cbf06ccbdc91cf3a998dab2f271caf09770142b2df7dbcea34ed4138d7180000a97efb6b891e76198824eec8"
+
+[update]
+[update.modrinth]
+mod-id = "gwCtyRjo"
+version = "8UNKVAkG"

@@ -1,0 +1,13 @@
+name = "Dimensions of Alex's Caves"
+filename = "Dimensions-of-Alex's-Caves-1.20.1-1.0.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/vLhkn5ux/versions/j1560XGp/Dimensions-of-Alex%27s-Caves-1.20.1-1.0.4.jar"
+hash-format = "sha512"
+hash = "d63d297c9b89094d89ab831f48b8dc11daac28c789993175181279d881abaf8d8e4b12f30980a02ee6c11b7609e2b102a0441b39bc5cb34c1894d4adbb74fd57"
+
+[update]
+[update.modrinth]
+mod-id = "vLhkn5ux"
+version = "j1560XGp"

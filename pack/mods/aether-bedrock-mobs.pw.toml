@@ -1,0 +1,13 @@
+name = "Aether bedrock mobs"
+filename = "aethermobs-1.5.0-forge-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/6NmqryJl/versions/HFN7qFQM/aethermobs-1.5.0-forge-1.20.1.jar"
+hash-format = "sha512"
+hash = "930bba58dae925e61efa6888fdeeaec0e699a333ce9c9c938c2debf1eac53a8009224a73ed3725d20c4e1abdb09ca92447ed746fc929087e363adbd0efac0c08"
+
+[update]
+[update.modrinth]
+mod-id = "6NmqryJl"
+version = "HFN7qFQM"

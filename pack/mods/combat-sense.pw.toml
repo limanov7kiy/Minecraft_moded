@@ -1,0 +1,13 @@
+name = "Combat Sense"
+filename = "combatsense-1.0.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/rYE70b69/versions/4RPRuxYF/combatsense-1.0.1.jar"
+hash-format = "sha512"
+hash = "b4e1207b3f8ed75c03c6dd3f654ecae698a495ef83b0d4b8397917f7ee04ff3d8ff346ae95312c4fc9bed7fefe85694af808081799542796e566ac271b8a2ac9"
+
+[update]
+[update.modrinth]
+mod-id = "rYE70b69"
+version = "4RPRuxYF"

@@ -1,0 +1,13 @@
+name = "Hex Spell Wheel"
+filename = "spellwheel-forge-1.2.3+1.20.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/wrrWnqYi/versions/nKHYcQhc/spellwheel-forge-1.2.3%2B1.20.1.jar"
+hash-format = "sha512"
+hash = "5bc42e5a2b5a24761324e7f1da04f5901672f60337632c0bc3fb4c133af6572c73ddd2b9ce953bde6c400c7fe64de476abb07192bb170813f8c72d212b72b0b7"
+
+[update]
+[update.modrinth]
+mod-id = "wrrWnqYi"
+version = "nKHYcQhc"

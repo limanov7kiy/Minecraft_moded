@@ -1,0 +1,13 @@
+name = "HexBoard"
+filename = "hexboard-forge-0.1.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/gcEUAPye/versions/IY3eeUQG/hexboard-forge-0.1.1.jar"
+hash-format = "sha512"
+hash = "62b6efcc4f7d92523ee39aa4b38baa746609547fdbb6d5a453a19edff7713eb8f5efd00911b87e5f006ba364f39e4fb73207af00110e08e5460c5150dcc99a4a"
+
+[update]
+[update.modrinth]
+mod-id = "gcEUAPye"
+version = "IY3eeUQG"

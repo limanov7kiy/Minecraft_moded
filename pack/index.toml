@@ -4254,7 +4254,7 @@ hash = "849d8c22b15f44733ae4644b5d83b22a54ba3779c57481643ea2ce5ef14ba8f7"
 
 [[files]]
 file = "config/mm_pack_version.txt"
-hash = "129106a21dd6625d3d914fa03a31c924d5019a7097b4e5f5b625e2525408e1cb"
+hash = "f0e90d093c3c1efb629176a9db26b5981a292d83ac52460609123b5a8358eae1"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -6314,6 +6314,11 @@ hash = "3003828b74335546dab094b9e20db143f9c01fe7a22dbcb934106a904819602f"
 metafile = true
 
 [[files]]
+file = "mods/aether-bedrock-mobs.pw.toml"
+hash = "bd89d95e46c7682552b47a962ce574640b1a882b578a3e4466a4a59da887826b"
+metafile = true
+
+[[files]]
 file = "mods/aether-emissivity.pw.toml"
 hash = "0f93da86ed1bd4b61f56d2952ded69cdfcc44a574effadbaf223600442a1de8b"
 metafile = true
@@ -6481,6 +6486,11 @@ hash = "0d47e76f14a0750b3793d9fe6c9184c5040e1dfb623f849e45aeab20494fd7c5"
 metafile = true
 
 [[files]]
+file = "mods/ars-n-spells.pw.toml"
+hash = "bb2af11e8bd53ff9856dd1f1f1451bb31abd0c23996bc9bc43f7a8ec84263bbc"
+metafile = true
+
+[[files]]
 file = "mods/ars-nouveau.pw.toml"
 hash = "705856841852ca6823fb2b16c7e82c15ce251bf995ac6ac725ee5665d3b54dd1"
 metafile = true
@@ -6634,6 +6644,11 @@ file = "mods/capsidfix-1.0.0.jar"
 hash = "39f30c45213b8d46dd39e3a0c9c2653f710770ba8beba96bf6cef64f6b65689d"
 
 [[files]]
+file = "mods/cataclysm-tools.pw.toml"
+hash = "3f025677be706f1b9657016cf86540d3f257a0d1d299796b71551aaeff3bf0f0"
+metafile = true
+
+[[files]]
 file = "mods/cataclysm_spellbooks-1.2.9-1.20.1-mmport.jar"
 hash = "4dc1557481cda5e4e99fbdc35fa7262861a0106bfdffba65e0c87e4cdd803f8e"
 
@@ -6690,6 +6705,11 @@ hash = "f07afaba9decbc85bc7e6d07d5f8b44c3090963f369e27303f4d580a7017cac8"
 metafile = true
 
 [[files]]
+file = "mods/combat-sense.pw.toml"
+hash = "59a933986fa13eda686c85c03061541c2531ff2952fffedb39c6176c74647573"
+metafile = true
+
+[[files]]
 file = "mods/contigency-contract-lite.pw.toml"
 hash = "aae85ecbdd1e9b180b78643ade9b81fe4c85b2d2c8f6e46c8597d19c9935877c"
 metafile = true
@@ -6735,6 +6755,11 @@ hash = "87be52b8aaa9864eab1ec2df8c862cd01a084989b07c4cdbfaa21c57a9a778a6"
 metafile = true
 
 [[files]]
+file = "mods/create-framed.pw.toml"
+hash = "88aca7f5341cba8dcb829fc5dab2c34a90a629fde5e533a66fd9ee68ad463d02"
+metafile = true
+
+[[files]]
 file = "mods/create-northstar-structures.pw.toml"
 hash = "37d2bc29ed552a81c6111a8bc18088964b4fcb07eb23d3a0d2caa7e920fb7f07"
 metafile = true
@@ -6762,6 +6787,11 @@ metafile = true
 [[files]]
 file = "mods/create_blue_skies_compat-forge-1.20.1-1.1.0.jar"
 hash = "3647068f14ba0102694f633341116daedf130c958a7cb5d6fd206419cd5fb324"
+
+[[files]]
+file = "mods/create_oxidized.pw.toml"
+hash = "65e21e046596b3e3f9fa8dff63f2a0d425e1411c6c97e1751a020f4067b425cf"
+metafile = true
 
 [[files]]
 file = "mods/createaddition.pw.toml"
@@ -6814,6 +6844,11 @@ metafile = true
 [[files]]
 file = "mods/dimensional-dungeons.pw.toml"
 hash = "f2d6e4f93abbd4efdad16d85653a878415a43a7f389d12c3f0a4afdb5d002745"
+metafile = true
+
+[[files]]
+file = "mods/dimensions-of-alexs-caves.pw.toml"
+hash = "8f88f1e4c9bd3d933ffb7408e5cd84f2204edcd796df74e45a98fdb4c7033581"
 metafile = true
 
 [[files]]
@@ -6994,14 +7029,33 @@ file = "mods/hardcorerevival-forge-1.20.1-20.1.19.jar"
 hash = "5b8355559c394323f6810fb726de9be5d3f0ac6c316361aff838f8fde21576af"
 
 [[files]]
+file = "mods/hex-ars-linker.pw.toml"
+hash = "f0717219e040071768f9daefeaa7fb4988a6af570b33f19d8eb483d4a0fa2e9b"
+metafile = true
+
+[[files]]
 file = "mods/hex-casting.pw.toml"
 hash = "d9c706f5ea76a5e0e1847b5b3e065f0c99b28f2af0fd0ed291f988874ee45190"
+metafile = true
+
+[[files]]
+file = "mods/hex-spell-wheel.pw.toml"
+hash = "02aac4583303028ec7867503e26f624986c75b4405e0c84af3d6ec2cb350658e"
+metafile = true
+
+[[files]]
+file = "mods/hexboard.pw.toml"
+hash = "e6ff66b3cef89daf07912407bc63dced9fbf1db0532ab81d2f757d1fd00da5dc"
 metafile = true
 
 [[files]]
 file = "mods/hexerei.pw.toml"
 hash = "6b75e21a40b8dcfe80a1d29ce4b8b3168b07f1329688de128f49bafb802d169b"
 metafile = true
+
+[[files]]
+file = "mods/hexthings-forge-0.2.0+1.20.1-mmport.jar"
+hash = "ced9ba1e38f34afdb39627ad9af58405700da2ee6732f8f4789ee7fe14b30bc3"
 
 [[files]]
 file = "mods/holdtofeed-1.0.1-1.20.1-forge.jar"
@@ -7028,6 +7082,11 @@ hash = "c87345354a1fd47ec0db4b237963f6187db45683af928120975376635069b612"
 metafile = true
 
 [[files]]
+file = "mods/integrated-catalcysm.pw.toml"
+hash = "c67b10ed41be124eee2f7a2a999ee804cb0f6a3e3ad9036db2dbf2f8c4d3c6dd"
+metafile = true
+
+[[files]]
 file = "mods/integrated-mowzies-mobs.pw.toml"
 hash = "0a119f78c5b29f5aff5491604657a2e38c147dea0cde36971fb3f80b1b7fab9c"
 metafile = true
@@ -7035,6 +7094,11 @@ metafile = true
 [[files]]
 file = "mods/integrated-patches.pw.toml"
 hash = "921d0fd3f3773dfde043805c8d86b769eda621cacf7328d99fccb3f835cf302e"
+metafile = true
+
+[[files]]
+file = "mods/ioticspellbooks.pw.toml"
+hash = "267a013dc2e512364e45580bce1bdbdda2a9ec4ec5d2c4004a98c8197ebced9a"
 metafile = true
 
 [[files]]
@@ -7062,6 +7126,11 @@ hash = "a1682456faeee447f52356d84459bddb13fb084ef474a5c75c9150b7f676239e"
 metafile = true
 
 [[files]]
+file = "mods/isskjs.pw.toml"
+hash = "1e8e691915b013a46a67081f28014cbcbd6c54e8829f7f1b62360ce30e0b46a7"
+metafile = true
+
+[[files]]
 file = "mods/jade-addons-forge.pw.toml"
 hash = "2e88de6ccb041493cc6fa75ce102892ddb88529d5c380ba288c7b5f928a4f998"
 metafile = true
@@ -7084,6 +7153,11 @@ metafile = true
 [[files]]
 file = "mods/jei.pw.toml"
 hash = "df724beef20c6a6458b6eced0a36d6ac72dffe00849676f80bdf328207f6d061"
+metafile = true
+
+[[files]]
+file = "mods/jsconf.pw.toml"
+hash = "758b409895df7dd3aff6a0e586bfbef7b1fdf7af21076c5304f9f8869f9e2bfa"
 metafile = true
 
 [[files]]
@@ -7271,6 +7345,10 @@ hash = "c25495262a852dc02886ec8c4b695f30e53264a2e3d881dd36ee9de16a1ef499"
 metafile = true
 
 [[files]]
+file = "mods/miehex-forge-1.0.2.3+0.11.4+1.20.1-SNAPSHOT-mmport.jar"
+hash = "8100f4e51c77a501ce1541e9a1345bef2fc15fd956a31bd5c6f0ab1a69cbbc97"
+
+[[files]]
 file = "mods/minesis-2.0.2-forge-1.20.1.jar"
 hash = "9241ddec810356264221a7f7a93dab519230687957caf64d9fa3d4b68c4cc932"
 
@@ -7284,8 +7362,8 @@ hash = "f45f1b57f27105a1429c5bff712449509aefacfdbfe83da8597f3f4170e307f6"
 metafile = true
 
 [[files]]
-file = "mods/mm-compat-0.5.26.jar"
-hash = "662a3b22b5bd8ad252c2931656cb56c92031c4f3c4470a475149ba0f3682c80a"
+file = "mods/mm-compat-0.5.27.jar"
+hash = "3d5d06c58ebd9421e93217cc0a178f4d1356262786c8a89c45bdada72ba43740"
 
 [[files]]
 file = "mods/mm-origins-custom-1.2.0.jar"
@@ -7328,6 +7406,10 @@ metafile = true
 file = "mods/moreavaritia.pw.toml"
 hash = "ca1ee90f8d38bcc49557477f7e6aa132192a5c388b3a18f969093b5ccee65a57"
 metafile = true
+
+[[files]]
+file = "mods/moreiotas-forge-1.20.1-0.1.2-mmport.jar"
+hash = "3a84dc149471bb3c958bf06b67592ba0ff8d09dd7c4b9cef448b71772b857576"
 
 [[files]]
 file = "mods/mowzies-cataclysm.pw.toml"
@@ -7516,6 +7598,11 @@ file = "mods/shooting-star-solar-flare-1.1.2-forge.jar"
 hash = "125cd3173b050350d0fa826237f20f46861c1ded08a7f47f0bba94971547d3c4"
 
 [[files]]
+file = "mods/shots-fired.pw.toml"
+hash = "3a27653ab3f6a2eedfa2eb1d09b06dc4acf1f47bdfffe3922a20d18efec65823"
+metafile = true
+
+[[files]]
 file = "mods/simple-radio.pw.toml"
 hash = "96f3f2fd9fab18ddfaf27d1ccd44e750d4c3e7f3d7b61980968aefd7d085c385"
 metafile = true
@@ -7616,6 +7703,11 @@ metafile = true
 [[files]]
 file = "mods/tacz-tweaks.pw.toml"
 hash = "d6bab7d56578ffb57ea793f916e76a13f423043f9e334020b33a67833df5cdd8"
+metafile = true
+
+[[files]]
+file = "mods/tacz-x-guns-lights-addon.pw.toml"
+hash = "ebe3352da55e9c2ea8accee894562b48f499615e6f116560e958c2b8c902025f"
 metafile = true
 
 [[files]]
@@ -7789,8 +7881,18 @@ file = "mods/voicechatrecording-1.20.1-2.1.jar"
 hash = "fb5953b871d6846190b3f788a749473b20b48d5337b9a5a6aaa8bafe8eccb7d1"
 
 [[files]]
+file = "mods/vs-hose-connectors.pw.toml"
+hash = "15036e4f429fab3c8c4b9fab659c66451b0426988fe16e138da77c83c93e9a6d"
+metafile = true
+
+[[files]]
 file = "mods/vs-tournament-reforged.pw.toml"
 hash = "abeada2b86ac6524853d2ece2b363565f19516ae679f58ce5fccd482e3793235"
+metafile = true
+
+[[files]]
+file = "mods/waystones-teleport-pets.pw.toml"
+hash = "f8955beea9cea58d6180d5fb9ffa62fe00b71a1e1ae6d2cd5db483417e74a016"
 metafile = true
 
 [[files]]

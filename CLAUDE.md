@@ -83,7 +83,9 @@
     падение сервера «Chunk not there when requested» от мегаструктур Torches Become Sunlight у края загруженной области, поток 76;
     гонка Aether в `commonSetup` (регистрация в ванильный реестр вне главного потока → «Mod loading error»), поток 76;
     обрезка шаблонов-фич MCreator (The Shade, ConRad's Scary Spiders) за границей зоны записи генерации 3×3 — тысячи
-    «Detected setBlock in a far chunk» и недостроенные тоннели/гнёзда, `McreatorTemplateFitMixin` + `TemplateFit`, 30.12).
+    «Detected setBlock in a far chunk» и недостроенные тоннели/гнёзда, `McreatorTemplateFitMixin` + `TemplateFit`, 30.12;
+    свет выстрелов TACZ (TaCZ x Guns Lights Addon) под Starlight — мод правит ванильный движок света, который Starlight подменяет;
+    `GunsLightsStarlightMixin` + `GunsLightsStarlight`, 02.01).
     Ad Astra в зависимостях — по Modrinth version id Forge-сборки (номер версии у Forge и Fabric одинаковый).
     Сборка: `JAVA_HOME=<JDK 17> ./gradlew build` (в PATH Java 8 — без JAVA_HOME плагин не применяется), jar — `build/libs/mm-compat-<версия>.jar`;
     версия — `mod_version` в `gradle.properties`; исходники Minecraft с маппингами для сверки имён — `build/moddev/artifacts/forge-*-sources.jar`.
